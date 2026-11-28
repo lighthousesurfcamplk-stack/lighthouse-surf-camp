@@ -28,7 +28,7 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0d333b">
 <link rel="preload" as="image" href="../assets/img/cabana3-11.jpg" fetchpriority="high">
-<link rel="stylesheet" href="../assets/css/style.css?v=37">
+<link rel="stylesheet" href="../assets/css/style.css?v=38">
 <script type="application/ld+json" data-seo="auto">{"@context":"https://schema.org","@type":"BreadcrumbList","inLanguage":"fr","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://lighthousesurfcamp.com/"},{"@type":"ListItem","position":2,"name":"Réserver","item":"https://lighthousesurfcamp.com/book.html"}]}</script>
 </head>
 <body data-media="pages">
@@ -152,6 +152,9 @@
           <button class="btn btn-gold btn-block btn-xl" type="button" id="payBtn" data-i18n="book.button--pay-deposit-confirm">Payer l'acompte &amp; confirmer <span class="arrow">→</span></button>
           <div class="or-rule">— or —</div>
           <button class="btn btn-primary btn-block" type="button" id="waBtn" data-i18n="book.button--send-booking-via-whatsapp">Envoyer la réservation par WhatsApp</button>
+          <!-- The no-phone-number route. A guest who has got this far and
+               stalled is usually stalling at "give us your WhatsApp". -->
+          <p class="pay-alt"><a href="#inquiry" data-i18n="book.a--prefer-email-send-a-direct">Vous préférez l’e-mail ? Écrivez-nous directement <span class="arrow">→</span></a></p>
           <p class="pay-fine" data-i18n="book.p--no-account-needed-we-reply-personally">Aucun compte requis. Nous répondons personnellement — souvent en moins d'une heure.</p>
 
           <div class="step-nav step-nav-center">
@@ -169,6 +172,143 @@
         <p class="pay-note" data-i18n="book.p--balance-of-0-due-on-arrival"><span aria-hidden="true">🔒</span><span>Solde de <b id="sumBalance">$0</b> à régler à l'arrivée. Annulation gratuite jusqu'à 14 jours avant.</span></p>
         <div class="pay-badges"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayHere</span></div>
       </aside>
+    </div>
+
+    <!-- ============================================================
+         DIRECT MESSAGE — the route that needs no phone number.
+
+         Every other way of reaching the camp ended in WhatsApp, which
+         means handing over a mobile number before you have even asked
+         the price of a bed. A large share of our guests fly in from
+         Europe, Israel and Japan and will not do that for a first
+         enquiry -- they closed the tab instead. This is the alternative.
+
+         Posts to /api/inquiry, which fans the message out to email
+         (Resend) and Telegram in parallel. See assets/js/inquiry.js.
+         ============================================================ -->
+    <div class="inq reveal" id="inquiry">
+      <div class="inq-head">
+        <span class="eyebrow" data-i18n="book.span--no-whatsapp-needed">Sans WhatsApp</span>
+        <h2 data-i18n="book.h2--prefer-email-send-us-a-direct">Vous préférez l’e-mail ? Écrivez-nous directement.</h2>
+        <!-- Split per sentence: .inq-x is hidden under 560px. The eyebrow
+             above already says "No WhatsApp needed", so on a phone the
+             second sentence is a line of scrolling that repeats it. -->
+        <p class="inq-sub"><span data-i18n="book.span--ask-anything-rates-dates-the-surf">Demandez tout — tarifs, dates, les vagues.</span> <span class="inq-x" data-i18n="book.span--no-phone-number-needed-and-a">Aucun numéro de téléphone requis, et une vraie personne vous répond.</span></p>
+      </div>
+
+      <!-- novalidate: the browser's own bubbles cannot be translated and
+           cannot be styled, so assets/js/inquiry.js owns validation and
+           renders it in the page's own language and visual language.
+           api/inquiry.js re-checks every field regardless. -->
+      <form class="inq-form" id="inqForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="inqName" data-i18n="book.label--your-name">Votre nom <i>*</i></label>
+            <input id="inqName" name="name" type="text" autocomplete="name" maxlength="80" required data-i18n-ph="book.ph--jane-surfer" placeholder="Camille Martin">
+          </div>
+          <div class="field">
+            <label for="inqEmail" data-i18n="book.label--email-2">E-mail <i>*</i></label>
+            <input id="inqEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required data-i18n-ph="book.ph--you-email-com" placeholder="vous@email.fr">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="inqCheckin" data-i18n="book.label--check-in-optional">Arrivée <span class="lab-hint">Facultatif</span></label>
+            <input id="inqCheckin" name="checkin" type="date">
+          </div>
+          <div class="field">
+            <label for="inqCheckout" data-i18n="book.label--check-out-optional">Départ <span class="lab-hint">Facultatif</span></label>
+            <input id="inqCheckout" name="checkout" type="date">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="inqInterest" data-i18n="book.label--interested-in-optional">Vous êtes intéressé par <span class="lab-hint">Facultatif</span></label>
+            <!-- The values are a fixed list api/inquiry.js checks against:
+                 this string lands in an email subject line, so an
+                 unbounded one would be a free billboard. -->
+            <select id="inqInterest" name="interest">
+              <option value="" data-i18n="book.option--not-sure-yet">Je ne sais pas encore</option>
+              <option value="wooden-cabanas" data-i18n="book.option--wooden-cabanas">Cabanas en bois</option>
+              <option value="mountain-bungalow" data-i18n="book.option--mountain-bungalow">Bungalow de montagne</option>
+              <option value="dormitory" data-i18n="book.option--dormitory-bed">Lit en dortoir</option>
+              <option value="packages" data-i18n="book.option--surf-camp-packages">Séjours surf camp</option>
+              <option value="lessons" data-i18n="book.option--surf-lessons-2">Cours de surf</option>
+              <option value="wellness" data-i18n="book.option--wellness-yoga">Bien-être &amp; yoga</option>
+              <option value="other" data-i18n="book.option--something-else">Autre chose</option>
+            </select>
+          </div>
+          <div class="field">
+            <!-- Marked optional in the label, not just left un-starred: the
+                 whole reason a guest is on this form is that they do not
+                 want to give a number, so it has to say so. -->
+            <label for="inqPhone" data-i18n="book.label--phone-whatsapp-optional">Téléphone / WhatsApp <span class="lab-hint">Facultatif</span></label>
+            <input id="inqPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" data-i18n-ph="book.ph--only-if-you-d-like-a" placeholder="Seulement si vous souhaitez un appel">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inqMessage" data-i18n="book.label--your-message">Votre message <i>*</i></label>
+          <textarea id="inqMessage" name="message" rows="5" maxlength="4000" required data-i18n-ph="book.ph--hi-we-re-two-friends-looking" placeholder="Bonjour ! Nous sommes deux amis et nous regardons fin mars — une cabana est-elle libre, et comment sont les vagues à cette période ?"></textarea>
+        </div>
+
+        <!-- HONEYPOT. Off-screen rather than display:none -- plenty of
+             form-fillers skip hidden fields but not clipped ones -- and
+             aria-hidden + tabindex="-1" keep it away from people and
+             screen readers both. A value here means api/inquiry.js
+             discards the post and answers 200, because telling a spammer
+             they were caught is telling them how not to be. -->
+        <div class="inq-hp" aria-hidden="true">
+          <label for="inqWebsite">Website</label>
+          <input id="inqWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="inq-send">
+          <button class="btn btn-gold btn-xl" type="submit" id="inqSend" data-i18n="book.button--send-message">Envoyer le message <span class="arrow">→</span></button>
+          <p class="inq-fine"><span data-i18n="book.span--we-reply-to-your-email-usually">Nous répondons par e-mail, souvent en moins d’une heure.</span> <span class="inq-x" data-i18n="book.span--your-details-are-never-shared">Vos informations ne sont jamais partagées.</span></p>
+        </div>
+
+        <!-- The one element that speaks for every state: loading, error,
+             and the validation summary. aria-live so a change is announced
+             without dragging focus off the field being corrected. -->
+        <p class="inq-status" id="inqStatus" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <!-- Replaces the form on success. A cleared form under a green line
+           reads as "did that send?", and sending the same message twice is
+           the commonest thing a guest does next. -->
+      <div class="inq-done" id="inqDone" tabindex="-1" hidden>
+        <span class="inq-tick" aria-hidden="true">✓</span>
+        <h3 data-i18n="book.h3--message-sent">Message envoyé.</h3>
+        <p data-i18n="book.p--we-ve-got-it-and-we-ll">Nous l’avons bien reçu et nous vous répondrons par e-mail très vite — souvent en moins d’une heure.</p>
+      </div>
+
+      <noscript>
+        <div class="bk-fallback">
+          <h4 data-i18n="book.h4--this-form-needs-javascript">Ce formulaire nécessite JavaScript.</h4>
+          <p data-i18n="book.p--no-problem-email-us-directly-and">Aucun problème — écrivez-nous directement par e-mail et nous répondrons de la même façon.</p>
+          <a class="btn btn-gold" href="mailto:lighthousesurfcamp.lk@gmail.com">lighthousesurfcamp.lk@gmail.com</a>
+        </div>
+      </noscript>
+
+      <!-- EVERY STRING assets/js/inquiry.js CAN SHOW, sitting in the page
+           so tools/i18n-build.js translates it statically like any other
+           copy. The script reads them back out of here by data-inq-msg.
+           Keeping them here rather than in the JS is what lets a
+           /de/book.html visitor read a validation error in German with no
+           runtime dictionary shipped and no client-side switching. -->
+      <div class="inq-strings" id="inqStrings" hidden aria-hidden="true">
+        <span data-inq-msg="sending" data-i18n="book.span--sending-your-message">Envoi de votre message…</span>
+        <span data-inq-msg="sent" data-i18n="book.span--message-sent-we-ll-reply-to">Message envoyé ! Nous vous répondrons par e-mail très vite.</span>
+        <span data-inq-msg="failed" data-i18n="book.span--we-couldn-t-send-that-please">Nous n’avons pas pu envoyer ce message. Réessayez, ou écrivez-nous sur WhatsApp.</span>
+        <span data-inq-msg="offline" data-i18n="book.span--no-connection-check-your-network-and">Pas de connexion. Vérifiez votre réseau et réessayez.</span>
+        <span data-inq-msg="err-fix" data-i18n="book.span--just-one-detail-to-fix-before">Un seul détail à corriger avant l’envoi.</span>
+        <span data-inq-msg="err-name" data-i18n="book.span--please-tell-us-your-name">Indiquez-nous votre nom.</span>
+        <span data-inq-msg="err-email" data-i18n="book.span--please-enter-an-email-we-can">Indiquez une adresse e-mail à laquelle nous pouvons répondre.</span>
+        <span data-inq-msg="err-message" data-i18n="book.span--please-write-a-short-message">Écrivez un court message.</span>
+      </div>
     </div>
 
     <!-- CONTACT STRIP -->
@@ -214,4 +354,5 @@
 <script src="../assets/js/main.js?v=16"></script>
 <script src="../assets/js/content.js?v=10"></script>
 <script src="../assets/js/booking.js?v=4"></script>
+<script src="../assets/js/inquiry.js?v=1"></script>
 </body></html>

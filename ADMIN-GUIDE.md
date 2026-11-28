@@ -347,6 +347,95 @@ CMS genuinely cannot do.
 
 ---
 
+## Part 7 — Guest messages without WhatsApp (optional)
+
+Every way of reaching the camp used to end at WhatsApp, which means handing
+over a mobile number before you have even asked the price of a bed. A lot of
+guests flying in from Europe, Israel and Japan will not do that for a first
+enquiry — they close the tab instead.
+
+So the booking page now also has a **"Prefer email? Send us a direct
+message"** form, under the WhatsApp button. A guest fills in a name, an
+email and a message — dates, room and phone number are all optional — and
+you get told straight away.
+
+**You get told twice, on purpose.** Each message is sent to your email *and*
+to Telegram at the same moment. If one of them is switched off, or is having
+a bad day, the other still arrives. Setting up either one is enough.
+
+### The quickest version: Telegram only (about 3 minutes)
+
+Telegram is instant, free, and arrives on your phone like any other message.
+
+1. In Telegram, message **@BotFather** and send `/newbot`. Answer the two
+   questions. It hands back a long token like `12345678:AAE...` — that is
+   `TELEGRAM_BOT_TOKEN`.
+
+2. Message **@userinfobot** and it replies with your numeric **Id** — that is
+   `TELEGRAM_CHAT_ID`. (For a staff group instead: add your new bot to the
+   group, then add @userinfobot too, and use the group's id. Group ids start
+   with a minus sign — keep it.)
+
+3. In Vercel: **Settings → Environment Variables** — the same screen as
+   Part 2, Step 3. Add both, then **redeploy**. Variables only reach the
+   site on its next deploy.
+
+4. Send yourself a test message through the form on the booking page. It
+   should land in Telegram before you have put the phone down.
+
+**Say hello to your own bot once.** Telegram will not let a bot open a
+conversation with you, so if you never message it, nothing can be delivered.
+Open the bot and tap Start.
+
+### The email version (about 5 minutes)
+
+Worth doing as well as Telegram, because an email is a thread you can reply
+to, search next season, and forward to whoever handles bookings.
+
+1. Create a free account at **resend.com** and make an **API key**. That is
+   `RESEND_API_KEY` — the same one the booking confirmations use, so if you
+   already set that up in Part 5 you are done with this step.
+
+2. Add to Vercel, then redeploy:
+
+   - `RESEND_API_KEY`
+   - `INQUIRY_TO_EMAIL` — where enquiries land. Leave it out and they go to
+     `lighthousesurfcamp.lk@gmail.com`.
+   - `INQUIRY_FROM_EMAIL` — **leave this one empty for now.** See below.
+
+3. **Do not set a custom from-address until the domain is verified.** Unset,
+   the mail is sent from Resend's own `onboarding@resend.dev`, which works
+   immediately with no DNS at all. The moment you put
+   `bookings@lighthousesurfcamp.com` in there without having verified that
+   domain in Resend, Resend rejects every message and the email channel goes
+   silent. Verify the domain in Resend first (**Domains → Add**, then the DNS
+   records it gives you), *then* fill this in.
+
+**Hitting Reply answers the guest.** The enquiry arrives with the guest's own
+address set as the reply-to, so you never have to copy an address out of the
+message body. Reply in Gmail and it goes to them.
+
+### What protects you
+
+- **Nothing secret is in the website.** The bot token, the chat id and the
+  Resend key live only in Vercel's settings. They are never in a published
+  file, so no visitor can read them and no commit can leak them.
+- **The form does not take spam quietly.** There is an invisible field no
+  real guest can see; anything that fills it in is thrown away. Messages
+  submitted faster than a human could type are discarded too, every field
+  has a length limit, and the request has to come from your own site.
+  A caught spammer is simply told "sent" and never learns why nothing
+  happened — telling them is telling them how to get around it.
+- **A guest is never told a lie.** If neither channel is configured, or both
+  genuinely fail, the form says so and points at WhatsApp. It will not show
+  a tick over a message that reached nobody.
+
+**It works in all nine languages.** Every label, hint and error on the form
+is translated the same way as the rest of the site, so a German visitor on
+`/de/book.html` reads the whole thing in German. The message that reaches you
+also names which language's page they were on, so you know what to answer in.
+
+---
 ## Troubleshooting
 
 **"I published but the site hasn't changed."**
@@ -380,6 +469,14 @@ lower case, commas between several — and redeploy.
 **The login popup opens and nothing happens.**
 Allow pop-ups for your site, and allow cookies: the sign-in uses a one-time
 cookie to check that the reply came back from the request you started.
+
+**"We couldn't send that" on the direct message form.**
+Neither channel is configured yet, or both failed. Check Part 7: the
+Telegram variables and/or `RESEND_API_KEY` are in Vercel *and* the site has
+been redeployed since. If you have set `INQUIRY_FROM_EMAIL` to an address on
+a domain you have not verified in Resend, empty it — that alone stops the
+mail. And if Telegram is the only channel, make sure you have tapped Start
+on your own bot.
 
 **"I deleted something by accident."**
 Nothing is ever really lost. Open your repository on GitHub → **History** on

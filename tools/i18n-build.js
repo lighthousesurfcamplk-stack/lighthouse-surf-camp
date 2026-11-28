@@ -276,6 +276,31 @@ function translateAlts(html, dict, stats) {
   });
 }
 
+/* Input placeholders. data-i18n only ever reaches a tag's INNER HTML, and a
+   placeholder is an attribute -- so before this pass every form hint on
+   /de/book.html, /ja/book.html and the rest still read in English while the
+   label above it read in German. The guest filling in the direct-message
+   form saw "you@email.com" and "Jane Surfer" in a page that was otherwise
+   fully localised.
+
+   Matches the three controls that can carry one. Only the OPENING tag is
+   rewritten -- the regex stops at the first ">" -- so a <textarea> with
+   content is left alone apart from its attribute. */
+function translatePlaceholders(html, dict, stats) {
+  return html.replace(/<(?:input|textarea|select)\b[^>]*>/gi, tag => {
+    const k = tag.match(/\bdata-i18n-ph="([^"]+)"/);
+    if (!k || !Object.prototype.hasOwnProperty.call(dict, k[1])) {
+      if (k) stats.missing.push(k[1]);
+      return tag;
+    }
+    stats.hit++;
+    /* Quotes must be entity-escaped or the first one in a translation ends
+       the attribute and spills the rest into the markup as bare text. */
+    const esc = dict[k[1]].replace(/"/g, '&quot;');
+    return tag.replace(/\bplaceholder\s*=\s*"[^"]*"/i, 'placeholder="' + esc + '"');
+  });
+}
+
 /* ---------------------------------------------------------------------
    Path rewriting
    A page at /ru/index.html cannot use href="assets/…" — that resolves to
@@ -644,6 +669,7 @@ function build() {
       let html = read(src);
       html = translateContent(html, dict, stats);
       html = translateAlts(html, dict, stats);
+      html = translatePlaceholders(html, dict, stats);
       html = rewriteHead(html, lang, page, dict);
       html = injectFlagSprite(html);
       html = injectSwitcher(html, lang, page);
