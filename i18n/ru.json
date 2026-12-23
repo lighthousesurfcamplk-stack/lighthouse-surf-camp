@@ -1398,7 +1398,6 @@
   "book.option--wellness-yoga": "Велнес и йога",
   "book.option--something-else": "Что-то другое",
   "book.label--phone-whatsapp-optional": "Телефон / WhatsApp <span class=\"lab-hint\">Необязательно</span>",
-  "book.ph--only-if-you-d-like-a": "Только если хотите звонок",
   "book.label--your-message": "Ваше сообщение <i>*</i>",
   "book.ph--hi-we-re-two-friends-looking": "Привет! Нас двое, смотрим на конец марта — свободен ли домик и какие тогда волны?",
   "book.button--send-message": "Отправить сообщение <span class=\"arrow\">→</span>",
