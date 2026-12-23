@@ -8,7 +8,7 @@
    are handed in, and the admin swaps images.js for a browser version. */
 const schema = require('../../admin/schema.js');
 const { R, LOGO, icon, arr } = require('./sections.js');
-const img = require('./images.js');
+const img = require('./images.js'), frame = require('./frame.js');
 const structured = require('./structured.js');
 
 const SITE = 'https://lighthousesurfcamp.com';
@@ -146,7 +146,7 @@ ${/^(book|thank-you)$/.test(c.page) ? '' : `<div class="mobile-cta" data-mobile-
    carry the catalogue with them: English names (the team's WhatsApp message
    is always English) plus the translations needed to show it. */
 function appData(c) {
-  const small = i => Object.assign({}, i, { image: i.image && i.image.src ? img.near(i.image.src, 400) : '', alt: (i.image && i.image.alt) || '', description: undefined, features: undefined });
+  const small = i => Object.assign({}, i, { image: i.image && i.image.src ? img.near(i.image.src, 400) : '', frame: frame.vars(i.image) || undefined, alt: (i.image && i.image.alt) || '', description: undefined, features: undefined });
   const S = data.settings;
   const D = { settings: { brand: { name: S.brand.name }, contact: S.contact, booking: S.booking, payhere: S.payhere }, packages: { items: data.packages.items.map(small) }, experiences: { categories: data.experiences.categories, items: data.experiences.items.map(small) }, reviews: { items: [] } };
   let tr = null;

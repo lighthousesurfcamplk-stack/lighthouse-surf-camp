@@ -176,7 +176,8 @@
       "unit": "per person",
       "image": {
         "src": "assets/img/surf-1.jpg",
-        "alt": "Surf instructor teaching a beginner in the shallows"
+        "alt": "Surf instructor teaching a beginner in the shallows",
+        "position": "89% 50%"
       },
       "active": true
     },
@@ -202,7 +203,8 @@
       "unit": "per person",
       "image": {
         "src": "assets/img/surf-2.jpg",
-        "alt": "Coach filming a surfer from the beach"
+        "alt": "Coach filming a surfer from the beach",
+        "position": "95% 50%"
       },
       "active": true
     },
@@ -215,7 +217,8 @@
       "unit": "per day",
       "image": {
         "src": "assets/img/surf-3.jpg",
-        "alt": "Surfboards lined up on the sand"
+        "alt": "Surfboards lined up on the sand",
+        "position": "100% 50%"
       },
       "active": true
     },
@@ -254,7 +257,8 @@
       "unit": "per session",
       "image": {
         "src": "assets/img/a12.jpg",
-        "alt": "Warm oil Abhyanga massage treatment"
+        "alt": "Warm oil Abhyanga massage treatment",
+        "position": "100% 50%"
       },
       "active": true
     },
@@ -267,7 +271,8 @@
       "unit": "per session",
       "image": {
         "src": "assets/img/a15.jpg",
-        "alt": "Shirodhara therapy in progress"
+        "alt": "Shirodhara therapy in progress",
+        "position": "100% 50%"
       },
       "active": true
     },

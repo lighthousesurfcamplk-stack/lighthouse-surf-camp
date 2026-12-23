@@ -169,7 +169,13 @@
       img.alt = item.alt || item.name;
       img.loading = 'lazy';
       img.decoding = 'async';
-      card.appendChild(img);
+      /* Framing chosen in the admin (tools/build/frame.js). The box around
+         the photo keeps a zoomed one from spilling over the words. */
+      if (item.frame) { img.className += ' fr'; img.style.cssText = item.frame; }
+      var box = document.createElement('div');
+      box.className = 'opt-pic';
+      box.appendChild(img);
+      card.appendChild(box);
     }
 
     var body = document.createElement('div');

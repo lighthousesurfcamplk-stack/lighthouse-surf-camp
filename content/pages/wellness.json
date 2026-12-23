@@ -19,7 +19,8 @@
       "slides": [
         {
           "src": "assets/img/others-1.jpg",
-          "alt": "Serene palm-fringed sunset over the sea at Arugam Bay"
+          "alt": "Serene palm-fringed sunset over the sea at Arugam Bay",
+          "position": "50% 85%"
         }
       ],
       "title": "Ayurveda · Yoga<br>· Sound Healing",
@@ -145,7 +146,8 @@
       "flip": true,
       "image": {
         "src": "assets/img/a12.jpg",
-        "alt": "A calm sea-view space to begin the day with yoga and breathwork"
+        "alt": "A calm sea-view space to begin the day with yoga and breathwork",
+        "position": "94% 50%"
       },
       "title": "Begin the day in balance.",
       "paragraphs": [
@@ -175,7 +177,8 @@
       "flip": false,
       "image": {
         "src": "assets/img/a15.jpg",
-        "alt": "Sunset sound healing session by the sea"
+        "alt": "Sunset sound healing session by the sea",
+        "position": "94% 50%"
       },
       "title": "Let the sound carry you.",
       "paragraphs": [

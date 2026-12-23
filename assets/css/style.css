@@ -290,7 +290,7 @@ p{text-wrap:pretty}
 .bk-toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);padding:.3rem;border-radius:3px;margin-bottom:1.75rem}.bk-mode{min-height:3rem;padding:.5rem;font-weight:600;border-radius:2px;transition:background-color .3s}.bk-mode.on{background:var(--deep);color:#fff}
 .cat-chips{display:flex;gap:1.5rem;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.chip{min-height:3rem;font-weight:600;color:var(--soft);border-bottom:2px solid transparent;white-space:nowrap}.chip.on{color:var(--ink);border-color:#a04a2a}.chip-n{margin-inline-start:.4rem;font-size:.85rem;color:#a04a2a}.cat-note{color:var(--soft);margin:1rem 0 0;font-size:.95rem}
 .opt{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:.5rem 1.4rem;align-items:center;padding:1.4rem 0;border-bottom:1px solid var(--line)}
-.opt-img{width:100%;aspect-ratio:1;object-fit:cover}.opt-lg{grid-template-columns:10rem minmax(0,1fr) auto}.opt-lg .opt-img{aspect-ratio:4/5}
+.opt-pic{overflow:hidden}.opt-img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.opt-lg{grid-template-columns:10rem minmax(0,1fr) auto}.opt-lg .opt-img{aspect-ratio:4/5}
 .opt h4{font-size:1.25rem}.opt-meta,.opt-blurb{color:var(--soft);font-size:.96rem;margin-top:.25rem}
 .opt-inc{margin-top:.6rem;display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;font-size:.92rem;color:var(--soft)}.opt-inc li{position:relative;padding-inline-start:.9rem}.opt-inc li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:.45rem;height:1px;background:#a04a2a}
 .opt-price{margin-top:.6rem}.opt-price b{font:400 1.45rem/1.2 var(--display);margin-inline-end:.4rem}.opt-price em{color:var(--soft);font-size:.92rem}
@@ -344,7 +344,25 @@ p{text-wrap:pretty}
 }
 @media(max-width:560px){
   .field-row{grid-template-columns:minmax(0,1fr)}.form-card,.panel{margin-inline:calc(var(--pad)*-.5)}
-  .opt,.opt-lg{grid-template-columns:5.5rem minmax(0,1fr)}.opt-img{align-self:start}.opt-add{grid-column:1/-1;display:flex;align-items:center;justify-content:center}
+  .opt,.opt-lg{grid-template-columns:5.5rem minmax(0,1fr)}.opt-pic{align-self:start}.opt-add{grid-column:1/-1;display:flex;align-items:center;justify-content:center}
   .s-lab{font-size:.85rem}.steps li{display:grid;gap:.3rem}.step-nav:not(.step-nav-center) .btn{flex:1}
+}
+/* Framing chosen photo by photo in the admin; see tools/build/frame.js.
+   --x/--y is the point to keep in view, --xm/--ym its phone version. `scale`
+   is separate from `transform`, so zoom and the hover movement add up. */
+img.fr.fr,video.fr.fr{
+  --fx:var(--x,50);--fy:var(--y,50);--ff:var(--fit,cover);--fz:var(--zoom,1);
+  object-fit:var(--ff);object-position:calc(var(--fx)*1%) calc(var(--fy)*1%);
+  scale:var(--fz);transform-origin:calc(var(--fx)*1%) calc(var(--fy)*1%);
+}
+/* The menu lies across the top of a full-width banner. The higher the chosen
+   point, the further it is brought down clear of the menu; min() stops the
+   photo before its own top edge would show. */
+.hero-media :is(img,video).fr.fr[style*="--y"]{object-position:calc(var(--fx)*1%) min(0px,calc(var(--fy)*1% + var(--nav-h)*max(0,1 - var(--fy)/50)))}
+.hero-media :is(img,video).fr.fr[style*="contain"]{object-position:calc(var(--fx)*1%) calc(var(--fy)*1%)}
+/* "Show the whole photo" leaves bars; give them a colour that belongs. */
+img.fr[style*="contain"]{background:var(--sand)}:is(.hero-media,.cta) img.fr[style*="contain"]{background:var(--deep)}
+@media(max-width:760px){
+  img.fr.fr,video.fr.fr{--fx:var(--xm,var(--x,50));--fy:var(--ym,var(--y,50));--ff:var(--fitm,var(--fit,cover));--fz:var(--zoomm,var(--zoom,1))}
 }
 @media print{.nav,.mobile-cta,.bk-bar,.hero-pause{display:none}}

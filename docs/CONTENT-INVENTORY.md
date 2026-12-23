@@ -24,6 +24,20 @@ contact details and the photographs placed on the pages.
 
 "No description" marks a photo without alt text.
 
+Every photo slot also accepts these optional framing fields. Leave them out and
+the photo is centred and cropped to fill, as before.
+
+| Field | Example | Meaning |
+|---|---|---|
+| `position` | `"50% 15%"` | The point that must stay in view |
+| `mobilePosition` | `"72% 0%"` | The same, for screens up to 760px |
+| `fit` | `"contain"` | Show the whole photo; `"cover"` is the default |
+| `zoom` | `1.2` | 1 to 1.5, around the chosen point |
+| `mobileZoom` | `1.35` | The same, for screens up to 760px |
+
+`tools/build/frame.js` turns them into CSS variables for both the built pages
+and the admin preview. Social sharing images have no framing.
+
 ### Home (`index.html`)
 
 | Section | Text fields | Photos and films | Photo slots |

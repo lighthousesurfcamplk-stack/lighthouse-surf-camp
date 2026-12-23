@@ -23,7 +23,9 @@
         },
         {
           "src": "assets/img/img1155.jpg",
-          "alt": "A surfer riding a wave at Arugam Bay"
+          "alt": "A surfer riding a wave at Arugam Bay",
+          "position": "50% 40%",
+          "mobilePosition": "72% 40%"
         },
         {
           "src": "assets/img/dji0086.jpg",

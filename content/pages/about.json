@@ -112,7 +112,8 @@
       "type": "cta",
       "image": {
         "src": "assets/img/restaurant-16.jpg",
-        "alt": "Sunset over Light House Surf Camp"
+        "alt": "Sunset over Light House Surf Camp",
+        "position": "50% 75%"
       },
       "title": "Come surf with us.",
       "text": "Let the locals show you the best of Arugam Bay. Book your spot for the season today.",

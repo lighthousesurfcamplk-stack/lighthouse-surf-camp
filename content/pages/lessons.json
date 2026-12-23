@@ -19,7 +19,10 @@
       "slides": [
         {
           "src": "assets/img/surf-1.jpg",
-          "alt": "A surfer walking the beach with a board at Arugam Bay"
+          "alt": "A surfer walking the beach with a board at Arugam Bay",
+          "position": "63% 0%",
+          "mobilePosition": "72% 0%",
+          "mobileZoom": 1.35
         }
       ],
       "title": "From your first wave<br>to your best ride.",
@@ -183,7 +186,8 @@
         {
           "image": {
             "src": "assets/img/spot-baby.jpg",
-            "alt": "Baby Point beginner surf spot"
+            "alt": "Baby Point beginner surf spot",
+            "position": "93% 50%"
           },
           "tag": "Beginner",
           "title": "Baby Point",
@@ -210,7 +214,8 @@
         {
           "image": {
             "src": "assets/img/spot-lighthouse.jpg",
-            "alt": "Light House surf break at Sangamankanda"
+            "alt": "Light House surf break at Sangamankanda",
+            "position": "92% 50%"
           },
           "tag": "Secret Spot",
           "title": "Light House",
@@ -219,7 +224,8 @@
         {
           "image": {
             "src": "assets/img/spot-elephant.jpg",
-            "alt": "Elephant Rock surf and sunset"
+            "alt": "Elephant Rock surf and sunset",
+            "position": "93% 50%"
           },
           "tag": "All Levels",
           "title": "Elephant Rock",
@@ -259,7 +265,8 @@
       "type": "cta",
       "image": {
         "src": "assets/img/surf-2.jpg",
-        "alt": "A surfer carving a turn at Arugam Bay"
+        "alt": "A surfer carving a turn at Arugam Bay",
+        "mobilePosition": "78% 50%"
       },
       "title": "Ready to catch your first wave?",
       "text": "Book online in minutes — or message us and we'll build the perfect lesson plan for you.",

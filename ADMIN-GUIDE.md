@@ -142,6 +142,23 @@ the library or drop a new file in. Large photos are made smaller for you.
 JPG and PNG work; iPhone HEIC files need saving as JPG first. Write a short
 description too: screen readers and Google both use it.
 
+**To stop a photo cutting off a head:** open the photo and look for **Framing**.
+Click the part that must stay in view, or drag the marker. The nine dots jump to
+the corners, edges and centre; the sliders are for small moves. The two small
+pictures show the result on a computer and on a phone, and the dotted line on a
+banner is the bottom of the menu.
+
+- **Use separate framing on phones** gives phones their own point and zoom.
+- **Fill the frame** crops the photo to fit. **Show it all** never crops, and
+  leaves plain bands at the sides instead.
+- **Zoom** moves in closer. Use it when the marker alone cannot bring somebody
+  low enough to clear the menu.
+- **Reset to default** goes back to the centre.
+
+Framing belongs to the place, not the photo: the same picture can be framed
+differently on two pages. In **Photos**, open a picture to choose which place
+you are framing, or press **Use this framing everywhere**.
+
 **To add, move, hide or delete:** use the buttons at the right of each row. The
 eye hides something but keeps it, which is the better choice for a season. New
 rooms and packages start hidden so you can finish them first.

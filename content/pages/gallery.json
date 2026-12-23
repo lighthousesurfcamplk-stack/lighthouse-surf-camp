@@ -430,7 +430,8 @@
         {
           "image": {
             "src": "assets/img/surf-2.jpg",
-            "alt": "Instagram post — surfing Arugam Bay"
+            "alt": "Instagram post — surfing Arugam Bay",
+            "position": "95% 50%"
           },
           "href": "instagram:",
           "video": false
@@ -438,7 +439,8 @@
         {
           "image": {
             "src": "assets/img/surf-3.jpg",
-            "alt": "Instagram reel — riding a wave"
+            "alt": "Instagram reel — riding a wave",
+            "position": "100% 50%"
           },
           "href": "instagram:",
           "video": true

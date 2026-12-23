@@ -5,7 +5,7 @@
    WebP. Whatever sizes exist on disk are offered to the browser, and the
    real width and height are read from the file so the page never jumps
    while a photograph loads. */
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), frame = require('./frame.js');
 const ROOT = path.join(__dirname, '..', '..');
 const STEPS = [400, 640, 800, 960, 1280];
 const dirs = {}, sizes = {};
@@ -79,14 +79,14 @@ function tag(img, o, ctx) {
   if (!img || !img.src) return '';
   const s = sources(img.src), U = p => remote(p) ? p : ctx.root + p;
   const join = l => l.map(x => `${encodeURI(U(x[0]))} ${x[1]}w`).join(', ');
-  const sz = o.sizes || '100vw', lazy = !o.eager;
+  const sz = frame.sizes(o.sizes || '100vw', img), lazy = !o.eager;
   const at = [
     `src="${encodeURI(U(img.src))}"`,
     s.set && s.set.length ? `srcset="${join(s.set)}" sizes="${sz}"` : '',
     s.w ? `width="${s.w}" height="${s.h}"` : '',
     `alt="${ctx.attr(img.alt || '')}"`,
     lazy ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"',
-    o.cls ? `class="${o.cls}"` : ''
+    frame.attrs(img, o.cls, o.phone).trim()
   ].filter(Boolean).join(' ');
   return s.webp && s.webp.length
     ? `<picture><source type="image/webp" srcset="${join(s.webp)}" sizes="${sz}"><img ${at}></picture>`

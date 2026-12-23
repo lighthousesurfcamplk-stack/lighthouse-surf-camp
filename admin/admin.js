@@ -129,12 +129,114 @@
     drop(box, async f => { const u = await upload(f.slice(0, 1)); if (u[0]) swap(u[0].src); });
     draw(); return box;
   }
+  /* ---------- Framing ----------
+     Which part of a photo stays in view. Writes the five fields in KEYS onto the photo `get()` returns, and removes whichever is at its
+     ordinary value, so a photo put back as it was counts as unchanged. */
+  const FRAME = window.LHSC_FRAME, KEYS = ['position', 'mobilePosition', 'fit', 'zoom', 'mobileZoom'];
+  const kept = {};   // framing of a photo that was swapped out, in case it returns
+  /* A new photo starts centred; the point chosen for the old one means nothing. */
+  function swapPhoto(img, src) {
+    if (img.src === src) return img;
+    if (img.src) { kept[img.src] = {}; KEYS.forEach(k => { if (img[k] != null) kept[img.src][k] = img[k]; }); }
+    KEYS.forEach(k => { delete img[k]; }); img.src = src;
+    return Object.assign(img, kept[src]);
+  }
+  const PRESETS = ['Top left', 'Top', 'Top right', 'Left', 'Centre', 'Right', 'Bottom left', 'Bottom', 'Bottom right'];
+
+  function framing(get, fd, open) {
+    const natural = !!fd.natural, [wide, tall] = fd.shape || [0, 0], only = !natural && !wide;   // only: seen on phones alone
+    const parts = [], note = h('span.count'), sync = () => parts.forEach(p => p());
+    const put = (k, v) => { const i = get(); if (v == null) delete i[k]; else i[k] = v; };
+    const done = () => { sync(); S.touch(); patchSoon(); };
+    const split = () => !!(FRAME.point(get().mobilePosition) || get().mobileZoom);
+    let apart = split();
+
+    /* The whole photo with a marker on it, the nine presets, two sliders. */
+    function pointer(phone) {
+      const at = () => { const p = FRAME.place(get(), phone); return [p.x, p.y]; };
+      const set = (x, y) => {
+        const c = n => Math.round(Math.min(100, Math.max(0, n))), v = c(x) + '% ' + c(y) + '%';
+        if (phone) put('mobilePosition', v === (get().position || '50% 50%') ? null : v); else put('position', v === '50% 50%' ? null : v);
+        if (apart && !only) pv.device && pv.device(phone ? 'phone' : 'desktop');
+        done();
+      };
+      const mark = h('button.mark', { 'aria-label': 'Point to keep in view' + (phone ? ' on phones' : '') + '. Move it with the arrow keys.', onkeydown: e => {
+        const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return;
+        e.preventDefault(); const [x, y] = at(), n = e.shiftKey ? 10 : 1; set(x + d[0] * n, y + d[1] * n);
+      } });
+      const im = h('img', { alt: '', draggable: 'false' });
+      const stage = h('div.aimer', null, im, mark), from = e => { const r = im.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); };
+      stage.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); stage.setPointerCapture(e.pointerId); mark.focus({ preventScroll: true }); from(e); });
+      stage.addEventListener('pointermove', e => { if (stage.hasPointerCapture(e.pointerId)) from(e); });
+      const nine = PRESETS.map((n, i) => { const x = i % 3 * 50, y = Math.floor(i / 3) * 50; return [h('button', { 'aria-label': n, title: n, onclick: () => set(x, y) }, h('i')), x, y]; });
+      const slide = (axis, name) => {
+        const id = 'f' + ++uid, r = h('input', { id, type: 'range', min: 0, max: 100, step: 1, oninput: e => { const p = at(); p[axis] = +e.target.value; set(p[0], p[1]); } }), out = h('output', { for: id });
+        parts.push(() => { const v = at()[axis]; r.value = v; out.textContent = Math.round(v) + '%'; });
+        return h('div.slide', null, h('label', { for: id }, name), r, out);
+      };
+      parts.push(() => {
+        const [x, y] = at(), src = S.thumb(get().src); if (im.getAttribute('src') !== src) im.src = src;
+        mark.style.left = x + '%'; mark.style.top = y + '%';
+        nine.forEach(([b, px, py]) => b.setAttribute('aria-pressed', String(px === x && py === y)));
+      });
+      return h('div.point', null, stage, h('div.aim', null, h('div.nine', { role: 'group', 'aria-label': 'Quick positions' }, nine.map(n => n[0])), h('div.slides', null, slide(0, 'Across'), slide(1, 'Down'))));
+    }
+
+    /* What a guest will see, in the real shape of the frame. */
+    function sample(phone) {
+      const ratio = phone ? tall : wide, H = phone ? 132 : Math.min(120, 250 / ratio), im = h('img', { alt: '' });
+      const box = h('div.sample' + (fd.banner ? '.banner' : ''), { style: `height:${H}px;width:${H * ratio}px` }, im), nav = 84 * H * ratio / (phone ? 390 : 1280);
+      if (fd.banner) box.style.setProperty('--nav', nav + 'px');
+      parts.push(() => {
+        const p = FRAME.place(get(), phone), src = S.thumb(get().src); if (im.getAttribute('src') !== src) im.src = src;
+        const down = fd.banner && !p.whole ? `min(0px, calc(${p.y}% + ${nav * Math.max(0, 1 - p.y / 50)}px))` : p.y + '%';   // same sum as .hero-media .fr in style.css
+        im.style.cssText = `object-fit:${p.whole ? 'contain' : 'cover'};object-position:${p.x}% ${down};transform-origin:${p.x}% ${p.y}%;scale:${p.zoom}`;
+      });
+      return h('figure', null, box, h('figcaption', null, phone ? 'Phone' : 'Computer'));
+    }
+
+    /* A phone zoom equal to the ordinary one is not worth storing. */
+    function zoomer(phone) {
+      const id = 'f' + ++uid, out = h('output', { for: id }), r = h('input', { id, type: 'range', min: 1, max: 1.5, step: .05, oninput: e => {
+        const v = Math.round(e.target.value * 100) / 100;
+        if (phone) put('mobileZoom', v === (get().zoom || 1) ? null : v); else put('zoom', v > 1 ? v : null);
+        if (apart && !only) pv.device && pv.device(phone ? 'phone' : 'desktop');
+        done();
+      } });
+      parts.push(() => { const z = FRAME.place(get(), phone).zoom; r.value = z; out.textContent = Math.round(z * 100) + '%'; });
+      return h('div.slide', null, h('label', { for: id }, 'Zoom'), r, out);
+    }
+
+    const sep = h('div.point'), sepId = 'f' + ++uid, sw = h('input', { id: sepId, type: 'checkbox', checked: apart, onchange: e => { apart = e.target.checked; if (!apart) ['mobilePosition', 'mobileZoom'].forEach(k => put(k, null)); drawPhone(); done(); } });
+    let base = -1;   // where the phone part's updaters start in `parts`
+    const drawPhone = () => { sw.checked = apart; if (base >= 0) parts.length = base; const n = base = parts.length; sep.replaceChildren(...(apart ? [pointer(true), zoomer(true)] : [])); parts.slice(n).forEach(p => p()); };
+    const fits = [['', 'Fill the frame', 'Cover: the edges may be cropped'], ['contain', 'Show it all', 'Contain: may leave bars at the sides']].map(([v, l, t]) => { const b = h('button', { title: t, onclick: () => { put('fit', v || null); done(); } }, l); parts.push(() => b.setAttribute('aria-pressed', String((get().fit === 'contain') === !!v))); return b; });
+    const reset = btn('Reset to default', () => { KEYS.forEach(k => put(k, null)); apart = false; drawPhone(); done(); }, 'quiet');
+    parts.push(() => { const on = FRAME.framed(get()); note.textContent = on ? 'Adjusted' : 'Centred'; reset.disabled = !on; });
+
+    const el = h('details.framing', { open: !!open }, h('summary', null, 'Framing ', note),
+      h('div.framing-in', null,
+        h('p.help', null, natural ? 'Gallery photos are always shown whole. Zoom in to crop one; the marker is the point it closes in on.' : 'Click the part of the photo that must stay in view, or drag the marker.' + (fd.banner ? ' Room is left for the menu at the top.' : '')),
+        pointer(false), zoomer(false),
+        !natural && h('div.samples', null, !only && sample(false), sample(true)),
+        !only && !natural && h('div.check', null, sw, h('label', { for: sepId }, 'Use separate framing on phones')), sep,
+        !natural && h('div.seg', { role: 'group', 'aria-label': 'How the photo fills its frame' }, fits), h('div', null, reset)));
+    drawPhone(); sync(); return el;
+  }
+  /* The panel under a picker; it comes and goes with the photo itself. */
+  function framed(get, fd, open) {
+    const box = h('div'); let was;
+    const draw = () => { const src = (get() || {}).src; if (src === was) return; const o = box.firstChild ? box.firstChild.open : open; was = src; box.replaceChildren(...(src ? [framing(get, fd, o)] : [])); };
+    draw(); return [box, draw];
+  }
   function imageField(fd, obj, k) {
     const val = () => obj[k] || {};
     if (state.lang !== 'en') return val().alt ? translated(fd.label + ': description', val().alt) : null;
     const id = 'f' + ++uid;
     const set = (key, v) => { obj[k] = Object.assign({ src: '', alt: '' }, obj[k], { [key]: v }); };
-    return h('div.f', { role: 'group', 'aria-label': fd.label }, h('div.f-top', null, h('span.lab', null, fd.label)), picture(() => val().src, v => set('src', v), fd.label, true),
+    const [frame, reframe] = fd.frame === false ? [] : framed(() => obj[k], fd);
+    const swap = v => { obj[k] = swapPhoto(Object.assign({ src: '', alt: '' }, obj[k]), v); if (reframe) reframe(); };
+    return h('div.f', { role: 'group', 'aria-label': fd.label }, h('div.f-top', null, h('span.lab', null, fd.label)), picture(() => val().src, swap, fd.label, true), frame,
       h('label.sub', { for: id }, 'What the photo shows'), english(false, id, () => val().alt, v => set('alt', v), false, { placeholder: 'Read aloud to blind guests, and by Google' }), fd.help && h('p.help', null, fd.help));
   }
   function fileField(fd, obj, k) {
@@ -191,9 +293,10 @@
       }), h('button.shot.add', { onclick: () => picker(add, true) }, ic('plus'), 'Add photos'));
     };
     const edit = i => {
-      const l = get(), x = l[i], { body, close } = dialog('Photo ' + (i + 1) + ' of ' + l.length, 'small'), id = 'f' + ++uid;
+      const l = get(), x = l[i], { body, close } = dialog('Photo ' + (i + 1) + ' of ' + l.length, 'small beside'), id = 'f' + ++uid;
       const go = to => { l.splice(i, 1); l.splice(to, 0, x); S.touch(); draw(); close(); edit(to); };
-      body.append(picture(() => x.src, v => { x.src = v; draw(); }, 'Photo'), h('div.f', null, h('label', { for: id }, 'What the photo shows'), english(true, id, () => x.alt, v => { x.alt = v; }, false, { onblur: draw })),
+      const [frame, reframe] = framed(() => x, fd, true);
+      body.append(picture(() => x.src, v => { swapPhoto(x, v); reframe(); draw(); }, 'Photo'), frame, h('div.f', null, h('label', { for: id }, 'What the photo shows'), english(true, id, () => x.alt, v => { x.alt = v; }, false, { onblur: draw })),
         h('div.row', null, ibtn('left', 'Move earlier', () => go(i - 1), i === 0), ibtn('right', 'Move later', () => go(i + 1), i === l.length - 1),
           btn('Remove', () => { l.splice(i, 1); S.touch(); draw(); close(); toast('Photo removed from this page.', 'Undo', () => { l.splice(i, 0, x); S.touch(); draw(); }); }, 'quiet', 'trash'), h('span.grow'), btn('Done', close, 'main')));
     };
@@ -325,16 +428,25 @@
   function picker(fn, many) { const { body, close } = dialog(many ? 'Add photos' : 'Choose a photo', 'wide'); body.append(library(v => { fn(v); close(); }, many)); }
   function detail(x, redraw) {
     const { body, close } = dialog(x.src.split('/').pop(), 'small'), use = [...(S.usage()[x.src] || [])];
-    body.append(h('img.big', { src: S.thumb(x.src), alt: '' }), h('p.help', null, x.w ? x.w + ' × ' + x.h + ' pixels' : 'Drawing'),
+    /* One photo can sit in several frames, each with its own best crop. */
+    const slots = S.slots(x.src), id = 'f' + ++uid, hold = h('div'); let now = slots[0];
+    const pick = () => hold.replaceChildren(framing(() => now.img, now.fd, true)); if (now) pick();
+    const place = h('select', { id, onchange: e => { now = slots[+e.target.value]; pick(); } }, slots.map((s, i) => h('option', { value: i }, s.where)));
+    body.append(...[!slots.length && h('img.big', { src: S.thumb(x.src), alt: '' }), h('p.help', null, x.w ? x.w + ' × ' + x.h + ' pixels' : 'Drawing'),
+      slots.length && h('div', null, slots.length > 1 && [h('label.lab', { for: id }, 'Framing for'), place], hold, slots.length > 1 && btn('Use this framing everywhere', () => {
+        slots.forEach(s => { if (s !== now) KEYS.forEach(k => { if (now.img[k] == null) delete s.img[k]; else s.img[k] = now.img[k]; }); });
+        S.touch(); toast('Same framing in all ' + slots.length + ' places.');
+      }, 'quiet')),
       use.length ? h('div', null, h('p', null, 'Used on:'), h('ul.plain', null, use.map(u => h('li', null, u)))) : h('p', null, 'Not used anywhere on the website.'),
-      h('div.row.end', null, use.length ? h('p.help', null, 'To delete it, replace it in those places first.') : btn('Delete photo', () => { close(); ask('Delete this photo?', 'It leaves the library when you next publish. Until then you can bring it back with Discard all.', 'Delete', () => { S.removeImage(x.src); redraw(); }); }, 'danger', 'trash')));
+      h('div.row.end', null, use.length ? h('p.help', null, 'To delete it, replace it in those places first.') : btn('Delete photo', () => { close(); ask('Delete this photo?', 'It leaves the library when you next publish. Until then you can bring it back with Discard all.', 'Delete', () => { S.removeImage(x.src); redraw(); }); }, 'danger', 'trash'))].filter(Boolean));
   }
 
   /* ================= Preview ================= */
   const pv = { page: null, lang: null, timer: 0 };
   function preview() {
     const frame = h('iframe', { title: 'Preview of your draft', sandbox: 'allow-same-origin' }), hold = h('div.pv-hold', null, frame);
-    const tabs = ['desktop', 'phone'].map(d => h('button.ib', { 'aria-label': d === 'desktop' ? 'Computer' : 'Phone', title: d === 'desktop' ? 'Computer' : 'Phone', 'aria-pressed': String(state.device === d), onclick: e => { state.device = d; tabs.forEach(t => t.setAttribute('aria-pressed', String(t === e.currentTarget))); fit(); } }, ic(d === 'desktop' ? 'screen' : 'phone')));
+    const device = d => { state.device = d; tabs.forEach((t, i) => t.setAttribute('aria-pressed', String((i ? 'phone' : 'desktop') === d))); fit(); };
+    const tabs = ['desktop', 'phone'].map(d => h('button.ib', { 'aria-label': d === 'desktop' ? 'Computer' : 'Phone', title: d === 'desktop' ? 'Computer' : 'Phone', 'aria-pressed': String(state.device === d), onclick: () => device(d) }, ic(d === 'desktop' ? 'screen' : 'phone')));
     const live = h('a.b.quiet', { target: '_blank', rel: 'noopener' }, ic('external'), 'Live page');
     const name = h('span.pv-name');
     const el = h('aside.pv', { 'aria-label': 'Preview' }, h('div.pv-bar', null, name, h('span.grow'), tabs, live), hold);
@@ -345,7 +457,7 @@
       d.addEventListener('click', e => { e.preventDefault(); const s = e.target.closest('[data-sec]'); if (s && pv.onpick) pv.onpick(+s.dataset.sec); });
       if (pv.want != null) show(pv.want);
     });
-    Object.assign(pv, { frame, name, live, page: null });
+    Object.assign(pv, { frame, name, live, page: null, html: null, device: d => { if (state.device !== d) device(d); } });
     return el;
   }
   function tagSections(d) {
@@ -365,11 +477,27 @@
     pv.name.textContent = page(p) + (state.lang === 'en' ? '' : ', ' + S.TONGUES.find(t => t[0] === state.lang)[1]);
     const dir = { en: '', 'de-CH': 'ch/' }[state.lang]; pv.live.href = '/' + (dir == null ? state.lang + '/' : dir) + p + '.html';
     const d = pv.frame.contentDocument;
+    if (pv.page === p && pv.lang === state.lang && pv.html === html) return;   // patchPreview got there first
+    pv.html = html;
     if (pv.page === p && pv.lang === state.lang && d && d.body && d.body.firstElementChild) {
       d.body.innerHTML = new DOMParser().parseFromString(html, 'text/html').body.innerHTML; tagSections(d);
       const e = pv.want != null && d.querySelector(`[data-sec="${pv.want}"]`); if (e) e.classList.add('adm-on');
     } else pv.frame.srcdoc = html;
     pv.page = p; pv.lang = state.lang;
+  }
+
+  /* While a marker is dragged: move the photos in the preview without drawing
+     the page again, once a frame at most. */
+  let patching = false;
+  function patchSoon() { if (!patching) { patching = true; requestAnimationFrame(() => { patching = false; patchPreview(); }); } }
+  function patchPreview() {
+    const d = pv.frame && pv.frame.isConnected && pv.frame.contentDocument; if (!d || !d.body || pv.html == null) return;
+    let html; try { html = S.render(state.lang, pv.next); } catch (e) { console.error(e); return; }
+    const all = r => [...r.querySelectorAll('img,video')], a = all(d), b = all(new DOMParser().parseFromString(html, 'text/html'));
+    if (a.length !== b.length || a.some((x, i) => x.getAttribute('src') !== b[i].getAttribute('src'))) return;   // more has changed; the full redraw follows
+    a.forEach((x, i) => ['class', 'style'].forEach(k => { const v = b[i].getAttribute(k); if (v === x.getAttribute(k)) return; if (v == null) x.removeAttribute(k); else x.setAttribute(k, v); }));
+    /* Only claim the page is up to date if nothing but framing differs. */
+    const bare = s => s.replace(/<(img|video)[^>]*>/g, ''); if (bare(html) === bare(pv.html)) pv.html = html;
   }
 
   /* ================= Screens ================= */

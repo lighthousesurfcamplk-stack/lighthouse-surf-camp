@@ -19,7 +19,9 @@
       "slides": [
         {
           "src": "assets/img/img1155.jpg",
-          "alt": "A surfer riding a clean wave at Arugam Bay on a board from the Light House quiver"
+          "alt": "A surfer riding a clean wave at Arugam Bay on a board from the Light House quiver",
+          "position": "50% 40%",
+          "mobilePosition": "72% 40%"
         }
       ],
       "title": "Quality boards,<br>ready when you are.",
@@ -42,7 +44,8 @@
         {
           "image": {
             "src": "assets/img/spot-baby.jpg",
-            "alt": "Beginners paddling out on soft-tops in the calm water at Baby Point, Arugam Bay"
+            "alt": "Beginners paddling out on soft-tops in the calm water at Baby Point, Arugam Bay",
+            "position": "93% 50%"
           },
           "tag": "Beginner",
           "title": "Soft-Top Foamies",
@@ -51,7 +54,8 @@
         {
           "image": {
             "src": "assets/img/surf-1.jpg",
-            "alt": "A Light House coach walking the beach at Arugam Bay with a board under his arm"
+            "alt": "A Light House coach walking the beach at Arugam Bay with a board under his arm",
+            "position": "78% 50%"
           },
           "tag": "Improver",
           "title": "Funboards & Mini-Mals",
@@ -60,7 +64,8 @@
         {
           "image": {
             "src": "assets/img/surf-2.jpg",
-            "alt": "A surfer turning off the top of a wave at Arugam Bay"
+            "alt": "A surfer turning off the top of a wave at Arugam Bay",
+            "position": "82% 50%"
           },
           "tag": "Advanced",
           "title": "Shortboards",
@@ -69,7 +74,8 @@
         {
           "image": {
             "src": "assets/img/surf-3.jpg",
-            "alt": "A surfer trimming along a long, clean wall at Arugam Bay"
+            "alt": "A surfer trimming along a long, clean wall at Arugam Bay",
+            "position": "93% 50%"
           },
           "tag": "All Levels",
           "title": "Longboards",

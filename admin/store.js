@@ -262,6 +262,16 @@ window.LHSC_STORE = (function () {
     dig(S.docs[C('settings')], 'Settings');
     return m;
   }
+  /* Every frame a photograph sits in: { where, img, fd }. `img` is the draft
+     itself, so changing it changes that place. */
+  function slots(src) {
+    const out = [], strip = s => String(s).replace(/<[^>]*>/g, ' ').trim();
+    const into = where => (img, fd, name) => { if (img.src === src) out.push({ where: where + (name ? ': ' + strip(name) : ''), img, fd }); };
+    X.PAGES.forEach(([p, label]) => S.docs[P(p)].sections.forEach(s => { const T = X.SECTIONS[s.type]; if (T) X.photos(T.fields, s, into(label + ', ' + T.label.toLowerCase())); }));
+    S.docs[C('packages')].items.forEach(i => X.photos(X.PACKAGE, i, into('Packages'), i.name));
+    S.docs[C('experiences')].items.forEach(i => X.photos(i.category === 'stay' ? X.ROOM : X.ITEM, i, into('Rooms & prices'), i.name));
+    return out;
+  }
   function removeImage(src) {
     const u = S.uploads.findIndex(x => x.src === src);
     if (u >= 0) S.uploads.splice(u, 1); else if (!S.removed.includes(src)) S.removed.push(src);
@@ -377,7 +387,7 @@ window.LHSC_STORE = (function () {
     has: () => true, missing: new Set(), size: find, near: src => src,
     sources: src => { const z = find(src); return { set: '', webp: '', w: z.w, h: z.h }; },
     tag: (i, o, c) => { if (!i || !i.src) return ''; o = o || {}; const z = find(i.src);
-      return `<img src="${remote(i.src) ? c.attr(i.src) : c.root + encodeURI(i.src)}"${z.w ? ` width="${z.w}" height="${z.h}"` : ''} alt="${c.attr(i.alt || '')}"${o.eager ? '' : ' loading="lazy"'}${o.cls ? ` class="${o.cls}"` : ''}>`; }
+      return `<img src="${remote(i.src) ? c.attr(i.src) : c.root + encodeURI(i.src)}"${z.w ? ` width="${z.w}" height="${z.h}"` : ''} alt="${c.attr(i.alt || '')}"${o.eager ? '' : ' loading="lazy"'}${window.LHSC_FRAME.attrs(i, o.cls, o.phone)}>`; }
   };
   function render(lang, page) {
     site = site || window.LHSC_RENDER(images);
@@ -393,5 +403,5 @@ window.LHSC_STORE = (function () {
   }
 
   return Object.assign(S, { C, P, I, copy, same, start, touch, save, dirty, changes, discard, sentences, visitAll, carry, translate, setStale, staleOf, progress, worded,
-    addImage, addVideo, all, thumb, usage, removeImage, signIn, signOut, history, publish, watch, render, merge, slug });
+    addImage, addVideo, all, thumb, usage, slots, removeImage, signIn, signOut, history, publish, watch, render, merge, slug });
 })();

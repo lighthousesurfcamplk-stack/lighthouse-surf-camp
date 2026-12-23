@@ -3,7 +3,7 @@
    `c` is the page context: c.t() translates and expands plain text into
    safe HTML, c.link() resolves any destination the admin allows. */
 const icon = require('../../admin/icons.js');
-const img = require('./images.js');
+const img = require('./images.js'), frame = require('./frame.js');
 
 const LOGO = '<svg class="logo-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="beam" d="M17 11.500 5 7.500M17 14 5 18M27 11.500 39 7.500M27 14 39 18"/><path d="M18 16V10.500L22 6.500l4 4V16M16.500 16h11M18.300 16 15.500 35.500h13L25.700 16M17.200 24h9.600"/><path d="M8 39.500c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></svg>';
 
@@ -22,13 +22,13 @@ R.hero = (s, c) => {
   const home = c.page === 'index', slides = arr(s.slides);
   /* A phone gets the film's first frame as its opening picture; a computer
      gets the first photograph. Only one of the two is ever downloaded. */
-  const film = home && s.video;
-  const first = slides[0] ? img.tag(slides[0], { eager: true, sizes: '100vw', cls: 'slide on' }, c) : '';
-  const lead = film && s.poster && s.poster.src
-    ? `<picture class="slide on"><source media="(max-width:760px)" srcset="${c.root}${s.poster.src}">${first.replace(/^<picture>|<\/picture>$/g, '').replace(/ class="slide on"/, '')}</picture>` : first;
+  const film = home && s.video, still = film && s.poster && s.poster.src ? s.poster : null;
+  const first = slides[0] ? img.tag(slides[0], { eager: true, sizes: '100vw', cls: still ? '' : 'slide on', phone: still }, c) : '';
+  const lead = still
+    ? `<picture class="slide on"><source media="(max-width:760px)" srcset="${c.root}${still.src}">${first.replace(/^<picture>|<\/picture>$/g, '')}</picture>` : first;
   const rest = slides.slice(1).map(x => img.tag(x, { sizes: '100vw', cls: 'slide' }, c).replace(/ srcset=/g, ' data-srcset=').replace(/ src=/g, ' data-src=')).join('');
   const video = film || (home && s.videoDesktop)
-    ? `<video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-phone="${s.video ? c.root + s.video : ''}" data-wide="${s.videoDesktop ? c.root + s.videoDesktop : ''}"></video>` : '';
+    ? `<video${frame.attrs(s.poster, 'hero-video')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-phone="${s.video ? c.root + s.video : ''}" data-wide="${s.videoDesktop ? c.root + s.videoDesktop : ''}"></video>` : '';
   const stats = arr(s.stats);
   return `<section class="hero${home ? ' hero-home' : ''}" id="top"><div class="hero-media"${slides.length > 1 ? ' data-slides' : ''}>${lead}${rest}${video}</div>
 <div class="wrap hero-in"><div class="hero-copy"><h1>${c.t(s.title)}</h1>${s.lead ? `<p class="lead">${c.t(s.lead)}${s.leadMore ? ` <span class="more">${c.t(s.leadMore)}</span>` : ''}</p>` : ''}${btns(s.buttons, c)}${arr(s.trust).length ? `<ul class="hero-trust">${s.trust.map(x => `<li>${c.t(x)}</li>`).join('')}</ul>` : ''}</div>
@@ -59,7 +59,7 @@ R.packages = (s, c) => open(s) + head(s, c) + `<div class="packs" ${rail}>${c.da
 /* Prices are set like a printed menu: what, what is in it, how much. */
 R.prices = (s, c) => open(s) + head(s, c) + `<ul class="menu">${arr(s.items).map(i => { const it = i.product && c.data.byId[i.product]; const price = i.price ? c.price(i.price) : it ? c.money(it.price) : ''; return `<li class="${i.featured ? 'featured' : ''}"><div class="menu-what"><h3>${c.t(i.title)}</h3>${i.note ? `<p>${c.t(i.note)}</p>` : ''}${i.featured && i.badge ? `<span class="tag">${c.t(i.badge)}</span>` : ''}</div>${list(i.list, c, 'dots')}<div class="menu-price"><p class="rate"><b>${price}</b> <span>${c.t(i.unit)}</span></p>${btn(i.button, c, i.featured ? 'btn-gold' : 'btn-ghost')}</div></li>`; }).join('')}</ul>${s.footnote ? `<p class="footnote">${c.t(s.footnote)}</p>` : ''}` + shut;
 
-R.photoband = (s, c) => `<section class="band" id="${s.id}"><div class="band-in" ${rail}>${arr(s.items).map(i => `<figure>${img.tag(i.image, { sizes: '(max-width:700px) 70vw, 25vw' }, c)}${i.caption ? `<figcaption>${c.t(i.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>\n`;
+R.photoband = (s, c) => `<section class="band" id="${s.id}"><div class="band-in" ${rail}>${arr(s.items).map(i => `<figure><div class="pic">${img.tag(i.image, { sizes: '(max-width:700px) 70vw, 25vw' }, c)}</div>${i.caption ? `<figcaption>${c.t(i.caption)}</figcaption>` : ''}</figure>`).join('')}</div></section>\n`;
 
 R.quotes = (s, c) => {
   let q = c.data.reviews.items.slice().sort((a, b) => !!b.featured - !!a.featured);

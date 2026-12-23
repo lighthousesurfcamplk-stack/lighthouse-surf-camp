@@ -59,7 +59,8 @@
         {
           "image": {
             "src": "assets/img/td-kumana.jpg",
-            "alt": "Kumana National Park safari at sunset"
+            "alt": "Kumana National Park safari at sunset",
+            "position": "44% 50%"
           },
           "tag": "Wildlife",
           "title": "Kumana Safari",
@@ -86,7 +87,8 @@
         {
           "image": {
             "src": "assets/img/td-kudumbigala.jpg",
-            "alt": "Kudumbigala forest monastery"
+            "alt": "Kudumbigala forest monastery",
+            "position": "98% 50%"
           },
           "tag": "Culture",
           "title": "Kudumbigala Monastery",
@@ -95,7 +97,8 @@
         {
           "image": {
             "src": "assets/img/td-lahugala.jpg",
-            "alt": "Elephant at Lahugala National Park"
+            "alt": "Elephant at Lahugala National Park",
+            "position": "98% 50%"
           },
           "tag": "Wildlife",
           "title": "Lahugala National Park",
@@ -122,7 +125,8 @@
         {
           "image": {
             "src": "assets/img/td-fishing.jpg",
-            "alt": "Lagoon fishing at sunset"
+            "alt": "Lagoon fishing at sunset",
+            "position": "83% 50%"
           },
           "tag": "Local Life",
           "title": "Lagoon Fishing",
