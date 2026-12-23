@@ -30,6 +30,21 @@ window.LHSC_STORE = (function () {
   /* ---------- Loading ---------- */
   const getJSON = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(u + ' answered ' + r.status); return r.json(); };
 
+  /* Say what actually happened. GitHub answers a rate limit with 403 or 429 and
+     says in its headers or message when to come back; a plain 403 or 404 means
+     the account cannot reach the website. The draft is untouched either way. */
+  async function refusal(r) {
+    const said = ((await r.json().catch(() => ({}))) || {}).message || '';
+    const wait = Number(r.headers.get('retry-after')), reset = Number(r.headers.get('x-ratelimit-reset'));
+    const spent = r.headers.get('x-ratelimit-remaining') === '0';
+    if (r.status === 429 || (r.status === 403 && (wait || spent || /rate limit/i.test(said)))) {
+      const secs = wait || (spent && reset ? reset - Date.now() / 1000 : 60), m = Math.max(1, Math.ceil(secs / 60));
+      return 'GitHub has asked us to slow down. Try again in about ' + m + (m === 1 ? ' minute' : ' minutes') + '; your draft is safe.';
+    }
+    if (r.status === 403 || r.status === 404) return 'GitHub refused. This account may not have permission to change the website. Your draft is safe.';
+    return 'GitHub answered with an error (' + r.status + '). Please try again; your draft is safe.';
+  }
+
   async function gh(path, o) {
     o = o || {};
     const r = await fetch(/^https/.test(path) ? path : API + path, {
@@ -38,7 +53,7 @@ window.LHSC_STORE = (function () {
     });
     if (r.status === 401) { signOut(); throw new Error('Your sign-in has expired. Sign in again; your draft is safe.'); }
     if (!r.ok) {
-      const e = new Error(r.status === 403 ? 'GitHub refused. This account may not have permission to change the website, or GitHub is asking us to slow down.' : 'GitHub answered with an error (' + r.status + '). Please try again.');
+      const e = new Error(await refusal(r));
       e.status = r.status; throw e;
     }
     return r.json();

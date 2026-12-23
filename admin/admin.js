@@ -507,6 +507,8 @@
   }
   function problems() {
     const out = []; S.docs[C('packages')].items.concat(S.docs[C('experiences')].items).forEach(i => { if (!strip(i.name)) out.push('A room, lesson or package has no name.'); if (i.active !== false && !(i.price > 0)) out.push(i.name + ' has no price.'); });
+    /* A review added and left blank would show as an empty card with stars. */
+    S.docs[C('reviews')].items.forEach(r => { if (!strip(r.name || '') || !strip(r.text || '')) out.push('A review needs both a name and the guest’s words.'); });
     const k = S.docs[C('settings')].contact; if (!/^\d{8,15}$/.test(k.whatsapp)) out.push('The WhatsApp number must be digits only, with the country code: 94771066677.');
     if (!/^\S+@\S+\.\S+$/.test(k.email)) out.push('The email address in Settings does not look right.');
     return out;
