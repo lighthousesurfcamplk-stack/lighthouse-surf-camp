@@ -3,23 +3,18 @@
 
    GitHub sends the owner back here with a short-lived `code`. This function
    swaps it for an access token using the client secret - the one step that
-   cannot happen in a browser - and hands the token to the CMS window.
+   cannot happen in a browser - and hands the token to the admin window.
 
-   HOW THE TOKEN REACHES THE CMS
-   -----------------------------
-   This page is a popup. Decap is listening on the window that opened it, so
-   the two talk by postMessage, in the exact three-step handshake Decap's
-   auth client implements (decap-cms-lib-auth):
+   HOW THE TOKEN REACHES THE ADMIN
+   -------------------------------
+   This page is a popup opened by /admin/, and the two talk by postMessage:
 
      1. popup  -> opener : "authorizing:github"
-     2. opener -> popup  : the same string, echoed, revealing its origin
+     2. opener -> popup  : the same string, echoed
      3. popup  -> opener : "authorization:github:success:{json}"
 
-   Step 2 is what makes step 3 safe: the reply is addressed to the origin
-   the echo came from rather than to "*", so the token is never broadcast to
-   whatever else might be listening. Decap for its part ignores any message
-   whose origin is not its configured base_url, which admin/index.html sets
-   to this same site. Both ends therefore check the other.
+   Every message is addressed to, and accepted from, this site's own origin
+   only, so no other website can open this popup and collect the token.
 
    See api/auth.js for the setup and the environment variables.
 */
@@ -51,9 +46,9 @@ function sameSecret(a, b) {
   try { return crypto.timingSafeEqual(x, y); } catch (e) { return false; }
 }
 
-/* The handshake page, for both outcomes. Decap recognises
+/* The handshake page, for both outcomes. The admin recognises
    "authorization:<provider>:success:<json>" and ":error:<json>", so an
-   error gets reported in the CMS instead of leaving the popup sitting
+   error gets reported in the admin instead of leaving the popup sitting
    there with the owner guessing. */
 function handshake(res, code, status, content) {
   /* JSON.stringify gives a safe JS string literal; escaping "<" as well
@@ -79,11 +74,13 @@ function handshake(res, code, status, content) {
     '<script>(function(){' +
     'var sent=false;' +
     'function reply(e){' +
-      /* Only answer the echo of our own opening message. */
-      'if(sent||e.data!=="authorizing:' + PROVIDER + '")return;' +
+      /* Only answer the echo of our own opening message, and only from this
+         same site. Without the origin check any website could open this
+         popup and be handed a token that can write to the repository. */
+      'if(sent||e.origin!==location.origin||e.source!==window.opener||e.data!=="authorizing:' + PROVIDER + '")return;' +
       'sent=true;' +
       'window.removeEventListener("message",reply,false);' +
-      'window.opener.postMessage(' + literal + ',e.origin);' +
+      'window.opener.postMessage(' + literal + ',location.origin);' +
     '}' +
     'if(!window.opener){' +
       'document.getElementById("m").textContent=' +
@@ -92,7 +89,7 @@ function handshake(res, code, status, content) {
       'return;' +
     '}' +
     'window.addEventListener("message",reply,false);' +
-    'window.opener.postMessage("authorizing:' + PROVIDER + '","*");' +
+    'window.opener.postMessage("authorizing:' + PROVIDER + '",location.origin);' +
     '})();</script></body></html>'
   );
 }

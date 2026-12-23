@@ -1,0 +1,170 @@
+{
+  "seo": {
+    "title": "Surfboard Rentals in Arugam Bay, Sri Lanka | Light House",
+    "description": "Surfboard hire in Arugam Bay, Sri Lanka. Soft-tops, funboards, shortboards and longboards in top condition. From $4 an hour, free beach delivery.",
+    "keywords": "surfboard rental Arugam Bay, surfboard hire Sri Lanka, rent a surfboard Sri Lanka, Surf School Sri Lanka",
+    "ogTitle": "A Board for Every Wave in Arugam Bay",
+    "ogDescription": "Surfboard hire in Arugam Bay, Sri Lanka. Soft-tops, funboards, shortboards and longboards in top condition. From $4 an hour, free beach delivery.",
+    "image": {
+      "src": "assets/img/img1155.jpg",
+      "alt": "A surfer riding a clean wave at Arugam Bay"
+    },
+    "crumb": "Surfboard Rentals",
+    "footerLine": "Surfboard Rentals Arugam Bay · Surf Board Hire Sri Lanka"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/img1155.jpg",
+          "alt": "A surfer riding a clean wave at Arugam Bay on a board from the Light House quiver"
+        }
+      ],
+      "title": "Quality boards,<br>ready when you are.",
+      "lead": "A quiver for every wave and every level — all kept in top condition. Rent by the hour, day or week, with free delivery to the beach and a leash and wax thrown in.",
+      "buttons": [
+        {
+          "label": "Reserve a Board",
+          "href": "book.html",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "type": "tiles",
+      "theme": "deep",
+      "title": "Find your perfect board.",
+      "intro": "Not sure what suits you? Tell us your level and the spot, and we'll match you to the right board.",
+      "items": [
+        {
+          "image": {
+            "src": "assets/img/spot-baby.jpg",
+            "alt": "Beginners paddling out on soft-tops in the calm water at Baby Point, Arugam Bay"
+          },
+          "tag": "Beginner",
+          "title": "Soft-Top Foamies",
+          "text": "Stable, safe and forgiving — the easiest way to catch waves and learn. 7'–8'."
+        },
+        {
+          "image": {
+            "src": "assets/img/surf-1.jpg",
+            "alt": "A Light House coach walking the beach at Arugam Bay with a board under his arm"
+          },
+          "tag": "Improver",
+          "title": "Funboards & Mini-Mals",
+          "text": "The step-up board: paddle power with more glide. Great for progressing surfers. 6'6\"–7'6\"."
+        },
+        {
+          "image": {
+            "src": "assets/img/surf-2.jpg",
+            "alt": "A surfer turning off the top of a wave at Arugam Bay"
+          },
+          "tag": "Advanced",
+          "title": "Shortboards",
+          "text": "Performance boards for steep, fast point breaks. Throw turns and chase barrels. 5'8\"–6'4\"."
+        },
+        {
+          "image": {
+            "src": "assets/img/surf-3.jpg",
+            "alt": "A surfer trimming along a long, clean wall at Arugam Bay"
+          },
+          "tag": "All Levels",
+          "title": "Longboards",
+          "text": "Classic glide for small, clean days. Cross-step, nose-ride and cruise the long rights. 8'–9'."
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "type": "prices",
+      "theme": "paper",
+      "title": "Flexible rates, fair prices.",
+      "intro": "Prices in USD. Includes leash, wax and free beach delivery within Arugam Bay. Weekly rates save you the most.",
+      "items": [
+        {
+          "title": "Hourly",
+          "product": "",
+          "price": "$4",
+          "unit": "/ hour",
+          "note": "2-hour minimum",
+          "list": [
+            "Any board type",
+            "Leash & wax included",
+            "Perfect for a quick session"
+          ],
+          "featured": false,
+          "button": {
+            "label": "Reserve",
+            "href": "book.html",
+            "style": "outline"
+          }
+        },
+        {
+          "title": "Daily",
+          "product": "rental-day",
+          "price": "",
+          "unit": "/ day",
+          "note": "24-hour rental",
+          "list": [
+            "Any board type",
+            "Free beach delivery",
+            "Swap boards anytime",
+            "Leash & wax included"
+          ],
+          "featured": true,
+          "badge": "Most Popular",
+          "button": {
+            "label": "Reserve",
+            "href": "book.html",
+            "style": "accent"
+          }
+        },
+        {
+          "title": "Weekly",
+          "product": "rental-week",
+          "price": "",
+          "unit": "/ week",
+          "note": "7 days · best value",
+          "list": [
+            "Unlimited board swaps",
+            "Free delivery & pickup",
+            "Repairs covered",
+            "Leash & wax included"
+          ],
+          "featured": false,
+          "button": {
+            "label": "Reserve",
+            "href": "book.html",
+            "style": "outline"
+          }
+        }
+      ],
+      "footnote": "Need a board for your whole stay? Rentals are free with most <a href=\"packages.html\">camp packages</a>."
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-16.jpg",
+        "alt": "Sunset over Light House Surf Camp"
+      },
+      "title": "Grab a board and paddle out.",
+      "text": "Reserve online or message us — we'll have your board waiting on the sand.",
+      "buttons": [
+        {
+          "label": "Reserve a Board",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "WhatsApp Us",
+          "href": "whatsapp:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

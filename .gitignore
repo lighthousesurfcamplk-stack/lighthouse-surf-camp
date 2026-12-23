@@ -19,3 +19,9 @@ desktop.ini
 *.swp
 .idea/
 .vscode/
+
+# What Vercel serves. Written by tools/i18n-build.js during a deployment.
+public/
+
+# Screenshots and one-off check scripts
+.shots/

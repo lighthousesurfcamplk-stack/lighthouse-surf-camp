@@ -1,0 +1,25 @@
+{
+  "seo": {
+    "title": "Booking Received | Light House Surf Camp",
+    "description": "Your booking request has reached the Light House Surf Camp team in Arugam Bay. We confirm every reservation by email within 24 hours.",
+    "keywords": "",
+    "ogTitle": "Booking Received | Light House Surf Camp",
+    "ogDescription": "Your booking request has reached the Light House Surf Camp team in Arugam Bay. We confirm every reservation by email within 24 hours.",
+    "image": {
+      "src": "assets/img/restaurant-12.jpg",
+      "alt": "Sunset over Light House Surf Camp"
+    },
+    "crumb": "Thank you",
+    "footerLine": ""
+  },
+  "sections": [
+    {
+      "id": "thankyou",
+      "type": "thankyou",
+      "image": {
+        "src": "assets/img/restaurant-12.jpg",
+        "alt": "Sunset over Light House Surf Camp"
+      }
+    }
+  ]
+}

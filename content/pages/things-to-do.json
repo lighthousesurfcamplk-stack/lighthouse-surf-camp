@@ -1,0 +1,215 @@
+{
+  "seo": {
+    "title": "Things to Do in Arugam Bay, Sri Lanka | Light House",
+    "description": "Kumana and Lahugala safaris, Pottuvil lagoon trips, Elephant Rock sunsets and ancient temples. Plan your east-coast Sri Lanka adventure with us.",
+    "keywords": "things to do Arugam Bay, Kumana National Park safari, Pottuvil lagoon, Elephant Rock, Lahugala, Arugam Bay activities, east coast Sri Lanka",
+    "ogTitle": "Safaris, Sunsets and Temples Around Arugam Bay",
+    "ogDescription": "Kumana and Lahugala safaris, Pottuvil lagoon trips, Elephant Rock sunsets and ancient temples. Plan your east-coast Sri Lanka adventure with us.",
+    "image": {
+      "src": "assets/img/dji0086.jpg",
+      "alt": "Aerial of the Arugam Bay coastline and palm forest, Sri Lanka"
+    },
+    "crumb": "Things to Do",
+    "footerLine": "Things to Do · Arugam Bay, Sri Lanka"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/dji0086.jpg",
+          "alt": "Aerial of the Arugam Bay coastline and palm forest, Sri Lanka"
+        }
+      ],
+      "title": "Things to do in<br>Arugam Bay.",
+      "lead": "Ranked among the world's ten best surf destinations, Arugam Bay is so much more than its waves — a wild east coast of empty beaches, lagoons full of wildlife, ancient temples and elephant-dotted national parks. Here's how to fill the hours between sessions.",
+      "buttons": [
+        {
+          "label": "Plan Your Trip",
+          "href": "book.html",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "type": "split",
+      "theme": "paper",
+      "flip": false,
+      "image": {
+        "src": "assets/img/ea001.jpg",
+        "alt": "The wild east coast around Arugam Bay"
+      },
+      "title": "A coastline that teaches, too.",
+      "paragraphs": [
+        "On Sri Lanka's east coast, Arugam Bay is a true tropical paradise — the best surf conditions, clean white-sand beaches, crimson sunsets and a warm, welcoming culture. What makes it special is the variety: around ten surf spots within a 30-minute tuk-tuk ride, and just as many adventures inland and along the coast.",
+        "June to October is peak season, when the waves are at their best and the bay comes alive. We'll help you arrange every excursion — just ask at the camp."
+      ],
+      "numbered": false,
+      "wide": true
+    },
+    {
+      "id": "tiles",
+      "type": "tiles",
+      "theme": "sand",
+      "title": "Fill your days.",
+      "intro": "From dawn safaris to sunset hikes — a few of our favourite ways to explore. All bookable locally through the camp.",
+      "items": [
+        {
+          "image": {
+            "src": "assets/img/td-kumana.jpg",
+            "alt": "Kumana National Park safari at sunset"
+          },
+          "tag": "Wildlife",
+          "title": "Kumana Safari",
+          "text": "A half-day jeep safari — elephants, leopards and thousands of birds across 35,000 hectares."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-elephantsunset.jpg",
+            "alt": "Sunset from Elephant Rock"
+          },
+          "tag": "Sunset",
+          "title": "Elephant Rock",
+          "text": "A short climb to the finest sunrise and sunset views in the whole bay."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-lagoon.jpg",
+            "alt": "Pottuvil Lagoon mangrove boat trip"
+          },
+          "tag": "Eco Tour",
+          "title": "Pottuvil Lagoon",
+          "text": "Canoe through mangroves to spot crocodiles, monitors and abundant birdlife."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-kudumbigala.jpg",
+            "alt": "Kudumbigala forest monastery"
+          },
+          "tag": "Culture",
+          "title": "Kudumbigala Monastery",
+          "text": "A forest monastery with caves, trails and sweeping coastal views from the peak."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-lahugala.jpg",
+            "alt": "Elephant at Lahugala National Park"
+          },
+          "tag": "Wildlife",
+          "title": "Lahugala National Park",
+          "text": "A small elephant sanctuary — a 150-strong herd gathers at the watering hole at sunset."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-muhudu.jpg",
+            "alt": "Muhudu Maha Viharaya temple by the sea"
+          },
+          "tag": "Heritage",
+          "title": "Muhudu Maha Viharaya",
+          "text": "A 2,000-year-old beachside temple of ancient stupas and statues, magic at golden hour."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-yoga.jpg",
+            "alt": "Sunrise beach yoga at Arugam Bay"
+          },
+          "tag": "Wellness",
+          "title": "Yoga & Wellness",
+          "text": "Sunrise yoga, Ayurveda and sound healing — explore our full wellness menu."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-fishing.jpg",
+            "alt": "Lagoon fishing at sunset"
+          },
+          "tag": "Local Life",
+          "title": "Lagoon Fishing",
+          "text": "Join local fishermen on the lagoon for a relaxed, scenic glimpse of traditional methods."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-shopping.jpg",
+            "alt": "Arugam Bay main street shopping"
+          },
+          "tag": "Shopping",
+          "title": "Main Street",
+          "text": "Souvenirs, custom Arugam Bay clothing and great-value finds along the bustling main street."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-nightlife.jpg",
+            "alt": "Beach nightlife in Arugam Bay"
+          },
+          "tag": "After Dark",
+          "title": "Night Life",
+          "text": "Beach bars, buffets, bonfires and the freshest seafood served late into the night."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-culinary.jpg",
+            "alt": "Sri Lankan cuisine — rice and curry"
+          },
+          "tag": "Food",
+          "title": "Local Cuisine",
+          "text": "Sri Lankan rice & curry, hoppers and fresh seafood — prepared with love."
+        },
+        {
+          "image": {
+            "src": "assets/img/td-sunrise.jpg",
+            "alt": "Sunrise and sunset over Arugam Bay"
+          },
+          "tag": "Golden Hour",
+          "title": "Sunrise & Sunset",
+          "text": "East-coast sunrises straight from the sea, and unforgettable beach sunsets."
+        }
+      ]
+    },
+    {
+      "id": "split-2",
+      "type": "split",
+      "theme": "deep",
+      "flip": true,
+      "image": {
+        "src": "assets/img/others-1.jpg",
+        "alt": "Sunrise and sunset over Arugam Bay"
+      },
+      "title": "Catch the sunrise, chase the sunset.",
+      "paragraphs": [
+        "Being a bay on the east coast, watching the sun rise straight out of the ocean is not only easy — it's magnificent. Head to the beach just before dawn to find your spot, and end the day with golden light from Elephant Rock. The perfect bookends to a day in paradise."
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "See the Gallery",
+          "href": "gallery.html",
+          "style": "accent"
+        }
+      ],
+      "wide": true
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-16.jpg",
+        "alt": "Sunset over Light House Surf Camp"
+      },
+      "title": "Surf, explore, restore.",
+      "text": "Stay with us and we'll arrange every safari, lagoon trip and excursion — so all you have to do is enjoy the wild east coast.",
+      "buttons": [
+        {
+          "label": "Book Your Stay",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "Ask on WhatsApp",
+          "href": "whatsapp:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

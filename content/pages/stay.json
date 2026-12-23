@@ -1,0 +1,148 @@
+{
+  "seo": {
+    "title": "Stay | Jungle Cabanas & Sea-View Rooms, Arugam Bay",
+    "description": "Hand-built jungle wooden cabanas, sea-view hammock suites and garden bungalows at our boutique eco surf retreat in Arugam Bay. From $10 a night.",
+    "keywords": "Arugam Bay accommodation, surf camp accommodation Sri Lanka, jungle cabana Arugam Bay, eco resort Sri Lanka, where to stay Arugam Bay",
+    "ogTitle": "Sleep in a Jungle Cabana Above the Sea",
+    "ogDescription": "Hand-built jungle wooden cabanas, sea-view hammock suites and garden bungalows at our boutique eco surf retreat in Arugam Bay. From $10 a night.",
+    "image": {
+      "src": "assets/img/cabana3-11.jpg",
+      "alt": "Jungle wooden cabana by the sea at Light House Surf Camp"
+    },
+    "crumb": "Stay",
+    "footerLine": "Arugam Bay Accommodation · Eco Surf Retreat Sri Lanka"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/cabana3-11.jpg",
+          "alt": "Jungle wooden cabana by the sea at Light House Surf Camp"
+        }
+      ],
+      "title": "Hand-built. Hidden in green.",
+      "lead": "Every cabana and room at Light House is crafted from timber, natural-wood and thatch, raised gently among the palms. Fall asleep to the sound of the surf and wake to birdsong and ocean light.",
+      "buttons": [
+        {
+          "label": "Check Availability",
+          "href": "book.html",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "rooms",
+      "type": "rooms",
+      "theme": "paper",
+      "title": "Seven ways to stay.",
+      "intro": "Sea-view wooden cabanas hand-built from natural wood and coconut thatch, a mountain bungalow, a beachfront cabana and a bright mixed dorm — every one with fresh linens, mosquito nets and breakfast included.",
+      "detailed": true
+    },
+    {
+      "id": "cards",
+      "type": "cards",
+      "theme": "deep",
+      "title": "Everything for an easy stay.",
+      "items": [
+        {
+          "icon": "cup",
+          "title": "Breakfast",
+          "text": "Tropical fruit, hoppers and fresh coffee each morning."
+        },
+        {
+          "icon": "surf",
+          "title": "Surf Access",
+          "text": "Steps from the break, with boards & lessons on site."
+        },
+        {
+          "icon": "cutlery",
+          "title": "Restaurant & Bar",
+          "text": "Our beachfront restaurant of natural wood & coconut leaves, open all day."
+        },
+        {
+          "icon": "yoga",
+          "title": "Yoga & Garden",
+          "text": "Sunrise yoga and lush gardens to wander and unwind."
+        },
+        {
+          "icon": "van",
+          "title": "Transfers",
+          "text": "Airport pick-up, tuk-tuks and bike rentals arranged."
+        },
+        {
+          "icon": "binoculars",
+          "title": "Tours",
+          "text": "Safaris, lagoon trips and temple visits on request."
+        },
+        {
+          "icon": "bed",
+          "title": "Fresh Linens",
+          "text": "Clean linens, towels and mosquito nets in every room."
+        },
+        {
+          "icon": "moon",
+          "title": "Beach Nights",
+          "text": "BBQ nights, bonfires and live music under the stars."
+        }
+      ]
+    },
+    {
+      "id": "photoband",
+      "type": "photoband",
+      "items": [
+        {
+          "image": {
+            "src": "assets/img/cabana3-10.jpg",
+            "alt": "Wooden cabana with timber steps"
+          },
+          "caption": "The cabanas"
+        },
+        {
+          "image": {
+            "src": "assets/img/cabana2-1.jpg",
+            "alt": "Hammock terrace"
+          },
+          "caption": "Deck life"
+        },
+        {
+          "image": {
+            "src": "assets/img/dome-4.jpg",
+            "alt": "Canopy room interior"
+          },
+          "caption": "Canopy rooms"
+        },
+        {
+          "image": {
+            "src": "assets/img/cabana2-8.jpg",
+            "alt": "Two-storey thatched cabana among trees"
+          },
+          "caption": "In the trees"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-16.jpg",
+        "alt": "Sunset over Light House Surf Camp"
+      },
+      "title": "Stay with us this season.",
+      "text": "Cabanas are limited and the best weeks book early. Reserve direct for our best rates and a personal welcome.",
+      "buttons": [
+        {
+          "label": "Book Your Stay",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "Ask on WhatsApp",
+          "href": "whatsapp:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

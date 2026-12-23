@@ -881,7 +881,7 @@
          failed — settings.json among it — so contact.whatsapp is precisely
          the thing we do not have. Keep it in step with
          content/settings.json → contact.whatsapp by hand. */
-      a.href = 'https://wa.me/94771066677';
+      a.href = (document.querySelector('a[href*="wa.me/"]') || {}).href || 'https://wa.me/94771066677';
       a.target = '_blank';
       a.rel = 'noopener';
       a.textContent = t('Book on WhatsApp');

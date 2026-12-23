@@ -1,0 +1,291 @@
+{
+  "seo": {
+    "title": "Ayurveda, Yoga & Sound Healing | Arugam Bay, Sri Lanka",
+    "description": "Ayurvedic treatments with a resident physician, daily yoga and breathwork, and sound bath sessions at Light House Surf Camp, Arugam Bay.",
+    "keywords": "Ayurveda Arugam Bay, yoga Sri Lanka, sound healing, Panchakarma Sri Lanka, Abhyanga massage, Shirodhara, wellness retreat Arugam Bay, holistic health Sri Lanka",
+    "ogTitle": "Ayurveda, Yoga and Sound Healing by the Sea",
+    "ogDescription": "Ayurvedic treatments with a resident physician, daily yoga and breathwork, and sound bath sessions at Light House Surf Camp, Arugam Bay.",
+    "image": {
+      "src": "assets/img/others-1.jpg",
+      "alt": "Serene palm-fringed sunset over the sea at Arugam Bay"
+    },
+    "crumb": "Wellness",
+    "footerLine": "Ayurveda · Yoga · Sound Healing · Arugam Bay"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/others-1.jpg",
+          "alt": "Serene palm-fringed sunset over the sea at Arugam Bay"
+        }
+      ],
+      "title": "Ayurveda · Yoga<br>· Sound Healing",
+      "lead": "The best time to restore your body and mind is on holiday. Slow down, breathe, and tune in — with ancient Ayurvedic remedies, daily yoga, and the deep stillness of sound. Rest, re-set, nourish, detox.",
+      "buttons": [
+        {
+          "label": "Book a Session",
+          "href": "book.html",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "type": "cards",
+      "theme": "paper",
+      "title": "Heal the body, quiet the mind.",
+      "intro": "Add any of our holistic sessions to your surf escape — on their own, or woven into a deeper wellness stay.",
+      "items": [
+        {
+          "icon": "leaf",
+          "title": "Ayurveda",
+          "text": "The 5,000-year-old science of life. Personalised treatments and nutrition prescribed by a resident Ayurvedic physician to rebalance your doshas and draw out toxins.",
+          "link": {
+            "label": "Explore treatments",
+            "href": "#ayurveda"
+          }
+        },
+        {
+          "icon": "yoga",
+          "title": "Yoga & Breathwork",
+          "text": "Classical Hatha yoga and pranayama at sunrise, gently aligned to your constitution — to build strength, ease, and a calm, focused mind before or after the surf.",
+          "link": {
+            "label": "Explore yoga",
+            "href": "#yoga"
+          }
+        },
+        {
+          "icon": "sound",
+          "title": "Sound Healing",
+          "text": "Lie back as singing bowls, gongs and chimes wash over you. Sound baths slow the breath, settle the nervous system and guide you into profound rest.",
+          "link": {
+            "label": "Explore sound",
+            "href": "#sound"
+          }
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "type": "split",
+      "theme": "deep",
+      "anchor": "ayurveda",
+      "flip": false,
+      "image": {
+        "src": "assets/img/a10.jpg",
+        "alt": "Ayurvedic treatment — food and touch as medicine"
+      },
+      "title": "Food & touch as medicine.",
+      "paragraphs": [
+        "In partnership with <b>Lotus Traditional Ayurveda</b>, our holistic sessions are guided by resident physician <b>Dr. Swarna</b>. Every journey begins with a private consultation and pulse diagnosis, from which a treatment and nutrition plan is designed for your unique constitution."
+      ],
+      "list": [
+        "Private consultation & pulse diagnosis",
+        "Personalised dosha-based nutrition & herbal teas",
+        "Single treatments or multi-day Panchakarma detox",
+        "Accredited by the Dept. of Ayurveda, Sri Lanka"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "Book Ayurveda",
+          "href": "book.html",
+          "style": "accent"
+        }
+      ],
+      "wide": true
+    },
+    {
+      "id": "cards-2",
+      "type": "cards",
+      "theme": "sand",
+      "title": "The healing arts.",
+      "intro": "Each therapy is prescribed individually by Dr. Swarna based on your constitution and intentions. A selection of what's available:",
+      "items": [
+        {
+          "icon": "leaf",
+          "title": "Abhyanga",
+          "text": "A grounding warm-oil massage of the head, face, body and feet. Calms the nervous system, improves circulation and prepares the body for deeper therapies."
+        },
+        {
+          "icon": "drop",
+          "title": "Shirodhara",
+          "text": "A continuous, rhythmic stream of warm medicated oil poured over the third eye. Profoundly calming — especially for stress, insomnia and anxiety."
+        },
+        {
+          "icon": "steam",
+          "title": "Swedana",
+          "text": "Herbal steam therapy that opens the channels, loosens deep-seated toxins and lets medicinal herbs penetrate the tissues. Deeply relaxing after massage."
+        },
+        {
+          "icon": "grain",
+          "title": "Kizhi",
+          "text": "Warm herbal poultices pressed and massaged over the body — generating therapeutic heat that loosens stiff joints, revives muscles and boosts circulation."
+        },
+        {
+          "icon": "lotus",
+          "title": "Panchakarma Detox",
+          "text": "Ayurveda's complete bio-purification — a guided multi-day sequence of cleansing therapies to eliminate toxins and rebalance body, mind and spirit. On request."
+        },
+        {
+          "icon": "cup",
+          "title": "Ayurvedic Nutrition",
+          "text": "Three dosha-balanced meals and herbal drinks prepared as medicine — the timeless art of eating in alignment with your body and the seasons."
+        }
+      ]
+    },
+    {
+      "id": "split-2",
+      "type": "split",
+      "theme": "paper",
+      "anchor": "yoga",
+      "flip": true,
+      "image": {
+        "src": "assets/img/a12.jpg",
+        "alt": "A calm sea-view space to begin the day with yoga and breathwork"
+      },
+      "title": "Begin the day in balance.",
+      "paragraphs": [
+        "Roll out your mat to the sound of the waves. Our gentle, classical Hatha practice and pranayama (breathwork) are aligned to your dosha — building flexibility and strength, easing the body after a session, and steadying the mind."
+      ],
+      "list": [
+        "Sunrise Hatha yoga & classical pranayama",
+        "Dosha-aligned, all levels welcome",
+        "Drop-in classes or private sessions",
+        "The perfect complement to surf & Ayurveda"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "Book Yoga",
+          "href": "book.html",
+          "style": "solid"
+        }
+      ],
+      "wide": true
+    },
+    {
+      "id": "split-3",
+      "type": "split",
+      "theme": "teal",
+      "anchor": "sound",
+      "flip": false,
+      "image": {
+        "src": "assets/img/a15.jpg",
+        "alt": "Sunset sound healing session by the sea"
+      },
+      "title": "Let the sound carry you.",
+      "paragraphs": [
+        "Our sound healing is led by <b>Samyada</b>. Close your eyes and surrender as singing bowls, gongs and voice move through the body, slowing the breath, releasing tension and guiding the nervous system into deep, restorative stillness. From beachside group sound baths to deeply personal 1:1 treatments — there's a session for every state of being."
+      ],
+      "list": [
+        "Group sound baths on the beach & in nature, plus sound ceremonies",
+        "1:1 sound massage, reflexology sound & sound therapy with voice",
+        "Partner sound healing — share the experience together",
+        "Water sound healing — 1:1 & group sessions",
+        "Weekly group sound healing sessions in Arugam Bay"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "Book Sound Healing",
+          "href": "book.html",
+          "style": "accent"
+        }
+      ],
+      "wide": true
+    },
+    {
+      "id": "prices",
+      "type": "prices",
+      "theme": "paper",
+      "title": "Book your holistic session.",
+      "intro": "Indicative per-session rates below. Multi-day Ayurveda and Panchakarma programmes are tailored on request after your consultation.",
+      "items": [
+        {
+          "title": "Ayurvedic Consultation",
+          "product": "",
+          "price": "$25",
+          "unit": "/ session",
+          "note": "Pulse diagnosis & plan",
+          "list": [
+            "Private session with Dr. Swarna",
+            "Personalised dosha assessment",
+            "Treatment & nutrition plan"
+          ],
+          "featured": false,
+          "button": {
+            "label": "Book",
+            "href": "book.html",
+            "style": "outline"
+          }
+        },
+        {
+          "title": "Signature Treatments",
+          "product": "",
+          "price": "$30",
+          "unit": "+ / session",
+          "note": "Abhyanga · Shirodhara · more",
+          "list": [
+            "Abhyanga oil massage — from $30",
+            "Shirodhara therapy — from $40",
+            "Herbal steam & Kizhi — from $20",
+            "Panchakarma detox — on request"
+          ],
+          "featured": true,
+          "badge": "Most Loved",
+          "button": {
+            "label": "Book",
+            "href": "book.html",
+            "style": "accent"
+          }
+        },
+        {
+          "title": "Yoga & Sound",
+          "product": "",
+          "price": "$12",
+          "unit": "+ / session",
+          "note": "Yoga · Sound · Samyada",
+          "list": [
+            "Yoga & breathwork — from $12",
+            "Group sound bath — from $18",
+            "1:1 sound massage — from $40",
+            "Water sound healing — on request"
+          ],
+          "featured": false,
+          "button": {
+            "label": "Book",
+            "href": "book.html",
+            "style": "outline"
+          }
+        }
+      ],
+      "footnote": "Our wellness offerings are complementary therapies for relaxation and balance; they do not replace medical or psychotherapeutic treatment."
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-14.jpg",
+        "alt": "Warm, restful interior at Light House Surf Camp"
+      },
+      "title": "Your body will thank you.",
+      "text": "Add Ayurveda, yoga or sound healing to your stay and leave lighter than you arrived. Reserve your session online or message us to design your wellness journey.",
+      "buttons": [
+        {
+          "label": "Book a Session",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "Enquire on WhatsApp",
+          "href": "whatsapp:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

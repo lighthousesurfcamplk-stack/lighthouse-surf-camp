@@ -1,101 +1,314 @@
 {
   "categories": [
-    { "id": "stay",     "label": "Stay",     "note": "per night",   "unitWord": "Nights" },
-    { "id": "surf",     "label": "Surf",     "note": "lessons & rentals", "unitWord": "People" },
-    { "id": "wellness", "label": "Wellness", "note": "per session", "unitWord": "Sessions" }
+    {
+      "id": "stay",
+      "label": "Stay",
+      "note": "per night",
+      "unitWord": "Nights"
+    },
+    {
+      "id": "surf",
+      "label": "Surf",
+      "note": "lessons & rentals",
+      "unitWord": "People"
+    },
+    {
+      "id": "wellness",
+      "label": "Wellness",
+      "note": "per session",
+      "unitWord": "Sessions"
+    }
   ],
   "items": [
     {
-      "id": "stay-treehouse", "category": "stay", "name": "Tree House Cabana Sea View",
-      "meta": "Sea view · sleeps 2", "price": 15, "unit": "per night",
-      "image": "assets/img/imge0018.jpg", "alt": "Tree House Cabana with sea view", "active": true
+      "id": "stay-treehouse",
+      "category": "stay",
+      "name": "Tree House Cabana Sea View",
+      "meta": "Sea view · sleeps 2",
+      "price": 15,
+      "unit": "per night",
+      "image": {
+        "src": "assets/img/imge0018.jpg",
+        "alt": "Tree House Cabana with sea view"
+      },
+      "active": true,
+      "tag": "Sea View",
+      "description": "Our signature elevated wooden cabana, raised among the palms with sweeping views of the Indian Ocean from your own private deck. Fall asleep to the surf and wake to the horizon. The most romantic way to stay.",
+      "features": [
+        "Double bed · sleeps 2",
+        "Elevated sea-view deck",
+        "Fan, mosquito net & fresh linens"
+      ],
+      "priceLabel": ""
     },
     {
-      "id": "stay-triple", "category": "stay", "name": "Triple Room Tree House Sea View",
-      "meta": "Sea view · sleeps 3", "price": 20, "unit": "per night",
-      "image": "assets/img/img0094.jpg", "alt": "Triple tree house cabana with sea view", "active": true
+      "id": "stay-triple",
+      "category": "stay",
+      "name": "Triple Room Tree House Sea View",
+      "meta": "Sea view · sleeps 3",
+      "price": 20,
+      "unit": "per night",
+      "image": {
+        "src": "assets/img/img0094.jpg",
+        "alt": "Triple tree house cabana with sea view"
+      },
+      "active": true,
+      "tag": "Sea View",
+      "description": "A larger tree-house cabana sleeping three, with the same beautiful ocean outlook and private deck. Ideal for friends travelling together or small families who want space without compromising the view.",
+      "features": [
+        "Sleeps 3 · double + single",
+        "Sea-view deck & jungle surrounds",
+        "Private bathroom · en-suite"
+      ],
+      "priceLabel": ""
     },
     {
-      "id": "stay-single", "category": "stay", "name": "Single Cabana Sea View",
-      "meta": "Sea view · sleeps 1", "price": 15, "unit": "per night",
-      "image": "assets/img/imge0015.jpg", "alt": "Single cabana with sea view", "active": true
+      "id": "stay-single",
+      "category": "stay",
+      "name": "Single Cabana Sea View",
+      "meta": "Sea view · sleeps 1",
+      "price": 15,
+      "unit": "per night",
+      "image": {
+        "src": "assets/img/imge0015.jpg",
+        "alt": "Single cabana with sea view"
+      },
+      "active": true,
+      "tag": "Sea View",
+      "description": "A cosy private cabana made for solo travellers, with a peaceful sea outlook and your own quiet corner of the camp. All the comfort and privacy of your own space, at a friendly price.",
+      "features": [
+        "Single bed · sleeps 1",
+        "Sea outlook & private deck",
+        "Fan, mosquito net & fresh linens"
+      ],
+      "priceLabel": ""
     },
     {
-      "id": "stay-double", "category": "stay", "name": "Cabana Double Room Sea View",
-      "meta": "Sea view · sleeps 2", "price": 20, "unit": "per night",
-      "image": "assets/img/img0091.jpg", "alt": "Double cabana room with sea view", "active": true
+      "id": "stay-double",
+      "category": "stay",
+      "name": "Cabana Double Room Sea View",
+      "meta": "Sea view · sleeps 2",
+      "price": 20,
+      "unit": "per night",
+      "image": {
+        "src": "assets/img/img0091.jpg",
+        "alt": "Double cabana room with sea view"
+      },
+      "active": true,
+      "tag": "Sea View",
+      "description": "A comfortable double cabana opening onto a sea-view terrace strung with a hammock — the perfect spot to watch the morning sets roll in with a coffee in hand. Relaxed, private and right by the water.",
+      "features": [
+        "Double bed · sleeps 2",
+        "Ocean-view terrace & hammock",
+        "Private bathroom · en-suite"
+      ],
+      "priceLabel": ""
     },
     {
-      "id": "stay-mountain", "category": "stay", "name": "Mountain Bungalow",
-      "meta": "Premium · private terrace · sleeps 2", "price": 50, "unit": "per night",
-      "image": "assets/img/photo8.jpg", "alt": "Mountain bungalow with private hammock terrace", "active": true
+      "id": "stay-mountain",
+      "category": "stay",
+      "name": "Mountain Bungalow",
+      "meta": "Premium · private terrace · sleeps 2",
+      "price": 50,
+      "unit": "per night",
+      "image": {
+        "src": "assets/img/photo8.jpg",
+        "alt": "Mountain bungalow with private hammock terrace"
+      },
+      "active": true,
+      "tag": "Premium",
+      "description": "Our premium hideaway — a cool, spacious bungalow set a little higher, with a private hammock terrace and long views over the treetops to the ocean beyond. Secluded and serene, the place to truly switch off.",
+      "features": [
+        "Double bed · sleeps 2",
+        "Private hammock terrace & long views",
+        "Private bathroom · en-suite"
+      ],
+      "priceLabel": ""
     },
     {
-      "id": "stay-buffalo", "category": "stay", "name": "Buffalo Rock Cabana",
-      "meta": "Beachfront · sleeps 2", "price": 25, "unit": "per night",
-      "image": "assets/img/photo5.jpg", "alt": "Buffalo Rock beachfront cabana among the trees", "active": true
+      "id": "stay-buffalo",
+      "category": "stay",
+      "name": "Buffalo Rock Cabana",
+      "meta": "Beachfront · sleeps 2",
+      "price": 25,
+      "unit": "per night",
+      "image": {
+        "src": "assets/img/buffalo-1.jpg",
+        "alt": "Buffalo Rock beachfront cabana among the trees"
+      },
+      "active": true,
+      "tag": "Beachfront",
+      "description": "A characterful timber cabana tucked among the trees at Buffalo Rock, moments from the sand. Relaxed and great value, with the surf and the beach right on your doorstep.",
+      "features": [
+        "Double bed · sleeps 2",
+        "Steps from Buffalo Rock beach",
+        "Private bathroom · en-suite"
+      ],
+      "priceLabel": ""
     },
     {
-      "id": "stay-dorm", "category": "stay", "name": "Bed in 6-Bed Mixed Dorm",
-      "meta": "Single bed · shared bathroom", "price": 10, "unit": "per night",
-      "image": "assets/img/dome-3.jpg", "alt": "Bed in the 6-bed mixed dormitory room", "active": true
-    },
-
-    {
-      "id": "lesson-single", "category": "surf", "name": "Single Surf Lesson",
-      "meta": "2-hour group lesson · board included", "price": 25, "unit": "per person",
-      "image": "assets/img/surf-1.jpg", "alt": "Surf instructor teaching a beginner in the shallows", "active": true
-    },
-    {
-      "id": "lesson-3day", "category": "surf", "name": "3-Day Beginner Course",
-      "meta": "3 × 2-hour sessions · stand up by day three", "price": 65, "unit": "per person",
-      "image": "assets/img/surf-4.jpg", "alt": "Beginner surfer riding their first wave", "active": true
-    },
-    {
-      "id": "coaching", "category": "surf", "name": "Private Coaching",
-      "meta": "90 min · 1-to-1 · video feedback", "price": 45, "unit": "per person",
-      "image": "assets/img/surf-2.jpg", "alt": "Coach filming a surfer from the beach", "active": true
-    },
-    {
-      "id": "rental-day", "category": "surf", "name": "Surfboard Rental — Daily",
-      "meta": "Per board, per day", "price": 12, "unit": "per day",
-      "image": "assets/img/surf-3.jpg", "alt": "Surfboards lined up on the sand", "active": true
+      "id": "stay-dorm",
+      "category": "stay",
+      "name": "Bed in 6-Bed Mixed Dorm",
+      "meta": "Single bed · shared bathroom",
+      "price": 10,
+      "unit": "per night",
+      "image": {
+        "src": "assets/img/dome-3.jpg",
+        "alt": "Bed in the 6-bed mixed dormitory room"
+      },
+      "active": true,
+      "tag": "Dorm",
+      "description": "Travelling solo or on a budget? Take a single bed in our bright, breezy 6-bed mixed dorm, set in one of the garden bungalows — vaulted timber ceiling, mosquito nets and big windows onto the green. The most social way to stay, and a great way to meet fellow surfers from around the world.",
+      "features": [
+        "Single bed · 6-bed mixed dorm",
+        "Shared bathroom & common areas",
+        "Mosquito nets & fresh linens"
+      ],
+      "priceLabel": ""
     },
     {
-      "id": "rental-week", "category": "surf", "name": "Surfboard Rental — Weekly",
-      "meta": "Per board, per week · best value", "price": 65, "unit": "per week",
-      "image": "assets/img/photo22.jpg", "alt": "Quiver of surfboards at the camp", "active": true
-    },
-
-    {
-      "id": "well-consult", "category": "wellness", "name": "Ayurvedic Consultation",
-      "meta": "Pulse diagnosis with Dr. Swarna", "price": 25, "unit": "per session",
-      "image": "assets/img/a10.jpg", "alt": "Ayurvedic doctor consulting a guest", "active": true
-    },
-    {
-      "id": "well-abhyanga", "category": "wellness", "name": "Abhyanga Massage",
-      "meta": "Warm-oil full-body massage · 60 min", "price": 30, "unit": "per session",
-      "image": "assets/img/a12.jpg", "alt": "Warm oil Abhyanga massage treatment", "active": true
+      "id": "lesson-single",
+      "category": "surf",
+      "name": "Single Surf Lesson",
+      "meta": "2-hour group lesson · board included",
+      "price": 25,
+      "unit": "per person",
+      "image": {
+        "src": "assets/img/surf-1.jpg",
+        "alt": "Surf instructor teaching a beginner in the shallows"
+      },
+      "active": true
     },
     {
-      "id": "well-shirodhara", "category": "wellness", "name": "Shirodhara Therapy",
-      "meta": "Warm oil poured over the third eye", "price": 40, "unit": "per session",
-      "image": "assets/img/a15.jpg", "alt": "Shirodhara therapy in progress", "active": true
+      "id": "lesson-3day",
+      "category": "surf",
+      "name": "3-Day Beginner Course",
+      "meta": "3 × 2-hour sessions · stand up by day three",
+      "price": 65,
+      "unit": "per person",
+      "image": {
+        "src": "assets/img/surf-4.jpg",
+        "alt": "Beginner surfer riding their first wave"
+      },
+      "active": true
     },
     {
-      "id": "well-yoga", "category": "wellness", "name": "Yoga & Breathwork",
-      "meta": "Sunrise Hatha & pranayama", "price": 12, "unit": "per class",
-      "image": "assets/img/td-yoga.jpg", "alt": "Sunrise yoga class on the deck", "active": true
+      "id": "coaching",
+      "category": "surf",
+      "name": "Private Coaching",
+      "meta": "90 min · 1-to-1 · video feedback",
+      "price": 45,
+      "unit": "per person",
+      "image": {
+        "src": "assets/img/surf-2.jpg",
+        "alt": "Coach filming a surfer from the beach"
+      },
+      "active": true
     },
     {
-      "id": "well-sound", "category": "wellness", "name": "Group Sound Bath",
-      "meta": "Beach or jungle · with Samyada", "price": 18, "unit": "per session",
-      "image": "assets/img/others-1.jpg", "alt": "Sound bath session with singing bowls", "active": true
+      "id": "rental-day",
+      "category": "surf",
+      "name": "Surfboard Rental — Daily",
+      "meta": "Per board, per day",
+      "price": 12,
+      "unit": "per day",
+      "image": {
+        "src": "assets/img/surf-3.jpg",
+        "alt": "Surfboards lined up on the sand"
+      },
+      "active": true
     },
     {
-      "id": "well-soundmassage", "category": "wellness", "name": "1:1 Sound Massage",
-      "meta": "Personal sound treatment · with Samyada", "price": 40, "unit": "per session",
-      "image": "assets/img/others-2.jpg", "alt": "One-to-one sound massage treatment", "active": true
+      "id": "rental-week",
+      "category": "surf",
+      "name": "Surfboard Rental — Weekly",
+      "meta": "Per board, per week · best value",
+      "price": 65,
+      "unit": "per week",
+      "image": {
+        "src": "assets/img/photo22.jpg",
+        "alt": "Quiver of surfboards at the camp"
+      },
+      "active": true
+    },
+    {
+      "id": "well-consult",
+      "category": "wellness",
+      "name": "Ayurvedic Consultation",
+      "meta": "Pulse diagnosis with Dr. Swarna",
+      "price": 25,
+      "unit": "per session",
+      "image": {
+        "src": "assets/img/a10.jpg",
+        "alt": "Ayurvedic doctor consulting a guest"
+      },
+      "active": true
+    },
+    {
+      "id": "well-abhyanga",
+      "category": "wellness",
+      "name": "Abhyanga Massage",
+      "meta": "Warm-oil full-body massage · 60 min",
+      "price": 30,
+      "unit": "per session",
+      "image": {
+        "src": "assets/img/a12.jpg",
+        "alt": "Warm oil Abhyanga massage treatment"
+      },
+      "active": true
+    },
+    {
+      "id": "well-shirodhara",
+      "category": "wellness",
+      "name": "Shirodhara Therapy",
+      "meta": "Warm oil poured over the third eye",
+      "price": 40,
+      "unit": "per session",
+      "image": {
+        "src": "assets/img/a15.jpg",
+        "alt": "Shirodhara therapy in progress"
+      },
+      "active": true
+    },
+    {
+      "id": "well-yoga",
+      "category": "wellness",
+      "name": "Yoga & Breathwork",
+      "meta": "Sunrise Hatha & pranayama",
+      "price": 12,
+      "unit": "per class",
+      "image": {
+        "src": "assets/img/td-yoga.jpg",
+        "alt": "Sunrise yoga class on the deck"
+      },
+      "active": true
+    },
+    {
+      "id": "well-sound",
+      "category": "wellness",
+      "name": "Group Sound Bath",
+      "meta": "Beach or jungle · with Samyada",
+      "price": 18,
+      "unit": "per session",
+      "image": {
+        "src": "assets/img/others-1.jpg",
+        "alt": "Sound bath session with singing bowls"
+      },
+      "active": true
+    },
+    {
+      "id": "well-soundmassage",
+      "category": "wellness",
+      "name": "1:1 Sound Massage",
+      "meta": "Personal sound treatment · with Samyada",
+      "price": 40,
+      "unit": "per session",
+      "image": {
+        "src": "assets/img/others-2.jpg",
+        "alt": "One-to-one sound massage treatment"
+      },
+      "active": true
     }
   ]
 }

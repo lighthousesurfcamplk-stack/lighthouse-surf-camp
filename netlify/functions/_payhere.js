@@ -24,7 +24,7 @@
    because the client no longer has the figure.
 
    That shared source also means the two can never disagree. The owner edits
-   a price in /admin, Decap commits content/packages.json, Netlify redeploys,
+   a price in /admin, the admin commits content/packages.json, Vercel redeploys,
    and the page and this file pick up the same new number in the same build.
 
    NO DEPENDENCIES, ON PURPOSE

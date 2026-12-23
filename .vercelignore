@@ -1,25 +1,17 @@
 # Files that must not reach the deployment.
 #
-# This site has no build step: Vercel publishes the repository as-is, so
-# every file listed in git is otherwise a public URL. These directories
-# are development-time only - nothing the website or the /api functions
-# load at runtime - so they are kept out of the deployment entirely
-# rather than served and hoped to be ignored.
+# Vercel runs tools/i18n-build.js, which turns content/ and i18n/ into the
+# pages and copies ONLY the website itself into public/ (see the end of that
+# script). public/ is what visitors can reach, so tools/, netlify/ and the
+# rest are uploaded for the build and the /api functions but never served.
 #
-# Anything the functions `require` must NOT be listed here: the bundler
-# follows those requires at build time and needs the files present.
-# netlify/functions/ is therefore still uploaded (api/*.js wraps it) and
-# is blocked at the URL level in vercel.json instead.
+# Do not list anything here that the build or the functions need:
+# tools/, content/, i18n/, admin/ and netlify/functions/ must be uploaded.
 
-# The local Express wrapper around the payment handlers. Only used by
-# `npm start` in server/ while developing.
+# The local Express wrapper around the payment handlers. Development only.
 server/
 
-# The image-ladder, i18n build and tagging scripts. Run by hand, locally.
-tools/
-
-# The bookings table definition. Applied through the Supabase dashboard,
-# never read by the site.
+# The bookings table definition. Applied through the Supabase dashboard.
 supabase/
 
 # Editor and agent scratch.

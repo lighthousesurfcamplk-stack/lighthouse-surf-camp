@@ -1,0 +1,46 @@
+{
+  "seo": {
+    "title": "Book Your Surf Trip | Light House Surf Camp, Arugam Bay",
+    "description": "Reserve your surf camp, cabana or lesson in Arugam Bay. Pay a {deposit}% deposit online, balance on arrival. Free cancellation up to 14 days before.",
+    "keywords": "",
+    "ogTitle": "Book Your Arugam Bay Surf Trip",
+    "ogDescription": "Reserve your surf camp, cabana or lesson in Arugam Bay. Pay a {deposit}% deposit online, balance on arrival. Free cancellation up to 14 days before.",
+    "image": {
+      "src": "assets/img/cabana3-11.jpg",
+      "alt": ""
+    },
+    "crumb": "Book Now",
+    "footerLine": "Online Surf Booking · Arugam Bay Sri Lanka"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/cabana3-11.jpg",
+          "alt": "Jungle wooden cabana overlooking the sea at Light House Surf Camp"
+        }
+      ],
+      "title": "Reserve your place in the bay.",
+      "lead": "Three steps, two minutes. Hold your spot with a {deposit}% deposit and settle the rest when you arrive — or send it to us on WhatsApp and we'll handle everything personally.",
+      "trust": [
+        "Free cancellation up to 14 days before",
+        "{rating}/5 from {reviews}+ guests",
+        "Real human replies, usually within the hour"
+      ]
+    },
+    {
+      "id": "booking",
+      "type": "booking"
+    },
+    {
+      "id": "inquiry",
+      "type": "inquiry"
+    },
+    {
+      "id": "contact",
+      "type": "contact"
+    }
+  ]
+}

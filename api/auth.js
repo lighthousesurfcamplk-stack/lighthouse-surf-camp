@@ -3,25 +3,25 @@
 
    WHY THIS EXISTS
    ---------------
-   Decap CMS can commit to GitHub directly, but a browser cannot be trusted
+   The admin commits to GitHub directly, but a browser cannot be trusted
    with an OAuth client secret, so the code-for-token swap has to happen on
    a server. On Netlify that server was Git Gateway, bundled with Netlify
    Identity. This site is on Vercel, where neither exists - hence these two
    small functions, which are the whole of what Git Gateway was doing for
-   us: hold the secret, and hand the finished token to the CMS.
+   us: hold the secret, and hand the finished token to the admin.
 
    THE FLOW
    --------
-     1. Owner clicks "Login with GitHub" in /admin.
-     2. Decap opens a popup at  /api/auth?provider=github&scope=repo
+     1. Owner clicks "Sign in" in /admin.
+     2. The admin opens a popup at  /api/auth?provider=github&scope=repo
      3. THIS function stores a one-time `state` in an HttpOnly cookie and
         redirects the popup to GitHub.
      4. Owner approves. GitHub redirects back to /api/callback?code=…&state=…
      5. /api/callback checks the state, swaps the code for a token, and
-        postMessages it to the CMS window. The popup closes.
+        postMessages it to the admin window. The popup closes.
 
    Zero dependencies: `crypto` is built in and nothing else is needed, which
-   is what lets this project keep having no package.json and no build step.
+   is what lets this project keep having no package.json.
 
    SETUP — two environment variables in the Vercel project:
      GITHUB_OAUTH_ID       the OAuth app's Client ID
@@ -41,7 +41,7 @@ const crypto = require('crypto');
 const AUTHORIZE = 'https://github.com/login/oauth/authorize';
 
 /* `repo` is needed to commit to a private repository; `public_repo` is the
-   narrower grant that is enough for a public one. Decap asks for one of
+   narrower grant that is enough for a public one. The admin asks for one of
    these in the query string, and anything else is ignored rather than
    passed through - the scope decides what the token can do, so it is not a
    value to take from a URL unchecked. */

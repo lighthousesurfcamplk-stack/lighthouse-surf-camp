@@ -1,0 +1,143 @@
+{
+  "seo": {
+    "title": "All-Inclusive Surf Camp Packages | Arugam Bay",
+    "description": "All-inclusive surf camp packages in Arugam Bay, Sri Lanka: accommodation, daily coaching, yoga, safaris and transfers. From $190 per person.",
+    "keywords": "Surf Camp Sri Lanka, Best Surf Camp Sri Lanka, all inclusive surf camp Arugam Bay, surf holiday Sri Lanka, surf trips Sri Lanka",
+    "ogTitle": "All-Inclusive Surf Camps from $190",
+    "ogDescription": "All-inclusive surf camp packages in Arugam Bay, Sri Lanka: accommodation, daily coaching, yoga, safaris and transfers. From $190 per person.",
+    "image": {
+      "src": "assets/img/hkrp0048.jpg",
+      "alt": "Sunset and beach lights at Light House Surf Camp, Arugam Bay"
+    },
+    "crumb": "Surf Camp Packages",
+    "footerLine": "Surf Camp Sri Lanka · Best Surf Camp Arugam Bay"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/hkrp0048.jpg",
+          "alt": "Sunset and beach lights at Light House Surf Camp, Arugam Bay"
+        }
+      ],
+      "title": "All-inclusive surf camps.<br>Just bring your boardshorts.",
+      "lead": "Surf, stay, eat, stretch and explore — sorted. Our packages bundle everything into one easy price so you can focus on the waves. Perfect for solo travellers, couples and groups.",
+      "buttons": [
+        {
+          "label": "Book a Package",
+          "href": "book.html",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "packages",
+      "type": "packages",
+      "theme": "deep",
+      "title": "Packages built around your surf goals.",
+      "intro": "All prices per person in USD. Stays range from cosy surf cabanas to sea-view rooms — upgrade any package on request.",
+      "detailed": true,
+      "footnote": ""
+    },
+    {
+      "id": "cards",
+      "type": "cards",
+      "theme": "paper",
+      "title": "The full Arugam Bay experience.",
+      "items": [
+        {
+          "icon": "surf",
+          "title": "Daily Surfing",
+          "text": "Guided sessions at the break that best matches the swell and your level."
+        },
+        {
+          "icon": "bed",
+          "title": "Comfy Stays",
+          "text": "Air-conditioned rooms and surf cabanas with sea or garden views, near the beach."
+        },
+        {
+          "icon": "bowl",
+          "title": "Local Food",
+          "text": "Fresh rice & curry, hoppers, seafood and smoothies — fuel for long sessions."
+        },
+        {
+          "icon": "yoga",
+          "title": "Yoga & Recovery",
+          "text": "Sunrise yoga to keep you loose, balanced and ready for the next session."
+        },
+        {
+          "icon": "binoculars",
+          "title": "Adventures",
+          "text": "Kumana safari, Pottuvil lagoon canoe trips, Elephant Rock hikes and more."
+        },
+        {
+          "icon": "van",
+          "title": "Transfers",
+          "text": "Airport pick-up and drop-off plus tuk-tuks to every surf spot, all arranged."
+        },
+        {
+          "icon": "leaf",
+          "title": "Wellness Add-ons",
+          "text": "Optional Ayurveda, yoga and sound healing sessions to restore between surfs."
+        },
+        {
+          "icon": "sunrise",
+          "title": "Sunset Sessions",
+          "text": "Golden-hour surfs and the best sunrise/sunset views on the east coast."
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "type": "split",
+      "theme": "teal",
+      "flip": true,
+      "image": {
+        "src": "assets/img/cabana2-3.jpg",
+        "alt": "Sea-view cabana terrace with hammock"
+      },
+      "title": "Your trip, your way.",
+      "paragraphs": [
+        "Want a luxury room, a private coach, a family package or a longer stay? Every camp is fully customisable. From budget-friendly cabanas to 5-star resorts, we'll arrange the stay, the surf and the adventures around exactly what you're after."
+      ],
+      "list": [
+        "Solo, couple, family & group rates",
+        "Accommodation upgrades available",
+        "Custom trip length & add-on tours",
+        "Bike & tuk-tuk rentals on request"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "Plan My Camp",
+          "href": "book.html",
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-16.jpg",
+        "alt": "Sunset over Light House Surf Camp"
+      },
+      "title": "Lock in your surf camp.",
+      "text": "June to October is peak season and weeks fill fast. Reserve online with a deposit today.",
+      "buttons": [
+        {
+          "label": "Book & Pay Online",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "Ask on WhatsApp",
+          "href": "whatsapp:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

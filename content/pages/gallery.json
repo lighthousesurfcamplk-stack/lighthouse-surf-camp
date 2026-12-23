@@ -1,0 +1,515 @@
+{
+  "seo": {
+    "title": "Gallery | Surf Photos from Arugam Bay, Sri Lanka",
+    "description": "See the waves, the beaches and the surf life at Light House Surf Camp in Arugam Bay, Sri Lanka. Photo gallery of surf lessons, breaks, sunsets and camp life.",
+    "keywords": "",
+    "ogTitle": "Arugam Bay, in Photographs",
+    "ogDescription": "See the waves, the beaches and the surf life at Light House Surf Camp in Arugam Bay, Sri Lanka. Photo gallery of surf lessons, breaks, sunsets and camp life.",
+    "image": {
+      "src": "assets/img/cyaee0257.jpg",
+      "alt": "Aerial view of the Arugam Bay coastline and point break"
+    },
+    "crumb": "Gallery",
+    "footerLine": "Surf Photos Arugam Bay · Sri Lanka"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/cyaee0257.jpg",
+          "alt": "Aerial view of the Arugam Bay coastline and point break"
+        }
+      ],
+      "title": "Life at the bay.",
+      "lead": "Waves, sunrises, board walks and good times. A glimpse of what's waiting for you on Sri Lanka's east coast."
+    },
+    {
+      "id": "gallery",
+      "type": "gallery",
+      "theme": "deep",
+      "photos": [
+        {
+          "src": "assets/img/restaurant-3.jpg",
+          "alt": "Bamboo restaurant framing the sea"
+        },
+        {
+          "src": "assets/img/cabana3-11.jpg",
+          "alt": "Jungle wooden cabana by the sea"
+        },
+        {
+          "src": "assets/img/cabana2-3.jpg",
+          "alt": "Hammock terrace with ocean view"
+        },
+        {
+          "src": "assets/img/restaurant-14.jpg",
+          "alt": "Inside the natural-wood restaurant at golden hour"
+        },
+        {
+          "src": "assets/img/drone-3.jpg",
+          "alt": "Aerial of the Arugam Bay coastline and surf"
+        },
+        {
+          "src": "assets/img/cabana3-4.jpg",
+          "alt": "Wooden cabana framed by jungle"
+        },
+        {
+          "src": "assets/img/restaurant-12.jpg",
+          "alt": "Sunset through the natural-wood restaurant"
+        },
+        {
+          "src": "assets/img/dome-3.jpg",
+          "alt": "Canopy garden room with timber ceiling"
+        },
+        {
+          "src": "assets/img/drone-5.jpg",
+          "alt": "Aerial of the bay at dusk"
+        },
+        {
+          "src": "assets/img/cabana2-1.jpg",
+          "alt": "Hammock on a cabana terrace"
+        },
+        {
+          "src": "assets/img/restaurant-7.jpg",
+          "alt": "Looking up inside the natural-wood cathedral restaurant"
+        },
+        {
+          "src": "assets/img/cabana1-6.jpg",
+          "alt": "Garden cabana terrace with rattan seating"
+        },
+        {
+          "src": "assets/img/others-1.jpg",
+          "alt": "Palm and beach at sunset"
+        },
+        {
+          "src": "assets/img/cabana3-10.jpg",
+          "alt": "Wooden cabana with timber steps"
+        },
+        {
+          "src": "assets/img/restaurant-11.jpg",
+          "alt": "The natural-wood restaurant exterior"
+        },
+        {
+          "src": "assets/img/cabana2-8.jpg",
+          "alt": "Two-storey thatched cabana among the trees"
+        },
+        {
+          "src": "assets/img/drone-4.jpg",
+          "alt": "Aerial of the beach and point"
+        },
+        {
+          "src": "assets/img/dome-4.jpg",
+          "alt": "Canopy room with twin beds and jungle view"
+        },
+        {
+          "src": "assets/img/garden-1.jpg",
+          "alt": "Tropical gardens at the retreat"
+        },
+        {
+          "src": "assets/img/others-3.jpg",
+          "alt": "Guests at a coastal viewpoint near Arugam Bay"
+        },
+        {
+          "src": "assets/img/restaurant-4.jpg",
+          "alt": "The natural-wood restaurant framed by palms at golden hour"
+        },
+        {
+          "src": "assets/img/restaurant-10.jpg",
+          "alt": "Open-air timber restaurant and bar"
+        },
+        {
+          "src": "assets/img/restaurant-6.jpg",
+          "alt": "Restaurant interior with hanging lights at dusk"
+        },
+        {
+          "src": "assets/img/restaurant-8.jpg",
+          "alt": "Inside the natural-wood cathedral restaurant"
+        },
+        {
+          "src": "assets/img/cabana3-6.jpg",
+          "alt": "Wooden cabana raised among the palms"
+        },
+        {
+          "src": "assets/img/cabana3-7.jpg",
+          "alt": "Thatched jungle hut with seating"
+        },
+        {
+          "src": "assets/img/cabana1-8.jpg",
+          "alt": "Garden cabana terrace"
+        },
+        {
+          "src": "assets/img/cabana3-12.jpg",
+          "alt": "Wooden cabana by the sea"
+        },
+        {
+          "src": "assets/img/dome-2.jpg",
+          "alt": "Garden room with sea-facing windows"
+        },
+        {
+          "src": "assets/img/drone-1.jpg",
+          "alt": "Aerial of the retreat in the palm forest"
+        },
+        {
+          "src": "assets/img/drone-7.jpg",
+          "alt": "Aerial of the jungle meeting the sea at sunset"
+        },
+        {
+          "src": "assets/img/others-4.jpg",
+          "alt": "Guest at a coastal rock viewpoint"
+        },
+        {
+          "src": "assets/img/surf-3.jpg",
+          "alt": "Surfer riding a clean green wave at Arugam Bay"
+        },
+        {
+          "src": "assets/img/surf-2.jpg",
+          "alt": "Surfer carving a turn and throwing spray"
+        },
+        {
+          "src": "assets/img/surf-4.jpg",
+          "alt": "Underwater view of a surfer duck-diving a wave"
+        },
+        {
+          "src": "assets/img/surf-1.jpg",
+          "alt": "Surfer walking the beach with a board at dawn"
+        },
+        {
+          "src": "assets/img/surf-point.jpg",
+          "alt": "Waves breaking along the point at Arugam Bay"
+        },
+        {
+          "src": "assets/img/restaurant-16.jpg",
+          "alt": "Sunset framed by the natural-wood restaurant"
+        },
+        {
+          "src": "assets/img/buffalo-3.jpg",
+          "alt": "Canopy bed under a mosquito net at Buffalo Rock"
+        },
+        {
+          "src": "assets/img/beach-arch.jpg",
+          "alt": "Driftwood beach gate at golden hour"
+        },
+        {
+          "src": "assets/img/sunset-doorway.jpg",
+          "alt": "Sunset framed in an old beach shelter"
+        },
+        {
+          "src": "assets/img/cabana5-1.jpg",
+          "alt": "Stilted timber cabana among the palms"
+        },
+        {
+          "src": "assets/img/surf-lesson.jpg",
+          "alt": "Surf lesson in the shallows at Arugam Bay"
+        },
+        {
+          "src": "assets/img/buffalo-4.jpg",
+          "alt": "Guest looking out to sea from the Buffalo Rock balcony"
+        },
+        {
+          "src": "assets/img/beach-path.jpg",
+          "alt": "Stone path through the palms to the sea"
+        },
+        {
+          "src": "assets/img/restaurant-17.jpg",
+          "alt": "Seashell mobiles above the timber bar"
+        },
+        {
+          "src": "assets/img/buffalo-5.jpg",
+          "alt": "Bedroom opening onto the sea at Buffalo Rock"
+        },
+        {
+          "src": "assets/img/cabana5-3.jpg",
+          "alt": "Two-storey timber cabana under the trees"
+        },
+        {
+          "src": "assets/img/beach-gate.jpg",
+          "alt": "Driftwood gate onto the beach with a fishing boat beyond"
+        },
+        {
+          "src": "assets/img/cabana5-2.jpg",
+          "alt": "Garden path to a stilted cabana"
+        },
+        {
+          "src": "assets/img/buffalo-2.jpg",
+          "alt": "Sunlight through the palms at Buffalo Rock"
+        },
+        {
+          "src": "assets/img/elephant-sculpture.jpg",
+          "alt": "Life-size elephant sculpture among the palms in the camp garden"
+        },
+        {
+          "src": "assets/img/sign-lighthouse.jpg",
+          "alt": "The Lighthouse Beach Hut sign on the path in"
+        },
+        {
+          "src": "assets/img/drone-9.jpg",
+          "alt": "Curved beach and turquoise water from the air"
+        },
+        {
+          "src": "assets/img/beach-path-2.jpg",
+          "alt": "Sand path through the palms down to the sea"
+        },
+        {
+          "src": "assets/img/surf-aerial-1.jpg",
+          "alt": "Drone view of a first wave caught on a white longboard"
+        },
+        {
+          "src": "assets/img/team-1.jpg",
+          "alt": "Surf instructor choosing a board at the rack"
+        },
+        {
+          "src": "assets/img/lodge-1.jpg",
+          "alt": "Two-storey lodge with a hammock on the deck"
+        },
+        {
+          "src": "assets/img/surf-lesson-2.jpg",
+          "alt": "First surf lesson in the shallows"
+        },
+        {
+          "src": "assets/img/hut-1.jpg",
+          "alt": "Timber cabana behind a woven cane fence"
+        },
+        {
+          "src": "assets/img/drone-8.jpg",
+          "alt": "Thatched cabana roofs behind the surf line from the air"
+        },
+        {
+          "src": "assets/img/hut-clay-1.jpg",
+          "alt": "Painted clay hut under a tiled roof"
+        },
+        {
+          "src": "assets/img/hut-2.jpg",
+          "alt": "Raised timber cabana among the tall palms"
+        },
+        {
+          "src": "assets/img/surf-5.jpg",
+          "alt": "Sitting out past the break at Arugam Bay"
+        },
+        {
+          "src": "assets/img/lodge-2.jpg",
+          "alt": "Tiled-roof lodge rising out of the palm garden"
+        },
+        {
+          "src": "assets/img/hut-3.jpg",
+          "alt": "Cabin wrapped in flowering creeper"
+        },
+        {
+          "src": "assets/img/drone-10.jpg",
+          "alt": "Palm forest running down to the sand"
+        },
+        {
+          "src": "assets/img/hut-clay-3.jpg",
+          "alt": "Clay-walled hut with a hammock slung under the thatch"
+        },
+        {
+          "src": "assets/img/surf-7.jpg",
+          "alt": "Boards scattered across the bay"
+        },
+        {
+          "src": "assets/img/hut-5.jpg",
+          "alt": "Stilted cabin framed by driftwood posts"
+        },
+        {
+          "src": "assets/img/hut-8.jpg",
+          "alt": "Cabana steps with a surfboard leaning on the rail"
+        },
+        {
+          "src": "assets/img/surf-aerial-3.jpg",
+          "alt": "Paddling out, seen from the drone"
+        },
+        {
+          "src": "assets/img/hut-9.jpg",
+          "alt": "Yellow hut on stilts at the edge of the beach"
+        },
+        {
+          "src": "assets/img/drone-11.jpg",
+          "alt": "White surf along the bay from above"
+        },
+        {
+          "src": "assets/img/hut-10.jpg",
+          "alt": "Broad timber steps up to a stilted cabana"
+        },
+        {
+          "src": "assets/img/hut-11.jpg",
+          "alt": "Blue-framed cabana windows under the trees"
+        },
+        {
+          "src": "assets/img/surf-8.jpg",
+          "alt": "Line-up on a clean morning at Arugam Bay"
+        },
+        {
+          "src": "assets/img/hut-12.jpg",
+          "alt": "Green treehouse cabin raised on stilts"
+        },
+        {
+          "src": "assets/img/drone-13.jpg",
+          "alt": "The thatched restaurant against the beach"
+        },
+        {
+          "src": "assets/img/hut-14.jpg",
+          "alt": "Cabana veranda behind a cane screen"
+        },
+        {
+          "src": "assets/img/surf-lesson-3.jpg",
+          "alt": "Instructor talking a pair through the next wave"
+        },
+        {
+          "src": "assets/img/hut-16.jpg",
+          "alt": "Cabana framed by spiky palm trunks"
+        },
+        {
+          "src": "assets/img/hut-18.jpg",
+          "alt": "Painted ochre cabana under the canopy"
+        },
+        {
+          "src": "assets/img/surf-aerial-4.jpg",
+          "alt": "Surfers spread across the green water"
+        },
+        {
+          "src": "assets/img/kitchen-1.jpg",
+          "alt": "Open-sided thatched kitchen and common hut"
+        },
+        {
+          "src": "assets/img/drone-14.jpg",
+          "alt": "Beach, canopy and surf from directly above"
+        },
+        {
+          "src": "assets/img/kitchen-2.jpg",
+          "alt": "Hammock strung across the common hut"
+        },
+        {
+          "src": "assets/img/pavilion-1.jpg",
+          "alt": "Great thatched pavilion with woven walls"
+        },
+        {
+          "src": "assets/img/surf-10.jpg",
+          "alt": "Walking out with a board at the shoreline"
+        },
+        {
+          "src": "assets/img/team-2.jpg",
+          "alt": "Instructor carrying a longboard through the palm grove"
+        },
+        {
+          "src": "assets/img/drone-15.jpg",
+          "alt": "The thatched roof above the reef break"
+        },
+        {
+          "src": "assets/img/team-4.jpg",
+          "alt": "King coconuts poured fresh at the camp"
+        },
+        {
+          "src": "assets/img/surf-lesson-4.jpg",
+          "alt": "Riding one in on a soft-top"
+        },
+        {
+          "src": "assets/img/sign-buffalo-rock.jpg",
+          "alt": "The Buffalo Rock sign in the dry grass"
+        },
+        {
+          "src": "assets/img/elephant-wild-1.jpg",
+          "alt": "Wild elephant among the trees near the camp"
+        },
+        {
+          "src": "assets/img/surf-lesson-5.jpg",
+          "alt": "A group waiting to paddle for the next one"
+        },
+        {
+          "src": "assets/img/drone-16.jpg",
+          "alt": "The bay curving away past the camp"
+        }
+      ]
+    },
+    {
+      "id": "instagram",
+      "type": "instagram",
+      "theme": "sand",
+      "title": "@lighthousesurfcamp",
+      "intro": "The latest waves, sunsets and camp life live on our Instagram. Tap any post to visit our page — and tag us in your own shots for a chance to be featured.",
+      "items": [
+        {
+          "image": {
+            "src": "assets/img/surf-2.jpg",
+            "alt": "Instagram post — surfing Arugam Bay"
+          },
+          "href": "instagram:",
+          "video": false
+        },
+        {
+          "image": {
+            "src": "assets/img/surf-3.jpg",
+            "alt": "Instagram reel — riding a wave"
+          },
+          "href": "instagram:",
+          "video": true
+        },
+        {
+          "image": {
+            "src": "assets/img/dji0088.jpg",
+            "alt": "Instagram post — aerial of the camp"
+          },
+          "href": "instagram:",
+          "video": false
+        },
+        {
+          "image": {
+            "src": "assets/img/restaurant-14.jpg",
+            "alt": "Instagram post — the restaurant at golden hour"
+          },
+          "href": "instagram:",
+          "video": false
+        },
+        {
+          "image": {
+            "src": "assets/img/dji0086.jpg",
+            "alt": "Instagram reel — sunset drone flight"
+          },
+          "href": "instagram:",
+          "video": true
+        },
+        {
+          "image": {
+            "src": "assets/img/others-1.jpg",
+            "alt": "Instagram post — palm sunset"
+          },
+          "href": "instagram:",
+          "video": false
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Follow on Instagram",
+          "href": "instagram:",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "marquee",
+      "type": "marquee",
+      "text": "Tag us @lighthousesurfcamp · Share your session"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-14.jpg",
+        "alt": "Inside the natural-wood restaurant at golden hour"
+      },
+      "title": "Want to be in the next shot?",
+      "text": "Come surf with us this season — book your spot and make your own memories.",
+      "buttons": [
+        {
+          "label": "Book Now",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "Follow on Instagram",
+          "href": "instagram:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

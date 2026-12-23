@@ -1,0 +1,380 @@
+{
+  "seo": {
+    "title": "Light House Surf Camp | Arugam Bay Surf Retreat, Sri Lanka",
+    "description": "A boutique surf and eco retreat in Arugam Bay, Sri Lanka. Sleep in jungle wooden cabanas and bungalows, eat beachfront and surf world-class waves. Book direct.",
+    "keywords": "Surf Camp Sri Lanka, Best Surf Camp Sri Lanka, luxury surf camp Arugam Bay, Surf Lessons Sri Lanka, eco resort Arugam Bay, Learn to Surf Sri Lanka, Surf School Sri Lanka",
+    "ogTitle": "Surf, Sleep and Eat Well in Arugam Bay, Sri Lanka",
+    "ogDescription": "A boutique surf and eco retreat in Arugam Bay, Sri Lanka. Sleep in jungle wooden cabanas and bungalows, eat beachfront and surf world-class waves. Book direct.",
+    "image": {
+      "src": "assets/img/drone-2.jpg",
+      "alt": "Aerial view of Light House Surf Camp and the Arugam Bay coastline"
+    },
+    "crumb": "Home",
+    "footerLine": "Luxury Surf Camp Sri Lanka · Arugam Bay Eco Retreat"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/dji0088.jpg",
+          "alt": "Aerial view of Light House Surf Camp and the Arugam Bay coastline"
+        },
+        {
+          "src": "assets/img/img1155.jpg",
+          "alt": "A surfer riding a wave at Arugam Bay"
+        },
+        {
+          "src": "assets/img/dji0086.jpg",
+          "alt": "Aerial of the palm coastline at golden hour, Arugam Bay"
+        }
+      ],
+      "title": "Where the jungle <em>meets the surf.</em>",
+      "lead": "A boutique surf and eco retreat on Sri Lanka's wild east coast.",
+      "leadMore": "Sleep in hand-built wooden cabanas and bungalows, dine beneath a soaring natural-wood cathedral, and ride some of the finest waves on earth.",
+      "buttons": [
+        {
+          "label": "Reserve Your Escape",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "See Packages & Prices",
+          "href": "packages.html",
+          "style": "outline"
+        }
+      ],
+      "trust": [
+        "{rating} / 5 from {reviews}+ guests",
+        "Free cancellation up to 14 days",
+        "{deposit}% deposit — balance on arrival",
+        "English-speaking local coaches"
+      ],
+      "stats": [
+        {
+          "value": "{rating}",
+          "label": "Guest rating"
+        },
+        {
+          "value": "10+",
+          "label": "Surf breaks"
+        }
+      ],
+      "video": "assets/video/lighthouse-mobile.mp4",
+      "videoDesktop": "",
+      "poster": {
+        "src": "assets/video/lighthouse-mobile-poster.jpg",
+        "alt": ""
+      }
+    },
+    {
+      "id": "marquee",
+      "type": "marquee",
+      "text": "Stay · Surf · Dine · Restore · Repeat · Arugam Bay, Sri Lanka"
+    },
+    {
+      "id": "split",
+      "type": "split",
+      "theme": "paper",
+      "flip": false,
+      "image": {
+        "src": "assets/img/dji0064.jpg",
+        "alt": "Aerial of the turquoise bay and white-sand beach at Arugam Bay"
+      },
+      "title": "An untamed paradise, thoughtfully tamed.",
+      "paragraphs": [
+        "Tucked between palm forest and the Indian Ocean, Light House Surf Camp is a hideaway for those who want their adventure with a side of serenity. Our timber and thatch cabanas rise naturally from the jungle, our natural-wood restaurant frames the sunset, and the surf is never more than a barefoot stroll away.",
+        "It is the rare place where you can chase barrels at dawn, practise yoga at noon, and watch the stars from a hammock by night — all without leaving home."
+      ],
+      "list": [
+        "Hand-built jungle cabanas & sea-view rooms",
+        "Beachfront natural-wood restaurant & bar",
+        "Surf lessons, coaching & board rentals",
+        "Safaris, yoga, and east-coast sunsets"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "Our Story",
+          "href": "about.html",
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "packages",
+      "type": "packages",
+      "theme": "sand",
+      "anchor": "packages",
+      "title": "Everything handled. Just bring boardshorts.",
+      "intro": "One price covers your cabana, every meal, coaching with a certified local guide, and your board. Reserve with a {deposit}% deposit — the balance is settled when you arrive.",
+      "footnote": "Prefer to build your own? Add rooms, lessons and treatments individually — from {price:stay-dorm} a night. <a href=\"book.html\">Start building</a>"
+    },
+    {
+      "id": "rooms",
+      "type": "rooms",
+      "theme": "deep",
+      "title": "Sleep wrapped in the jungle.",
+      "intro": "From sea-view tree-house cabanas to cosy private rooms and a bright mixed dorm — every space is hand-built from timber, natural-wood and thatch, and opens onto green.",
+      "items": [
+        {
+          "image": {
+            "src": "assets/img/cabana3-11.jpg",
+            "alt": "Tree house cabana with sea view"
+          },
+          "tag": "Sea View · Sleeps 2",
+          "title": "Tree House Cabana",
+          "text": "Elevated wooden cabana raised among the palms with sweeping ocean views from your deck."
+        },
+        {
+          "image": {
+            "src": "assets/img/cabana2-3.jpg",
+            "alt": "Double cabana with sea-view terrace and hammock"
+          },
+          "tag": "Sea View · Sleeps 2",
+          "title": "Double Room Sea View",
+          "text": "A comfortable double opening onto a hammock terrace with uninterrupted sea views."
+        },
+        {
+          "image": {
+            "src": "assets/img/dome-3.jpg",
+            "alt": "Bed in the bright 6-bed mixed dorm"
+          },
+          "tag": "Shared · Budget",
+          "title": "6-Bed Mixed Dorm",
+          "text": "A single bed in our bright, social dorm — the budget-friendly way to stay."
+        }
+      ],
+      "buttons": [
+        {
+          "label": "View All Accommodation",
+          "href": "stay.html",
+          "style": "outline"
+        }
+      ]
+    },
+    {
+      "id": "split-2",
+      "type": "split",
+      "theme": "paper",
+      "flip": true,
+      "image": {
+        "src": "assets/img/restaurant-14.jpg",
+        "alt": "Inside the natural-wood restaurant lit at golden hour"
+      },
+      "title": "Dine under the natural-wood cathedral.",
+      "paragraphs": [
+        "Our open-air restaurant soars three storeys into the sky — a natural-wood and thatch cathedral that glows golden at sunset. Wake to tropical fruit and hoppers; return from the water to fresh rice and curry, the catch of the day, and cold drinks as the sun melts into the bay."
+      ],
+      "list": [
+        "Authentic Sri Lankan rice & curry, hoppers, seafood",
+        "Beach BBQ nights, bonfires & live music",
+        "Fresh juices, smoothies & sunset cocktails",
+        "Vegetarian & vegan options always available"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "See the Restaurant",
+          "href": "gallery.html",
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "split-3",
+      "type": "split",
+      "theme": "sand",
+      "flip": false,
+      "image": {
+        "src": "assets/img/imge0018.jpg",
+        "alt": "Wooden sea-view cabana at Light House Surf Camp — surf and restore"
+      },
+      "title": "Surf hard. Restore deeply.",
+      "paragraphs": [
+        "Balance your adventure with our holistic offering — Ayurvedic treatments and nutrition guided by a resident physician, sunrise yoga and breathwork, and deeply calming sound healing. Rest, re-set, nourish, detox."
+      ],
+      "list": [
+        "Ayurveda — consultations, Abhyanga, Shirodhara & Panchakarma",
+        "Sunrise yoga & pranayama, all levels",
+        "Sound healing baths for deep relaxation"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "Explore Wellness",
+          "href": "wellness.html",
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "type": "cards",
+      "theme": "teal",
+      "title": "Ten world-class breaks at your door.",
+      "intro": "Arugam Bay is ranked among the top ten surf destinations on earth. We read the swell each morning and take you to the wave that fits your level — beginner to barrel.",
+      "items": [
+        {
+          "icon": "surf",
+          "title": "Surf Lessons",
+          "text": "Group & private lessons for first-timers and improvers, with certified local coaches and small classes.",
+          "link": {
+            "label": "Learn more",
+            "href": "lessons.html"
+          }
+        },
+        {
+          "icon": "target",
+          "title": "Coaching & Trips",
+          "text": "Video analysis and dawn-patrol missions to Main Point, Pottuvil, Peanut Farm and our secret Light House break.",
+          "link": {
+            "label": "Surf packages",
+            "href": "packages.html"
+          }
+        },
+        {
+          "icon": "board",
+          "title": "Board Rentals",
+          "text": "Soft-tops to performance shortboards, all in top condition, delivered to the sand. Hourly, daily & weekly.",
+          "link": {
+            "label": "Rent a board",
+            "href": "rentals.html"
+          }
+        }
+      ]
+    },
+    {
+      "id": "photoband",
+      "type": "photoband",
+      "items": [
+        {
+          "image": {
+            "src": "assets/img/cabana2-3.jpg",
+            "alt": "Hammock with sea view"
+          },
+          "caption": "Slow mornings"
+        },
+        {
+          "image": {
+            "src": "assets/img/drone-3.jpg",
+            "alt": "Aerial of the Arugam Bay coastline and surf"
+          },
+          "caption": "Empty lineups"
+        },
+        {
+          "image": {
+            "src": "assets/img/restaurant-12.jpg",
+            "alt": "Sunset through the natural-wood restaurant"
+          },
+          "caption": "Golden hour"
+        },
+        {
+          "image": {
+            "src": "assets/img/others-1.jpg",
+            "alt": "Palm and beach at sunset"
+          },
+          "caption": "Endless coast"
+        }
+      ]
+    },
+    {
+      "id": "split-4",
+      "type": "split",
+      "theme": "paper",
+      "flip": false,
+      "image": {
+        "src": "assets/img/ea001.jpg",
+        "alt": "Sri Lanka's wild east coast at Arugam Bay"
+      },
+      "title": "Sri Lanka's wild east, all to yourself.",
+      "paragraphs": [
+        "We sit near Sangamankanda — the eastern tip of Sri Lanka — where the beaches run empty and white, the swell rolls in clean, and the crowds of the main bay feel a world away. Around us: lagoons full of wildlife, ancient temples, elephant-dotted national parks and the most magnificent sunrises on the island."
+      ],
+      "list": [
+        "Kumana & Lahugala safaris, Pottuvil lagoon trips",
+        "Elephant Rock sunsets & temple visits",
+        "Airport transfers, tuk-tuks & bikes arranged"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "Plan Your Trip",
+          "href": "book.html",
+          "style": "solid"
+        }
+      ],
+      "wide": true
+    },
+    {
+      "id": "quotes",
+      "type": "quotes",
+      "theme": "sand",
+      "title": "Loved by travellers worldwide.",
+      "limit": 3,
+      "buttons": [
+        {
+          "label": "Read All Reviews",
+          "href": "reviews.html",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "theme": "paper",
+      "title": "Everything travellers ask us.",
+      "items": [
+        {
+          "question": "When is the best time to surf Arugam Bay?",
+          "answer": "Peak surf season runs June to October, when the swell is most consistent and the bay is at its best. Our cabanas are limited and fill first for those months, so book early. Outside the peak the coast is quieter, greener and ideal if you are learning."
+        },
+        {
+          "question": "I have never surfed before. Is this camp for me?",
+          "answer": "Yes — most of our guests arrive as complete beginners. Lessons run in small groups with certified local coaches, and we read the swell each morning to pick a break that suits your level. Soft-tops and rash guards are provided."
+        },
+        {
+          "question": "How do I pay, and what if my plans change?",
+          "answer": "You reserve with a {deposit}% deposit online and settle the balance on arrival in Arugam Bay. Cancellation is free up to 14 days before check-in. If you would rather not pay online at all, message us on WhatsApp and we will arrange it with you directly."
+        },
+        {
+          "question": "What is included in an all-inclusive camp?",
+          "answer": "Your cabana, every meal, your coached surf sessions and your board hire — all in one price. Longer camps add Ayurvedic treatments, video coaching and surf-safari trips up the coast. The full list sits on each package card above."
+        },
+        {
+          "question": "How do I get to the camp from the airport?",
+          "answer": "Tell us your flight and we will arrange the transfer. Tuk-tuks and bikes can be organised once you are here, so you can explore the coast at your own pace."
+        },
+        {
+          "question": "Can you cater for vegetarians and vegans?",
+          "answer": "Always. Vegetarian and vegan options are available at every meal, alongside authentic Sri Lankan rice and curry, hoppers and the daily catch. Tell us about any allergies when you book and the kitchen will plan around them."
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-16.jpg",
+        "alt": "Sunset over Light House Surf Camp"
+      },
+      "title": "Reserve your place in paradise.",
+      "text": "Peak season runs June to October and we have a handful of cabanas. Hold yours with a {deposit}% deposit — the balance is settled when you arrive, and cancellation is free up to 14 days before.",
+      "buttons": [
+        {
+          "label": "Check Availability",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "Ask on WhatsApp",
+          "href": "whatsapp:Hi Light House Surf Camp, I'd like to ask about availability.",
+          "style": "outline"
+        }
+      ],
+      "fine": "Takes about two minutes · No account needed · We reply within a few hours"
+    }
+  ]
+}

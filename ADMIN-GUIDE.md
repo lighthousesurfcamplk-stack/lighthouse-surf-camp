@@ -1,30 +1,33 @@
 # Light House Surf Camp — Owner's Guide to the Admin Panel
 
-Everything a guest sees that changes — prices, photos, packages, rooms,
-treatments, reviews, your WhatsApp number, the deposit percentage, and now
-every photograph and the homepage background film — lives in plain files under
-`/content`. You never open them by hand. You open
-**`yoursite.com/admin`**, click, type, and press Publish.
+Everything a guest sees is edited at **`yoursite.com/admin`**: every word,
+photo, price, menu link and translation. You change it, look at the preview
+beside it, and press **Publish**.
 
-There is no database and no monthly fee. Each save is a normal commit to your
-own GitHub repository, and the site redeploys automatically in about a minute.
+There is no database and no monthly fee. Each publish is one commit to your own
+GitHub repository, and Vercel rebuilds the site in all nine languages in a
+minute or two.
 
 ---
 
 ## Part 1 — What you can edit
 
-| Section in the admin | Controls | Lives in |
-|---|---|---|
-| **Camp Packages** | The three big cards guests see first (Weekend Taster, 7-Day, 10-Day): name, price, photo, description, what's included | `content/packages.json` |
-| **Rooms, Lessons & Treatments** | Everything under "Build Your Own" — every cabana, lesson, rental and Ayurvedic treatment | `content/experiences.json` |
-| **Guest Reviews** | The testimonials on the homepage and the reviews page | `content/reviews.json` |
-| **Images & Video** | Every photograph on the public site, grouped by page — plus the homepage background film | `content/media-*.json` |
-| **Site Settings** | WhatsApp number, email, Instagram, deposit percentage, cancellation wording, card payments, the headline numbers | `content/settings.json` |
+| Screen | What it controls |
+|---|---|
+| **Overview** | What is waiting to be published, shortcuts, recent changes |
+| **Pages** (Home, Stay, Surf, …) | Every section of that page: words, photos, buttons, order, hidden or shown. Also its Google title and sharing photo |
+| **Rooms & prices** | Rooms, lessons, rentals and treatments, with their prices |
+| **Packages** | The surf camp packages |
+| **Reviews** | Guest reviews |
+| **Photos** | Every photo in one place; upload, search, see where each is used |
+| **Menu & footer** | Top menu, footer, the buttons at the bottom of a phone screen |
+| **Forms & messages** | Labels on the booking, message and review forms |
+| **Translations** | How complete each language is, and what needs another look |
+| **Settings** | Camp name, logo, contact details, deposit, WhatsApp messages, card payments, rating |
 
-Change a price in the admin and it updates **everywhere at once** — the booking
-engine, the package cards, the totals in the cart, and any quote already sitting
-in a guest's saved basket. That is deliberate: there is nowhere for a stale
-price to hide.
+A price lives in one place. Change it there and the page, the booking form and
+the deposit all follow. The full list of sections and photo slots is in
+`docs/CONTENT-INVENTORY.md`.
 
 ---
 
@@ -47,9 +50,8 @@ already live in. Nothing to install, nothing to pay for.
 1. Go to [vercel.com](https://vercel.com) and sign in with GitHub (free).
 2. **Add New → Project**, then **Import** the `lighthouse-surf-camp`
    repository.
-3. Framework Preset: **Other**. Leave the **Build Command** empty and the
-   **Output Directory** as the repository root — this is a plain HTML site,
-   there is nothing to build.
+3. Framework Preset: **Other**. Leave **Build Command** and **Output
+   Directory** alone: `vercel.json` already sets both.
 4. Click **Deploy**. In under a minute you get an address like
    `lighthouse-surf-camp.vercel.app`.
 
@@ -84,7 +86,7 @@ In your Vercel project: **Settings → Environment Variables**. Add these for
 | `SITE_URL` | your site's address, e.g. `https://lighthousesurfcamp.com` |
 
 The client secret belongs here and nowhere else. Never paste it into the
-admin, into `config.yml`, or into any file in the repository: everything in
+admin or into any file in the repository: everything in
 the repository is public the moment it deploys. `SITE_URL` is not part of the
 login — it is the address the payment pages send guests back to — but set it
 now while you are in the right screen.
@@ -105,7 +107,7 @@ With it, only the usernames you list get in. Separate several with commas.
 Environment variables only reach the site on its *next* deploy, so nothing
 above takes effect until you trigger one: **Deployments → the top one →
 `⋯` → Redeploy**. Then open `https://yoursite.com/admin/`, click
-**Login with GitHub**, approve once, and you are in.
+**Sign in**, approve once, and you are in.
 
 **Step 5. Connect your own domain** (when you're ready).
 
@@ -123,99 +125,54 @@ free.
 
 ## Part 3 — Day-to-day use
 
-**To log in:** go to `yoursite.com/admin`, click **Login with GitHub**, and
-approve if GitHub asks. It will not ask again on that browser.
+**Drafts save themselves.** Everything you change is kept as a draft in the
+browser you are using, even if you close it. Guests see nothing until you press
+**Publish**. You only need to sign in to publish; closing the tab signs you out.
+A draft stays on that one device, so publish before you move to another.
 
-**To change a price:**
-Camp Packages → click the package → change **Price** → **Publish**.
-Numbers only. Do not type a `$`; the site adds the currency for you.
+**To change words:** open the page, open the section (or click it in the
+preview), and type. The dot on the top bar shows there is something to publish.
 
-**To swap a photo:**
-Click the package or room → click the image → **Choose an image** → upload.
-Landscape photos at least 1400px wide look best. Fill in **Photo description**
-— screen readers read it aloud and Google uses it to understand the picture.
+**To change a price:** Rooms & prices, or Packages → open the item → **Price**.
+Numbers only. **Show this instead of the price** changes what the page says,
+such as "On request"; the booking form still charges the number.
 
-**To swap a picture anywhere else on the site:**
-**Images & Video** → pick the page → click the picture → **Choose an image** →
-upload → **Publish**. The eight page areas are:
+**To replace a photo:** click the photo wherever it is used, then pick one from
+the library or drop a new file in. Large photos are made smaller for you.
+JPG and PNG work; iPhone HEIC files need saving as JPG first. Write a short
+description too: screen readers and Google both use it.
 
-| Entry | Covers |
-|---|---|
-| Home Page | Hero slideshow and background film, the story photo, the three room teasers, dining, wellness, the four-photo band, the place photo, the closing banner |
-| Stay Page | Hero, all seven room photographs, the four-photo band, the closing banner |
-| Surf Pages | Lessons hero and feature, all nine surf-spot photos, the rentals hero and four boards, both closing banners |
-| Wellness Page | Hero, the three treatment photos, the closing banner |
-| Things To Do Page | Hero, the feature photo, all twelve tiles, the closing photo and banner |
-| About Page | Hero, both story photos, the closing banner |
-| Gallery Page | Hero, the whole photo wall, the six Instagram tiles |
-| Packages, Booking & Reviews | The hero of each of those three pages, plus the packages feature and both closing banners |
+**To add, move, hide or delete:** use the buttons at the right of each row. The
+eye hides something but keeps it, which is the better choice for a season. New
+rooms and packages start hidden so you can finish them first.
 
-**Leave a field empty and that spot keeps the picture the site shipped with.**
-Nothing breaks, nothing goes blank — an empty field simply means "no change".
-That is also how you undo a swap you regret: clear the field and publish.
+**The background film on the home page:** Home → Top banner. The phone film is
+an upright MP4 without sound; keep it short and well under 20 MB. The computer
+film is separate and needs a wide one. Leave it empty to keep the photos.
 
-**To put a moving background behind the homepage headline:**
-Images & Video → **Home Page** → **Background film**. There are three fields
-and all of them are optional:
+**To change the deposit:** Settings → Booking → **Deposit**, as a percentage.
+Every mention of the deposit on the site follows.
 
-- **Desktop film (landscape)** — MP4 (H.264), about 1920×1080, 8–15 seconds,
-  **no sound**, under 5 MB.
-- **Mobile film (portrait)** — MP4 (H.264), about 1080×1920, same length,
-  **no sound**, under 3 MB. Phones are held upright: a landscape film shown on
-  one gets cropped to its middle strip, which is why the portrait cut is worth
-  filming separately.
-- **Still frame while the film loads** — one photograph shown for the moment
-  before the first frame arrives. Optional; without it the film fades in over
-  the slideshow.
+**To change your WhatsApp number:** Settings → Contact. Digits only with the
+country code, no `+`: `94771066677`. The field beside it is how guests see it.
 
-Upload **only one** film and it is used on every screen. Upload **neither** and
-the homepage keeps the three-photo slideshow exactly as it is today — the film
-is an addition, never a replacement. If a guest's phone refuses to autoplay it
-(Low Power Mode does this, and so do some data-saver settings), or if they have
-asked their phone to reduce motion, they see the photographs instead. Nobody
-ever sees a black rectangle.
+### Translations
 
-Keep the films **silent** — a page that makes noise by itself is the fastest way
-to lose a visitor — and keep them **short and calm**. This plays behind your
-headline; it is a backdrop, not a showreel.
+The site is not translated by machine. When you change an English sentence, the
+other languages keep their previous translation and the sentence is marked
+**English changed since this was written**. Pick a language at the top right of any page, or open
+**Translations**, to update it. A sentence with no translation shows in English.
 
-**To add a new room or treatment:**
-Rooms, Lessons & Treatments → **Add Item** → fill in the fields.
-The **Internal ID** must be unique, lowercase, with dashes — for example
-`stay-garden-cabana`. Pick the right **Tab** so it files itself under Stay,
-Surf or Wellness.
+### If two people edit
 
-**To retire something without deleting it:**
-Untick **Show on the website**. It disappears from the site but the record —
-and its ID — stays intact, so you can bring it back next season in one click.
-
-**To reorder anything:** drag the handle on the left of each row. The order in
-the admin is the order guests see.
-
-**To change your WhatsApp number:**
-Site Settings → Contact → **WhatsApp number**. Digits only, country code
-first, no `+` and no spaces: `94771066677`. Every WhatsApp button *and* every
-booking enquiry on the site picks this one up — so this is the phone that has
-to be watched.
-
-Below it sits **Second WhatsApp number** (`94771606203`) — the camp's other
-line. It is recorded here so both numbers live in one place, and it is printed
-in the site footer next to the first. No booking button routes to it, and the
-footer text itself lives in the page templates, so tell your developer if this
-number ever changes.
-
-Each number has a matching **as displayed** field — the spaced version guests
-read, e.g. `+94 77 106 6677`.
-
-**To change the deposit:**
-Site Settings → Booking rules → **Deposit taken online**. It is a decimal:
-`0.25` = 25% now, balance on arrival. `0.5` = half now. `1` = pay in full.
+Changes to different things are combined. If somebody else changed the same
+words while you were working, Publish stops and tells you where, and you choose
+whether yours should win.
 
 ### Three rules worth keeping
 
-1. **Never change an Internal ID once it is live.** Guests' saved baskets and
-   the whole booking engine look items up by ID. Renaming one empties their
-   basket. Change the *Name* freely — that is just the label.
+1. **Hide rather than delete.** A guest may have a hidden room in a saved
+   basket or an old message. Hiding it can be undone in one click.
 2. **Only publish numbers and reviews you can evidence.** The star rating and
    review count are published as structured data that Google may show in
    search results. Inventing them breaks Google's policy and consumer
@@ -226,23 +183,18 @@ Site Settings → Booking rules → **Deposit taken online**. It is a decimal:
 
 ---
 
-## Part 4 — Editing on your own laptop, without publishing
+## Part 4 — Working on the files directly (for developers)
 
-Useful for trying something out before guests see it.
-
-```bash
-npx decap-server
-```
-
-Leave that running, start the site in another terminal:
+The pages in the root and in `de/`, `fr/` and so on are **generated**. Edit
+`content/` and `i18n/`, never the HTML, then run:
 
 ```bash
-python -m http.server 5599
+node tools/i18n-build.js
 ```
 
-Then open `http://localhost:5599/admin/`. No login is asked for, and every
-save writes straight into your local files. Nothing goes live until you commit
-and push. This works because `local_backend: true` is set in `config.yml`.
+Any static server on the project folder will do for a look, for example
+`python -m http.server 5599`. `/admin` opens there too, with drafts and
+preview, but signing in only works on the real domain.
 
 ---
 
@@ -289,10 +241,8 @@ file cannot leak them.
    thank-you page — the camp is still alerted, and PayHere still has the
    record.
 
-4. In the admin: **Site Settings → Card payments → Accept card payments
-   ON**. That single switch is the only payment setting here, and the only
-   one the browser is trusted with. (The **Checkout endpoint** beside it
-   should stay exactly as it is.)
+4. In the admin: **Settings → Card payments → Take deposits by card**. That single switch is the only payment setting here, and the only
+   one the browser is trusted with.
 
 5. Test end to end with PayHere's published **sandbox test cards**. Walk the
    whole path: build a booking, pay the deposit, and check that the
@@ -319,31 +269,10 @@ WhatsApp rather than leaving the guest stranded.
 
 ---
 
-## Part 6 — Firebase, the alternative
+## Part 6 — What this admin cannot do
 
-You asked about Firebase as an option, so here is an honest comparison rather
-than a second set-up guide.
-
-|  | **Decap CMS** (what is installed) | **Firebase** |
-|---|---|---|
-| Cost | Free, permanently | Free tier, then usage-based |
-| Where content lives | Your own GitHub repo | Google's servers |
-| Version history | Every edit is a commit you can roll back | Needs to be built |
-| Offline / hosting failure | Site is static files — it keeps serving | Depends on Firebase being reachable |
-| Speed for the guest | Content ships with the page, zero extra requests | An extra network round-trip per visit |
-| Live inventory (real-time availability) | Not possible | Its natural strength |
-| Set-up | The 15 minutes above | Project, SDK, security rules, auth, custom admin UI |
-
-For a camp of this size, Decap is the better fit: it is free forever, it cannot
-lose your data, and the site keeps working even if the CMS vendor disappears.
-
-**The switch is deliberately cheap if you ever need it.** Every page reads its
-content through one file — `assets/js/content.js` — and only from the four
-`/content/*.json` documents. Moving to Firebase means rewriting the `getJSON`
-function in that single file to read from Firestore. Nothing else on the site
-knows or cares where the data came from. The moment to do it is when you want
-**live room availability** — real-time inventory is the one thing a git-based
-CMS genuinely cannot do.
+It does not know which rooms are free on which dates. That needs a database and
+a booking calendar, which is a separate project.
 
 ---
 
@@ -443,14 +372,9 @@ Give it a minute — Vercel redeploys after each save. Check
 **Deployments** in Vercel for a failed build. Then hard-refresh
 (`Ctrl+Shift+R`, or `Cmd+Shift+R` on a Mac).
 
-**"Failed to load config.yml"**
-YAML is whitespace-sensitive. If you edited `admin/config.yml` by hand, check
-you used spaces and not tabs, and that indentation lines up.
-
-**"Unable to access identity settings."**
-This site no longer uses Netlify Identity — see Part 2. If you still see
-this, your browser is holding an old copy of `admin/config.yml`:
-hard-refresh (`Ctrl+Shift+R`, or `Cmd+Shift+R` on a Mac).
+**A preview link will not let me sign in.**
+GitHub only accepts the one address in the OAuth app. On a preview link you can
+edit and look, but publishing works from the real domain.
 
 **"Cannot sign in yet — set GITHUB_OAUTH_ID and GITHUB_OAUTH_SECRET."**
 Exactly what it says: Part 2, Step 3, and then redeploy. Variables you have
@@ -479,6 +403,6 @@ mail. And if Telegram is the only channel, make sure you have tapped Start
 on your own bot.
 
 **"I deleted something by accident."**
-Nothing is ever really lost. Open your repository on GitHub → **History** on
+Not published yet? Publish → **Discard all**. Already published? Nothing is lost. Open your repository on GitHub → **History** on
 the relevant file in `/content` → open the version from before the mistake →
 copy the value back. Every save is a commit with a timestamp.

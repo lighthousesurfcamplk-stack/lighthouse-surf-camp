@@ -1,0 +1,280 @@
+{
+  "seo": {
+    "title": "Surf Lessons in Arugam Bay, Sri Lanka | Light House",
+    "description": "Beginner and improver surf lessons in Arugam Bay, Sri Lanka. Certified coaches, small groups, all gear included. Group from $25, private from $45.",
+    "keywords": "Surf Lessons Sri Lanka, Beginner Surf Lessons, Learn to Surf Sri Lanka, Surf School Sri Lanka, private surf coaching Arugam Bay",
+    "ogTitle": "Learn to Surf in Arugam Bay, Sri Lanka",
+    "ogDescription": "Beginner and improver surf lessons in Arugam Bay, Sri Lanka. Certified coaches, small groups, all gear included. Group from $25, private from $45.",
+    "image": {
+      "src": "assets/img/surf-1.jpg",
+      "alt": "A surfer walking the beach with a board at Arugam Bay"
+    },
+    "crumb": "Surf Lessons",
+    "footerLine": "Surf Lessons Sri Lanka · Learn to Surf Arugam Bay"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/surf-1.jpg",
+          "alt": "A surfer walking the beach with a board at Arugam Bay"
+        }
+      ],
+      "title": "From your first wave<br>to your best ride.",
+      "lead": "Whether you've never touched a board or you're ready to refine your turns, our certified Arugam Bay coaches meet you exactly where you are — in small groups, on the right wave, with safety first.",
+      "buttons": [
+        {
+          "label": "Book a Lesson",
+          "href": "book.html",
+          "style": "solid"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "type": "cards",
+      "theme": "deep",
+      "title": "Lessons for every stage of the journey.",
+      "items": [
+        {
+          "icon": "sprout",
+          "title": "Beginner Lessons",
+          "text": "Never surfed? We start on the sand with theory, safety and pop-up technique, then get you standing on real, gentle waves at Baby Point or Whisky Point. Most students ride their first wave on day one.",
+          "list": [
+            "Ocean safety & etiquette",
+            "Pop-up & balance drills",
+            "Soft-top board included"
+          ]
+        },
+        {
+          "icon": "wave",
+          "title": "Intermediate Lessons",
+          "text": "Standing up but want more? We work on paddling power, wave selection, trimming and your first proper turns on green waves, progressing you toward steeper point breaks.",
+          "list": [
+            "Reading the lineup",
+            "Bottom turns & cutbacks",
+            "Board upgrade options"
+          ]
+        },
+        {
+          "icon": "target",
+          "title": "Private Coaching",
+          "text": "One-on-one coaching focused entirely on you — the fastest way to fix bad habits and unlock the next level. Ideal before or during a surf trip.",
+          "list": [
+            "1-to-1 attention",
+            "Wave reading & technique",
+            "Personalised plan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "type": "prices",
+      "theme": "paper",
+      "title": "Simple, honest pricing.",
+      "intro": "All prices in USD per person. Boards, leash, rash guard and coaching included. Pay a deposit online to lock your spot.",
+      "items": [
+        {
+          "title": "Single Group Lesson",
+          "product": "lesson-single",
+          "price": "",
+          "unit": "/ person",
+          "note": "2 hours · small group",
+          "list": [
+            "Sand theory & safety briefing",
+            "In-water coaching (max 4:1)",
+            "Soft-top board & gear",
+            "Best beginner break of the day"
+          ],
+          "featured": false,
+          "button": {
+            "label": "Book Lesson",
+            "href": "book.html",
+            "style": "outline"
+          }
+        },
+        {
+          "title": "3-Day Beginner Course",
+          "product": "lesson-3day",
+          "price": "",
+          "unit": "/ person",
+          "note": "3 × 2-hour sessions",
+          "list": [
+            "Structured progression plan",
+            "Daily in-water coaching",
+            "Board & gear all 3 days",
+            "Confidence to surf on your own"
+          ],
+          "featured": true,
+          "badge": "Most Popular",
+          "button": {
+            "label": "Book Course",
+            "href": "book.html",
+            "style": "accent"
+          }
+        },
+        {
+          "title": "Private Coaching",
+          "product": "coaching",
+          "price": "",
+          "unit": "/ person",
+          "note": "90 min · 1-to-1",
+          "list": [
+            "One coach, just you",
+            "Wave selection & reading",
+            "Technique breakdown",
+            "Personalised next steps"
+          ],
+          "featured": false,
+          "button": {
+            "label": "Book Coaching",
+            "href": "book.html",
+            "style": "outline"
+          }
+        }
+      ],
+      "footnote": "Group, couple & family discounts available — just ask on <a href=\"whatsapp:\">WhatsApp</a>."
+    },
+    {
+      "id": "split",
+      "type": "split",
+      "theme": "teal",
+      "flip": false,
+      "image": {
+        "src": "assets/img/surf-4.jpg",
+        "alt": "Underwater view of a surfer duck-diving beneath a wave"
+      },
+      "title": "What a lesson day looks like.",
+      "paragraphs": [],
+      "list": [
+        "<b>Meet & brief</b> — we check the swell and pick the right beach for your level that day.",
+        "<b>Sand session</b> — warm-up, safety, pop-up and paddling technique.",
+        "<b>In the water</b> — your coach is right beside you, pushing waves and giving live feedback.",
+        "<b>Debrief</b> — what you nailed, what to work on, and how to keep progressing."
+      ],
+      "numbered": true,
+      "buttons": [
+        {
+          "label": "Reserve Your Spot",
+          "href": "book.html",
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "tiles",
+      "type": "tiles",
+      "theme": "paper",
+      "title": "Ten world-class breaks.",
+      "intro": "Within a 30-minute tuk-tuk ride lies a wave for every level. We read the swell each morning and take you to the one that fits you best.",
+      "items": [
+        {
+          "image": {
+            "src": "assets/img/spot-main.jpg",
+            "alt": "Main Point surf break, Arugam Bay"
+          },
+          "tag": "Advanced",
+          "title": "Main Point",
+          "text": "A 50–150m point break over boulders — long, consistent rights and Arugam Bay's signature wave."
+        },
+        {
+          "image": {
+            "src": "assets/img/spot-baby.jpg",
+            "alt": "Baby Point beginner surf spot"
+          },
+          "tag": "Beginner",
+          "title": "Baby Point",
+          "text": "A gentle 1m right-hander over sandy shallows — the safest place to catch your very first wave."
+        },
+        {
+          "image": {
+            "src": "assets/img/spot-whisky.jpg",
+            "alt": "Whisky Point surf spot"
+          },
+          "tag": "Beginner+",
+          "title": "Whisky Point",
+          "text": "Mellow, user-friendly waves breaking off a rocky point — perfect for building confidence."
+        },
+        {
+          "image": {
+            "src": "assets/img/spot-pottuvil.jpg",
+            "alt": "Pottuvil Point long right-hand wave"
+          },
+          "tag": "Intermediate",
+          "title": "Pottuvil Point",
+          "text": "A stellar right-hander offering rides up to 1000m — pure barrel-and-carve territory."
+        },
+        {
+          "image": {
+            "src": "assets/img/spot-lighthouse.jpg",
+            "alt": "Light House surf break at Sangamankanda"
+          },
+          "tag": "Secret Spot",
+          "title": "Light House",
+          "text": "Sri Lanka's east extreme at Sangamankanda — empty white sand and peaks up to 7ft on a good swell."
+        },
+        {
+          "image": {
+            "src": "assets/img/spot-elephant.jpg",
+            "alt": "Elephant Rock surf and sunset"
+          },
+          "tag": "All Levels",
+          "title": "Elephant Rock",
+          "text": "Tranquil dawn and dusk sessions with the most photogenic sunset views in the bay."
+        },
+        {
+          "image": {
+            "src": "assets/img/spot-peanut.jpg",
+            "alt": "Peanut Farm surf spot"
+          },
+          "tag": "All Levels",
+          "title": "Peanut Farm",
+          "text": "A hidden gem tucked behind a lagoon 8km south — a beautiful beach and point break combo."
+        },
+        {
+          "image": {
+            "src": "assets/img/spot-okanda.jpg",
+            "alt": "Okanda beach break"
+          },
+          "tag": "Intermediate",
+          "title": "Okanda",
+          "text": "A robust, sand-bottomed beach break near a low headland — exhilarating waves for every level."
+        },
+        {
+          "image": {
+            "src": "assets/img/spot-panama.jpg",
+            "alt": "Panama Point surf spot"
+          },
+          "tag": "Intermediate",
+          "title": "Panama Point",
+          "text": "Consistent waves for surfers who've surpassed the beginner stage and want to elevate their skills."
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/surf-2.jpg",
+        "alt": "A surfer carving a turn at Arugam Bay"
+      },
+      "title": "Ready to catch your first wave?",
+      "text": "Book online in minutes — or message us and we'll build the perfect lesson plan for you.",
+      "buttons": [
+        {
+          "label": "Book a Lesson",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "WhatsApp Us",
+          "href": "whatsapp:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

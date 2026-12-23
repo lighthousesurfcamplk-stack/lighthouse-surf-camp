@@ -1,8 +1,15 @@
 {
   "brand": {
     "name": "Light House Surf Camp",
+    "wordmark": "Light House",
     "tagline": "Surf Camp · Sri Lanka",
-    "location": "Arugam Bay, Sri Lanka"
+    "logo": "",
+    "favicon": "assets/img/favicon.svg",
+    "shareImage": {
+      "src": "assets/img/drone-2.jpg",
+      "alt": "Aerial view of Light House Surf Camp and the Arugam Bay coastline"
+    },
+    "description": "Boutique surf and eco retreat in Arugam Bay, Sri Lanka with jungle cabanas, a beachfront restaurant, and surf lessons."
   },
   "contact": {
     "whatsapp": "94771066677",
@@ -10,31 +17,29 @@
     "whatsappAlt": "94771606203",
     "whatsappAltDisplay": "+94 77 160 6203",
     "email": "lighthousesurfcamp.lk@gmail.com",
-    "instagram": "lighthousesurfcamp"
+    "instagram": "lighthousesurfcamp",
+    "address": "Arugam Bay, Sri Lanka",
+    "map": "https://www.google.com/maps/search/?api=1&query=Light+House+Surf+Camp+Arugam+Bay",
+    "facebook": "",
+    "tripadvisor": "",
+    "youtube": ""
+  },
+  "messages": {
+    "availability": "Hi Light House Surf Camp, I'd like to ask about availability.",
+    "booking": "Hi Light House Surf Camp, I'd like to book a stay."
   },
   "booking": {
     "currency": "USD",
     "currencySymbol": "$",
     "depositRate": 0.25,
-    "minNoticeDays": 1,
-    "note": "Balance is settled on arrival in Arugam Bay. Free cancellation up to 14 days before check-in."
+    "minNoticeDays": 1
   },
-  "_payhereNote": "Card payment has exactly two switches here. Everything else — the merchant id, the sandbox flag, the amount, the signature, the return and notify URLs — is decided on the server from environment variables, so that nothing a browser can edit is able to change what gets charged.",
   "payhere": {
     "enabled": false,
     "endpoint": "/api/payhere-checkout"
   },
-  "_note": "Every figure below is published on the live site. Only edit these to numbers you can actually evidence — they also feed the star rating Google shows in search results.",
-  "rating": { "value": "4.9", "count": "180" },
-  "trust": [
-    { "icon": "★", "label": "4.9 / 5", "detail": "from 180+ guest reviews" },
-    { "icon": "🏄", "label": "10+ breaks", "detail": "within 30 minutes of camp" },
-    { "icon": "🔒", "label": "Free cancellation", "detail": "up to 14 days before" },
-    { "icon": "🌱", "label": "Eco-retreat", "detail": "solar, rainwater, zero single-use" }
-  ],
-  "stats": [
-    { "value": "4.9", "label": "Guest rating" },
-    { "value": "10+", "label": "Surf breaks" },
-    { "value": "180+", "label": "Reviews" }
-  ]
+  "rating": {
+    "value": "4.9",
+    "count": "180"
+  }
 }

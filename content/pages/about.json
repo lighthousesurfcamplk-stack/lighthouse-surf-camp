@@ -1,0 +1,133 @@
+{
+  "seo": {
+    "title": "About Light House Surf Camp | Arugam Bay Surf School",
+    "description": "Meet Light House Surf Camp — a local-run surf school in Arugam Bay, Sri Lanka. Our story, our coaches and why we’re one of the best surf camps on the island.",
+    "keywords": "",
+    "ogTitle": "The People Behind Light House Surf Camp",
+    "ogDescription": "Meet Light House Surf Camp — a local-run surf school in Arugam Bay, Sri Lanka. Our story, our coaches and why we’re one of the best surf camps on the island.",
+    "image": {
+      "src": "assets/img/drone-2.jpg",
+      "alt": "Aerial of Light House Surf Camp in the palm jungle by the sea"
+    },
+    "crumb": "About Us",
+    "footerLine": "Surf School Sri Lanka · Arugam Bay"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/drone-2.jpg",
+          "alt": "Aerial of Light House Surf Camp in the palm jungle by the sea"
+        }
+      ],
+      "title": "Born on this coast.<br>Made for surfers.",
+      "lead": "Light House Surf Camp is a local-run camp in Arugam Bay, built by surfers who grew up reading these waves. We share the breaks we love with travellers from all over the world."
+    },
+    {
+      "id": "split",
+      "type": "split",
+      "theme": "deep",
+      "flip": false,
+      "image": {
+        "src": "assets/img/cabana2-8.jpg",
+        "alt": "Hand-built two-storey thatched cabana among the trees"
+      },
+      "title": "A surf camp with local soul.",
+      "paragraphs": [
+        "Arugam Bay is more than a destination to us — it's home. We grew up surfing Main Point, learning the moods of Pottuvil and discovering hidden gems like the Light House break at Sangamankanda. After the war, as surfers from around the world began discovering this paradise, we wanted to share it the right way: with genuine local knowledge, real care, and warm Sri Lankan hospitality.",
+        "Today we run surf lessons, all-inclusive camps, board rentals and coaching for everyone from first-timers to advanced surfers — and we handle the whole trip, from airport pick-up to your last sunset session."
+      ],
+      "numbered": false
+    },
+    {
+      "id": "cards",
+      "type": "cards",
+      "theme": "paper",
+      "title": "The values behind every session.",
+      "items": [
+        {
+          "icon": "wave",
+          "title": "Local Knowledge",
+          "text": "We know every break, tide and swell window on this coast — so you always surf the right wave at the right time."
+        },
+        {
+          "icon": "people",
+          "title": "Real Care",
+          "text": "Small classes, patient coaching and a genuine investment in your progress. You're a guest, not a number."
+        },
+        {
+          "icon": "lifebuoy",
+          "title": "Safety First",
+          "text": "Certified coaches, quality gear and careful spot selection mean you can push your limits with confidence."
+        },
+        {
+          "icon": "palm",
+          "title": "Authentic Culture",
+          "text": "Local food, local breaks, local stories. We share the real Arugam Bay, beyond just the waves."
+        },
+        {
+          "icon": "sprout",
+          "title": "Respect the Ocean",
+          "text": "We surf and travel lightly — eco-friendly lagoon trips, clean beaches and respect for the wildlife around us."
+        },
+        {
+          "icon": "star",
+          "title": "Premium Experience",
+          "text": "From comfortable stays to seamless logistics, we deliver a polished surf holiday at honest prices."
+        }
+      ]
+    },
+    {
+      "id": "split-2",
+      "type": "split",
+      "theme": "teal",
+      "flip": true,
+      "image": {
+        "src": "assets/img/others-3.jpg",
+        "alt": "Guests exploring a coastal viewpoint near Arugam Bay"
+      },
+      "title": "We handle the whole adventure.",
+      "paragraphs": [
+        "Surfing is the heart of it, but Arugam Bay has so much more. We organise Kumana National Park safaris, Pottuvil lagoon canoe trips, visits to ancient temples like Muhudu Maha Viharaya, sunset hikes up Elephant Rock, yoga, fishing trips and nights out on the buzzing main street."
+      ],
+      "list": [
+        "Wildlife safaris & lagoon eco-tours",
+        "Cultural & temple visits",
+        "Sunrise yoga & sunset hikes",
+        "Airport transfers, bikes & tuk-tuks"
+      ],
+      "numbered": false,
+      "buttons": [
+        {
+          "label": "Start Planning",
+          "href": "book.html",
+          "style": "accent"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-16.jpg",
+        "alt": "Sunset over Light House Surf Camp"
+      },
+      "title": "Come surf with us.",
+      "text": "Let the locals show you the best of Arugam Bay. Book your spot for the season today.",
+      "buttons": [
+        {
+          "label": "Book Now",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "WhatsApp Us",
+          "href": "whatsapp:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

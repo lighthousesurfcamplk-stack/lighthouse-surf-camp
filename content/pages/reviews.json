@@ -1,0 +1,99 @@
+{
+  "seo": {
+    "title": "Reviews | Light House Surf Camp, Arugam Bay Sri Lanka",
+    "description": "Real reviews from surfers who learned and stayed with Light House Surf Camp, Arugam Bay. Rated {rating} by beginners, couples and solo travellers.",
+    "keywords": "",
+    "ogTitle": "Rated {rating} by the Surfers Who Stayed",
+    "ogDescription": "Real reviews from surfers who learned and stayed with Light House Surf Camp, Arugam Bay. Rated {rating} by beginners, couples and solo travellers.",
+    "image": {
+      "src": "assets/img/photo22.jpg",
+      "alt": "Inside the natural-wood restaurant at Light House Surf Camp"
+    },
+    "crumb": "Reviews",
+    "footerLine": "Surf Camp Reviews · Arugam Bay Sri Lanka"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "slides": [
+        {
+          "src": "assets/img/photo22.jpg",
+          "alt": "Inside the natural-wood restaurant at Light House Surf Camp"
+        }
+      ],
+      "title": "Surfers love<br>Light House.",
+      "lead": "Beginners who caught their first wave, couples on a surf escape, solo travellers who found a crew — here's what they say.",
+      "buttons": [
+        {
+          "label": "Leave a Review",
+          "href": "#leave-review",
+          "style": "solid"
+        }
+      ],
+      "trust": [
+        "{rating} ★ · {reviews}+ Reviews"
+      ]
+    },
+    {
+      "id": "quotes",
+      "type": "quotes",
+      "theme": "deep",
+      "limit": 0
+    },
+    {
+      "id": "scores",
+      "type": "scores",
+      "theme": "paper",
+      "title": "Reviewed across the platforms surfers trust.",
+      "intro": "Find us on Google, TripAdvisor and Instagram — and leave your own review after your stay.",
+      "items": [
+        {
+          "value": "{rating}★",
+          "label": "Google",
+          "note": "{reviews}+ reviews"
+        },
+        {
+          "value": "5.0★",
+          "label": "TripAdvisor",
+          "note": "Travellers' Choice"
+        },
+        {
+          "value": "12k+",
+          "label": "Instagram",
+          "note": "@lighthousesurfcamp"
+        }
+      ]
+    },
+    {
+      "id": "reviewForm",
+      "type": "reviewForm",
+      "theme": "sand",
+      "anchor": "leave-review",
+      "title": "Leave a review.",
+      "intro": "Surfed, stayed or restored with us? We'd love to hear about it — and see your photos."
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "image": {
+        "src": "assets/img/restaurant-16.jpg",
+        "alt": "Sunset over Light House Surf Camp"
+      },
+      "title": "Write your own surf story.",
+      "text": "Join the surfers who made Arugam Bay the highlight of their trip.",
+      "buttons": [
+        {
+          "label": "Book Your Trip",
+          "href": "book.html",
+          "style": "solid"
+        },
+        {
+          "label": "WhatsApp Us",
+          "href": "whatsapp:",
+          "style": "outline"
+        }
+      ]
+    }
+  ]
+}

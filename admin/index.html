@@ -1,129 +1,27 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <!-- Never let a search engine index the admin panel. -->
-  <meta name="robots" content="noindex,nofollow">
-  <title>Content Manager · Light House Surf Camp</title>
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <style>
-    /* Match the camp's palette so the admin does not feel like a
-       different product. Purely cosmetic — Decap draws the rest. */
-    :root{ --clay:#b3623d; --ink:#272019; --ivory:#f7f1e6; }
-    body{ margin:0; background:var(--ivory); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-    #boot{
-      position:fixed; inset:0; display:grid; place-items:center; text-align:center;
-      background:var(--ivory); color:var(--ink); z-index:5; padding:24px;
-    }
-    #boot h1{ font-size:1.15rem; font-weight:600; margin:0 0 8px; }
-    #boot p{ font-size:.9rem; color:#5a5044; margin:0; max-width:34ch; line-height:1.6; }
-    #boot .dot{
-      width:26px; height:26px; margin:0 auto 18px; border-radius:50%;
-      border:2px solid rgba(39,32,25,.15); border-top-color:var(--clay);
-      animation:sp .8s linear infinite;
-    }
-    @keyframes sp{ to{ transform:rotate(360deg); } }
-    @media(prefers-reduced-motion:reduce){ #boot .dot{ animation:none; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin, Light House Surf Camp</title>
+<link rel="icon" href="../assets/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Manrope:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
-
-  <div id="boot">
-    <div>
-      <div class="dot"></div>
-      <h1>Opening your content manager…</h1>
-      <p>If this message stays on screen for more than a few seconds, check that you are online, then reload the page.</p>
-    </div>
-  </div>
-
-  <!-- ----------------------------------------------------------------
-       Pin the config file to an ABSOLUTE url before Decap boots.
-
-       Left to itself Decap fetches "config.yml" RELATIVE to whatever url
-       the admin happened to be opened at, so /admin without the trailing
-       slash asks for /config.yml and gets a 404 - the "Failed to load
-       config.yml" error. Resolving the path here, from the admin's own
-       directory, makes that impossible however the page was reached.
-       Deriving it instead of hard-coding "/admin/config.yml" keeps it
-       right when the site is served from a sub-folder, e.g. a local
-       python -m http.server started one level up.
-       Docs: https://decapcms.org/docs/configuration-options/
-  ---------------------------------------------------------------- -->
-  <script>
-    (function () {
-      var p = location.pathname;
-      /* "/admin/" -> "/admin/" | "/admin" -> "/admin/" | "/admin/index.html" -> "/admin/" */
-      var dir = /\/$/.test(p) ? p
-        : /\.[a-z0-9]+$/i.test(p) ? p.slice(0, p.lastIndexOf('/') + 1)
-          : p + '/';
-      var l = document.createElement('link');
-      l.rel = 'cms-config-url';
-      l.type = 'text/yaml';
-      l.href = dir + 'config.yml';
-      document.head.appendChild(l);
-
-      /* Opened by double-clicking the file? Nothing can be fetched over
-         file://, and Decap reports that as the very same confusing 404.
-         Say what is actually wrong instead. */
-      if (location.protocol === 'file:') {
-        document.addEventListener('DOMContentLoaded', function () {
-          var b = document.getElementById('boot');
-          if (!b) return;
-          b.innerHTML = '<div><h1>Open this page over http, not from a folder</h1>' +
-            '<p>The content manager has to be reached at your site address, ' +
-            'for example <strong>https://your-site/admin/</strong>. Opening ' +
-            'admin/index.html straight from the file system cannot load its ' +
-            'settings.</p></div>';
-        });
-      }
-    })();
-  </script>
-
-  <!-- Decap CMS itself. Pinned to a major version so an upstream
-       release can never change the admin under the owner's feet. -->
-  <!-- ----------------------------------------------------------------
-       Hold Decap back for one line of configuration.
-
-       The GitHub backend has to know which origin its sign-in popup is
-       allowed to talk to: it compares the popup’s message origin against
-       backend.base_url EXACTLY, and silently ignores anything else. That
-       value is this site’s own address - which is different on the custom
-       domain, on the *.vercel.app address and on every preview deployment,
-       so a value hard-coded in config.yml would leave the admin unable to
-       sign in on two of the three. Reading it off the page is always right,
-       and is one less thing for the owner to keep in step with their DNS.
-
-       CMS_MANUAL_INIT stops the bundle booting the moment it loads; the
-       object passed to CMS.init() below is deep-merged OVER config.yml, so
-       the backend name, repository and branch - and everything else the
-       owner edits - still come from the file.
-       Docs: https://decapcms.org/docs/manual-initialization/
-  ---------------------------------------------------------------- -->
-  <script>window.CMS_MANUAL_INIT = true;</script>
-
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-
-  <script>
-    /* Boot the CMS now that the page can say where it is.
-
-       base_url is the ONE value Decap cannot read from config.yml here;
-       see the comment above. Everything else is merged in from the file.
-       On localhost Decap talks to `npx decap-server` instead (because
-       local_backend is on in config.yml) and ignores this entirely. */
-    CMS.init({
-      config: {
-        backend: { base_url: location.origin }
-      }
-    });
-
-    // Hide the boot message once the CMS has painted.
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        var b = document.getElementById('boot');
-        if (b) b.remove();
-      }, 1200);
-    });
-  </script>
+<div id="app"><p class="boot" role="status">Opening the admin…</p></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript><p class="boot">The admin needs JavaScript switched on.</p></noscript>
+<!-- schema.js  what can be edited      icons.js   the drawn icons
+     render.js  the page renderer       store.js   drafts, photos, GitHub
+     admin.js   the screens -->
+<script src="schema.js"></script>
+<script src="icons.js"></script>
+<script src="render.js"></script>
+<script src="store.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>

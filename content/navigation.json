@@ -1,0 +1,107 @@
+{
+  "header": [
+    {
+      "label": "Home",
+      "href": "index.html"
+    },
+    {
+      "label": "Stay",
+      "href": "stay.html"
+    },
+    {
+      "label": "Surf",
+      "href": "lessons.html"
+    },
+    {
+      "label": "Packages",
+      "href": "packages.html"
+    },
+    {
+      "label": "Explore",
+      "href": "things-to-do.html"
+    },
+    {
+      "label": "Wellness",
+      "href": "wellness.html"
+    },
+    {
+      "label": "Gallery",
+      "href": "gallery.html"
+    },
+    {
+      "label": "Reviews",
+      "href": "reviews.html"
+    },
+    {
+      "label": "About",
+      "href": "about.html"
+    }
+  ],
+  "headerButton": {
+    "label": "Book Now",
+    "href": "book.html"
+  },
+  "footerBlurb": "A boutique surf and eco retreat in Arugam Bay, Sri Lanka — jungle cabanas, a beachfront natural-wood restaurant, and world-class waves.",
+  "footerColumns": [
+    {
+      "title": "Explore",
+      "links": [
+        {
+          "label": "The Stay",
+          "href": "stay.html"
+        },
+        {
+          "label": "Surf Lessons",
+          "href": "lessons.html"
+        },
+        {
+          "label": "Board Rentals",
+          "href": "rentals.html"
+        },
+        {
+          "label": "Packages",
+          "href": "packages.html"
+        },
+        {
+          "label": "Wellness",
+          "href": "wellness.html"
+        },
+        {
+          "label": "Things to Do",
+          "href": "things-to-do.html"
+        }
+      ]
+    },
+    {
+      "title": "Retreat",
+      "links": [
+        {
+          "label": "Gallery",
+          "href": "gallery.html"
+        },
+        {
+          "label": "About Us",
+          "href": "about.html"
+        },
+        {
+          "label": "Reviews",
+          "href": "reviews.html"
+        },
+        {
+          "label": "Book Now",
+          "href": "book.html"
+        }
+      ]
+    }
+  ],
+  "footerContactTitle": "Get In Touch",
+  "copyright": "© {year} Light House Surf Camp. All rights reserved.",
+  "mobilePrimary": {
+    "label": "Book Your Stay",
+    "href": "book.html"
+  },
+  "mobileSecondary": {
+    "label": "WhatsApp",
+    "href": "whatsapp:availability"
+  }
+}
