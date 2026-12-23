@@ -82,7 +82,12 @@ function context(lang, page) {
   };
 }
 
-const FONTS = { ru: 'Prata&family=Manrope:wght@400..700', ja: 'Prata&family=Manrope:wght@400..700&family=Shippori+Mincho:wght@500', he: 'Frank+Ruhl+Libre:wght@400&family=Assistant:wght@400..700' };
+/* Google Fonts per language. Josefin Sans is on every page because the
+   wordmark is always in Latin letters; Russian, Japanese and Hebrew add
+   companions for the letters Josefin and Plus Jakarta do not have. The CSS
+   that picks between them is at the top of assets/css/style.css. */
+const LATIN = 'Josefin+Sans:wght@500..700&family=Plus+Jakarta+Sans:wght@400..700';
+const FONTS = { ru: LATIN + '&family=Jost:wght@600&family=Manrope:wght@400..700', ja: LATIN + '&family=Zen+Maru+Gothic:wght@500', he: LATIN + '&family=Rubik:wght@500&family=Assistant:wght@400..700' };
 
 function head(c) {
   const p = pages[c.page], seo = p.seo, share = seo.image && seo.image.src ? seo.image : data.settings.brand.shareImage;
@@ -112,11 +117,11 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="${c.urlOf(c.p
 <meta name="twitter:title" content="${ogT}">
 <meta name="twitter:description" content="${ogD}">
 <meta name="twitter:image" content="${c.abs(share.src)}">
-<meta name="theme-color" content="#0b2c33">
+<meta name="theme-color" content="#0B2D36">
 <link rel="icon" href="${c.root}${attr(S.brand.favicon)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${(FONTS[L.code] || 'Prata&family=Manrope:wght@400..700').replace(/&/g, '&amp;')}&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${(FONTS[L.code] || LATIN).replace(/&/g, '&amp;')}&amp;display=swap">
 <link rel="stylesheet" href="${c.root}${stamp('assets/css/style.css')}">
 <script>document.documentElement.className+=' js'</script>
 <script type="application/ld+json">${structured(c)}</script>
@@ -127,11 +132,13 @@ const brand = c => { const b = data.settings.brand; return `<a class="brand" hre
 
 const switcher = (c, where) => `<div class="lang lang-${where}" data-lang><button class="lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${c.lang.menu}: ${c.lang.name}">${icon('globe')}<span>${where === 'bar' ? c.lang.short : c.lang.name}</span>${icon('down', 'chev')}</button><ul class="lang-menu">${LANGS.map(l => `<li><a href="${c.root}${l.dir ? l.dir + '/' : ''}${c.page}.html" hreflang="${l.code}" lang="${l.code}"${l === c.lang ? ' aria-current="true"' : ''}>${l.name}</a></li>`).join('')}</ul></div>`;
 
+/* The same links serve the desktop bar and the phone drawer. .nav-foot is
+   the drawer's pinned foot: tagline, Book Now, language, WhatsApp, Instagram. */
 function header(c) {
   const n = data.navigation, here = c.page + '.html';
   return `<a class="skip" href="#${c.page === 'book' ? 'book' : 'main'}">${c.u(c.page === 'book' ? 'general.skipBooking' : 'general.skip')}</a>
 <header class="nav"><div class="nav-in">${brand(c)}
-<nav class="nav-links" id="primary-nav" aria-label="${attr(data.settings.brand.name)}">${arr(n.header).map(l => `<a ${c.link(l.href)}${l.href === here ? ' aria-current="page"' : ''}>${c.t(l.label)}</a>`).join('')}<div class="nav-foot"><a class="btn btn-gold" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a>${switcher(c, 'drawer')}</div></nav>
+<nav class="nav-links" id="primary-nav" aria-label="${attr(data.settings.brand.name)}"><div class="nav-list">${arr(n.header).map(l => `<a ${c.link(l.href)}${l.href === here ? ' aria-current="page"' : ''}>${c.t(l.label)}</a>`).join('')}</div><div class="nav-foot"><p class="nav-coast">${c.u('general.coast')}</p><div class="nav-go"><a class="btn btn-gold" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a>${switcher(c, 'drawer')}</div><div class="nav-soc"><a ${c.link('whatsapp:availability')}>${icon('chat')}WhatsApp</a>${data.settings.contact.instagram ? `<a ${c.link('instagram:')}>${icon('camera')}Instagram</a>` : ''}</div></div></nav>
 <div class="nav-side">${switcher(c, 'bar')}<a class="btn btn-cta" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a><button class="burger" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="${c.u('general.openMenu')}" data-open="${c.u('general.openMenu')}" data-close="${c.u('general.closeMenu')}"><span></span><span></span></button></div></div></header><div class="nav-scrim"></div>`;
 }
 

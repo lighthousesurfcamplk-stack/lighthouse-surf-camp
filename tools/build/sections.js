@@ -18,6 +18,24 @@ const rail = 'data-rail';
 
 const R = {};
 
+/* Phones show only the first sentence of a banner's text, so the photo stays
+   in view. The rest is wrapped in .more, which the stylesheet hides under
+   760px: it is still in the page for Google and for larger screens, and the
+   owner's wording and its translations are stored whole, untouched. A long
+   first sentence (often one with a dash) ends at the dash instead. */
+const brief = (html, more) => {
+  const whole = p => ['a', 'b', 'strong', 'em', 'i'].every(t => (p.match(new RegExp('<' + t + '[ >]', 'g')) || []).length === p.split('</' + t + '>').length - 1);
+  const rest = more ? ' ' + more : '', wrap = x => x ? `<span class="more">${x}</span>` : '';
+  const m = /^([\s\S]{20,}?(?:[.!?](?=\s+[^\s\d])|[。！？]))(\s*\S[\s\S]*)$/.exec(html);
+  const one = m && whole(m[1]) ? m[1] : html, two = one === html ? '' : m[2];
+  const long = /[\u3040-\u30ff]/.test(html) ? 55 : 115;
+  if (one.length > long) {
+    const d = one.search(/\s*(?:[—–]{1,2}|:(?=\s))\s*(?=\S)/);
+    if (d > long / 4 && whole(one.slice(0, d))) return `<span class="cut">${one.slice(0, d)}</span>${wrap(one.slice(d) + two + rest)}`;
+  }
+  return one + wrap(two + rest);
+};
+
 R.hero = (s, c) => {
   const home = c.page === 'index', slides = arr(s.slides);
   /* A phone gets the film's first frame as its opening picture; a computer
@@ -31,9 +49,10 @@ R.hero = (s, c) => {
     ? `<video${frame.attrs(s.poster, 'hero-video')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-phone="${s.video ? c.root + s.video : ''}" data-wide="${s.videoDesktop ? c.root + s.videoDesktop : ''}"></video>` : '';
   const stats = arr(s.stats);
   return `<section class="hero${home ? ' hero-home' : ''}" id="top"><div class="hero-media"${slides.length > 1 ? ' data-slides' : ''}>${lead}${rest}${video}</div>
-<div class="wrap hero-in"><div class="hero-copy"><h1>${c.t(s.title)}</h1>${s.lead ? `<p class="lead">${c.t(s.lead)}${s.leadMore ? ` <span class="more">${c.t(s.leadMore)}</span>` : ''}</p>` : ''}${btns(s.buttons, c)}${arr(s.trust).length ? `<ul class="hero-trust">${s.trust.map(x => `<li>${c.t(x)}</li>`).join('')}</ul>` : ''}</div>
+<div class="wrap hero-in"><div class="hero-copy"><h1>${c.t(s.title)}</h1>${s.lead ? `<p class="lead">${brief(c.t(s.lead), s.leadMore ? c.t(s.leadMore) : '')}</p>` : ''}${btns(s.buttons, c)}</div>
 ${stats.length ? `<dl class="hero-stats">${stats.map(x => `<div><dt>${c.t(x.label)}</dt><dd>${c.raw(x.value)}</dd></div>`).join('')}</dl>` : ''}</div>
-${video || slides.length > 1 ? `<button class="hero-pause" type="button" data-play="${c.u('general.play')}" data-pause="${c.u('general.pause')}" aria-label="${c.u('general.pause')}" hidden>${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button>` : ''}</section>\n`;
+${video || slides.length > 1 ? `<button class="hero-pause" type="button" data-play="${c.u('general.play')}" data-pause="${c.u('general.pause')}" aria-label="${c.u('general.pause')}" hidden>${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button>` : ''}</section>
+${arr(s.trust).length ? `<div class="trust"><ul class="wrap">${arr(s.trust).map(x => `<li>${c.t(x)}</li>`).join('')}</ul></div>\n` : ''}`;
 };
 
 R.marquee = (s, c) => { const x = `<span>${c.t(s.text)}</span>`; return `<div class="marquee"><div class="marquee-in">${x}<span aria-hidden="true">${c.t(s.text)}</span><span aria-hidden="true">${c.t(s.text)}</span><span aria-hidden="true">${c.t(s.text)}</span></div></div>\n`; };

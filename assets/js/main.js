@@ -33,7 +33,7 @@
     burger.addEventListener('click', function () { drawer(!body.classList.contains('nav-open')); });
     $('.nav-scrim').addEventListener('click', function () { drawer(false); });
     links.addEventListener('click', function (e) { if (e.target.closest('a')) drawer(false); });
-    matchMedia('(min-width: 1081px)').addEventListener('change', function () { drawer(false); });
+    matchMedia('(min-width: 1181px)').addEventListener('change', function () { drawer(false); });
     document.addEventListener('keydown', function (e) {
       if (!body.classList.contains('nav-open')) return;
       if (e.key === 'Escape') { drawer(false); burger.focus(); }

@@ -463,7 +463,7 @@
   function tagSections(d) {
     const w = d.createTreeWalker(d.body, NodeFilter.SHOW_COMMENT); let n;
     while ((n = w.nextNode())) { const m = n.data.match(/^sec:(\d+)$/); let e = n.nextSibling; if (m) while (e && e.nodeType !== 8) { if (e.nodeType === 1) e.dataset.sec = m[1]; e = e.nextSibling; } }
-    if (!d.getElementById('adm')) { const s = d.createElement('style'); s.id = 'adm'; s.textContent = '[data-sec]{cursor:pointer}[data-sec].adm-on{outline:4px solid #a04a2a;outline-offset:-4px}.mobile-cta{position:static!important}'; d.head.append(s); }
+    if (!d.getElementById('adm')) { const s = d.createElement('style'); s.id = 'adm'; s.textContent = '[data-sec]{cursor:pointer}[data-sec].adm-on{outline:4px solid #C86843;outline-offset:-4px}.mobile-cta{position:static!important}'; d.head.append(s); }
   }
   function show(i) {
     pv.want = i; const d = pv.frame && pv.frame.contentDocument; if (!d) return;
