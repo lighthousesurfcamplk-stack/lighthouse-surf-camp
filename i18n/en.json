@@ -1268,5 +1268,10 @@
   "book.span--just-one-detail-to-fix-before": "Just one detail to fix before we can send this.",
   "book.span--please-tell-us-your-name": "Please tell us your name.",
   "book.span--please-enter-an-email-we-can": "Please enter an email we can reply to.",
-  "book.span--please-write-a-short-message": "Please write a short message."
+  "book.span--please-write-a-short-message": "Please write a short message.",
+  "general.side--book": "Book Your Stay",
+  "general.side--whatsapp": "WhatsApp",
+  "general.side--label": "Quick contact",
+  "general.side--social-show": "Show social media links",
+  "general.side--social-hide": "Hide social media links"
 }

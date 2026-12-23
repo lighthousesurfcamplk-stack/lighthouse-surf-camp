@@ -17,7 +17,10 @@
     "email": "Email",
     "play": "Play video",
     "pause": "Pause video",
-    "coast": "Arugam Bay · East Coast, Sri Lanka"
+    "coast": "Arugam Bay · East Coast, Sri Lanka",
+    "sideLabel": "Quick contact",
+    "socialShow": "Show social media links",
+    "socialHide": "Hide social media links"
   },
   "booking": {
     "stepsLabel": "Booking progress",

@@ -146,6 +146,43 @@
     $$('.hero, .cta, .foot').forEach(function (n) { io.observe(n); });
   }
 
+  /* ---------- Side rail ----------
+     Two jobs: open and close the social icons, and step aside whenever the
+     rail would lie on a headline, a button, a form or a row of cards that
+     runs to the edge of the screen. For headlines the lines
+     of text are measured, not the box, which is always full width. */
+  var side = $('[data-side]');
+  if (side) {
+    var more1 = $('.side-more', side);
+    var fold = function (on) {
+      side.classList.toggle('open', on); more1.setAttribute('aria-expanded', on);
+      more1.setAttribute('aria-label', more1.getAttribute(on ? 'data-close' : 'data-open'));
+    };
+    if (more1) {
+      more1.addEventListener('click', function () { fold(!side.classList.contains('open')); });
+      /* pointerdown, not click: iPhone Safari sends no click for a tap on plain
+         page. Taps on the rail itself are left alone so its links still open. */
+      document.addEventListener('pointerdown', function (e) { if (side.classList.contains('open') && !side.contains(e.target)) fold(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && side.classList.contains('open')) { fold(false); more1.focus(); } });
+    }
+    var words = $$('main h1, main h2, .hero-copy p'), blocks = $$('main .btn, main form, .form-card, .summary, .bk-bar, [data-rail]');
+    var hits = function (r, s) { return r.width && r.bottom > s.top - 6 && r.top < s.bottom + 6 && r.right > s.left - 4 && r.left < s.right + 4; };
+    var due, look = function () {
+      due = 0; var s = side.getBoundingClientRect(), range = document.createRange();
+      var covers = blocks.some(function (n) { return hits(n.getBoundingClientRect(), s); }) || words.some(function (n) {
+        if (!hits(n.getBoundingClientRect(), s)) return false;
+        range.selectNodeContents(n);
+        return Array.prototype.some.call(range.getClientRects(), function (r) { return hits(r, s); });
+      });
+      if (covers && side.classList.contains('open')) fold(false);
+      side.classList.toggle('away', covers); side.classList.add('ready');
+    };
+    var ask = function () { if (!due) due = requestAnimationFrame(look); };
+    /* capture: also hears the swipe rows, whose scroll events do not bubble */
+    document.addEventListener('scroll', ask, { passive: true, capture: true });
+    window.addEventListener('resize', ask); window.addEventListener('load', ask); look();
+  }
+
   /* ---------- One question open at a time (older browsers) ---------- */
   $$('.faq').forEach(function (f) {
     f.addEventListener('toggle', function (e) {

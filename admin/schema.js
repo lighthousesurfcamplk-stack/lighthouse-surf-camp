@@ -170,7 +170,11 @@
       text('whatsapp', 'WhatsApp number', { fixed: true, help: 'Digits only, with country code: 94771066677' }), text('whatsappDisplay', 'WhatsApp, as shown', { fixed: true }),
       text('whatsappAlt', 'Second WhatsApp', { fixed: true }), text('whatsappAltDisplay', 'Second WhatsApp, as shown', { fixed: true }),
       text('email', 'Email', { fixed: true }), text('address', 'Address'), link('map', 'Map link'),
-      text('instagram', 'Instagram name', { fixed: true }), link('facebook', 'Facebook link'), link('tripadvisor', 'Tripadvisor link'), link('youtube', 'YouTube link') ] },
+      text('instagram', 'Instagram name', { fixed: true }), link('facebook', 'Facebook link'), link('tiktok', 'TikTok link'), link('youtube', 'YouTube link'), link('tripadvisor', 'Tripadvisor link') ] },
+    /* The rail has no addresses of its own: it reads Contact above, so a
+       number or profile is only ever typed once. */
+    sideRail: { label: 'Side buttons', note: 'Book, WhatsApp and social media, floating at the side of every page. They use the WhatsApp number and the social links from Contact above; a social link left empty is not shown.', fields: [
+      toggle('enabled', 'Show the side buttons', { help: 'When this is off, phones get the bar with two buttons at the bottom instead.' }) ] },
     messages: { label: 'WhatsApp messages', note: 'Already typed for the guest when they tap a WhatsApp button. Always in English, so your team can read them.', fields: [
       text('availability', 'Availability question', { fixed: true }), text('booking', 'Booking question', { fixed: true }) ] },
     booking: { label: 'Booking', fields: [
@@ -189,8 +193,8 @@
     text('footerBlurb', 'Footer text', { long: true }),
     items('footerColumns', 'Footer columns', { titleKey: 'title', fields: [text('title', 'Heading'), items('links', 'Links', { titleKey: 'label', fields: linkItem })] }),
     text('footerContactTitle', 'Contact heading'), text('copyright', 'Copyright line', { help: '{year} is always the current year.' }),
-    f('group', 'mobilePrimary', 'Phone bar: main button', { fields: linkItem }),
-    f('group', 'mobileSecondary', 'Phone bar: second button', { fields: linkItem })
+    f('group', 'mobilePrimary', 'Side button for booking (and phone bar: main button)', { fields: linkItem }),
+    f('group', 'mobileSecondary', 'Phone bar: second button (only when the side buttons are off)', { fields: linkItem })
   ];
 
   var PAGES = [

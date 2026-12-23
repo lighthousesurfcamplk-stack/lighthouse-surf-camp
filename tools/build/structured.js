@@ -16,7 +16,7 @@ module.exports = function (c) {
       address: { '@type': 'PostalAddress', addressLocality: 'Arugam Bay', addressRegion: 'Eastern Province', addressCountry: 'LK' },
       aggregateRating: S.rating.value && S.rating.count ? { '@type': 'AggregateRating', ratingValue: S.rating.value, reviewCount: String(S.rating.count) } : undefined,
       contactPoint: [k.whatsapp, k.whatsappAlt].filter(Boolean).map((n, i) => ({ '@type': 'ContactPoint', telephone: '+' + n, contactType: i ? 'customer service' : 'reservations' })),
-      sameAs: [k.instagram && 'https://instagram.com/' + k.instagram, k.facebook, k.tripadvisor, k.youtube].filter(Boolean) });
+      sameAs: [k.instagram && 'https://instagram.com/' + k.instagram, k.facebook, k.tripadvisor, k.youtube, k.tiktok].filter(Boolean) });
   } else if (page !== 'thank-you') {
     out.push({ '@type': 'BreadcrumbList', itemListElement: [['index', plain(c.ui.general.home)], [page, plain(pages[page].seo.crumb)]].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[1], item: c.urlOf(x[0]) })) });
   }

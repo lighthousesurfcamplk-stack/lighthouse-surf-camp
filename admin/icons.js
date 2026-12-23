@@ -50,7 +50,16 @@
     search: '<circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/>', home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
     page: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6m-6 4h6"/>', tag: '<path d="M4 4h8l8 8-8 8-8-8z"/><path d="M8.500 8.500h.01"/>',
     gear: '<path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
-    screen: '<path d="M3 5h18v11H3zM9 20h6m-3-4v4"/>'
+    screen: '<path d="M3 5h18v11H3zM9 20h6m-3-4v4"/>',
+    /* side rail: channel marks redrawn in the same line weight */
+    calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3v4m7-4v4M9 14.800l2.200 2.200 4-4"/>',
+    share: '<circle cx="6" cy="12" r="2.500"/><circle cx="17.500" cy="5.500" r="2.500"/><circle cx="17.500" cy="18.500" r="2.500"/><path d="m8.200 10.800 7.100-4.100M8.200 13.200l7.100 4.100"/>',
+    whatsapp: '<path d="M3.500 20.500l1.300-4.600A8.700 8.700 0 1 1 8.200 19.200z"/><path d="M9.300 7.900c-1 .5-1.400 1.500-1 2.700.8 2.300 2.700 4.200 5 5 1.200.4 2.200 0 2.700-1l-2.200-1.500-1.100.9c-1.100-.5-1.900-1.300-2.400-2.400l.9-1.100z"/>',
+    instagram: '<rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><path d="M16.500 7.500h.01"/>',
+    facebook: '<path d="M10.500 21v-8H8v-3.300h2.500V7.500C10.500 5 12 3.500 14.300 3.500H16.500v3.200h-1.600c-.9 0-1.200.4-1.200 1.200v1.800h2.700l-.4 3.300h-2.300v8z"/>',
+    tiktok: '<path d="M13 3.500h2.800c.3 2.300 1.700 3.700 4 3.900v2.900c-1.500 0-2.800-.4-4-1.200v5.600a5.400 5.400 0 1 1-5.400-5.400l.8.1v3a2.500 2.500 0 1 0 1.800 2.300z"/>',
+    youtube: '<rect x="2.500" y="6" width="19" height="12.500" rx="3.500"/><path d="M10.300 9.500v5.500l4.700-2.750z"/>',
+    tripadvisor: '<circle cx="7.300" cy="13" r="4"/><circle cx="16.700" cy="13" r="4"/><path d="M7.300 13h.01M16.700 13h.01M3 8.500h3.500c3.300-2 7.700-2 11 0H21M10.700 15.200 12 17l1.300-1.800"/>'
   };
   return function (name, cls) {
     return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (P[name] || P.star) + '</svg>';

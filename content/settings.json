@@ -22,7 +22,11 @@
     "map": "https://www.google.com/maps/search/?api=1&query=Light+House+Surf+Camp+Arugam+Bay",
     "facebook": "",
     "tripadvisor": "",
-    "youtube": ""
+    "youtube": "",
+    "tiktok": ""
+  },
+  "sideRail": {
+    "enabled": true
   },
   "messages": {
     "availability": "Hi Light House Surf Camp, I'd like to ask about availability.",

@@ -142,11 +142,30 @@ function header(c) {
 <div class="nav-side">${switcher(c, 'bar')}<a class="btn btn-cta" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a><button class="burger" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="${c.u('general.openMenu')}" data-open="${c.u('general.openMenu')}" data-close="${c.u('general.closeMenu')}"><span></span><span></span></button></div></div></header><div class="nav-scrim"></div>`;
 }
 
+/* Every social profile filled in under Settings > Contact: name, address,
+   icon. Empty ones drop out, here and therefore everywhere. */
+const social = k => [['Instagram', k.instagram && 'instagram:', 'instagram'], ['Facebook', k.facebook, 'facebook'], ['TikTok', k.tiktok, 'tiktok'], ['YouTube', k.youtube, 'youtube'], ['Tripadvisor', k.tripadvisor, 'tripadvisor']].filter(s => s[1]);
+
+/* The floating rail: Book, WhatsApp, social media. Part of the shared shell,
+   so every page, language and the admin preview has the same one, and plain
+   links, so it works before any script loads.
+   - No addresses are written here; they come from Settings > Contact.
+   - Book is left out where the guest is booking already, or just has.
+   - The words inside each link are its name for screen readers: a visible
+     label for Book, a tooltip for the rest, hidden from sight on phones.
+   - On phones .side-more opens the social icons (main.js). */
+const railOn = () => !!(data.settings.sideRail && data.settings.sideRail.enabled);
+function rail(c) {
+  if (!railOn()) return '';
+  const n = data.navigation, k = data.settings.contact, soc = social(k);
+  const out = (href, ico, name, cls) => `<a class="side-a${cls || ''}" href="${attr(c.href(href))}" target="_blank" rel="noopener noreferrer">${icon(ico)}<span class="side-tip">${name}</span></a>`;
+  return `<aside class="side" data-side aria-label="${c.u('general.sideLabel')}">${/^(book|thank-you)$/.test(c.page) ? '' : `<a class="side-a side-book" ${c.link(n.mobilePrimary.href)}>${icon('calendar')}<span>${c.t(n.mobilePrimary.label)}</span></a>`}${k.whatsapp ? out('whatsapp:availability', 'whatsapp', 'WhatsApp', ' side-wa') : ''}${soc.length ? `<button class="side-a side-more" type="button" aria-expanded="false" aria-controls="side-soc" aria-label="${c.u('general.socialShow')}" data-open="${c.u('general.socialShow')}" data-close="${c.u('general.socialHide')}">${icon('share')}${icon('x')}</button><div class="side-soc" id="side-soc">${soc.map(s => out(s[1], s[2], s[0])).join('')}</div>` : ''}</aside>`;
+}
+
 function footer(c) {
-  const n = data.navigation, k = data.settings.contact;
-  const soc = [k.instagram && ['Instagram', 'instagram:'], k.facebook && ['Facebook', k.facebook], k.tripadvisor && ['Tripadvisor', k.tripadvisor], k.youtube && ['YouTube', k.youtube]].filter(Boolean);
+  const n = data.navigation, k = data.settings.contact, soc = social(k);
   return `<footer class="foot"><div class="wrap"><div class="foot-grid"><div class="foot-brand">${brand(c)}<p>${c.t(n.footerBlurb)}</p></div>${arr(n.footerColumns).map(x => `<div><h2>${c.t(x.title)}</h2><ul>${arr(x.links).map(l => `<li><a ${c.link(l.href)}>${c.t(l.label)}</a></li>`).join('')}</ul></div>`).join('')}<div><h2>${c.t(n.footerContactTitle)}</h2><ul><li><a ${c.link('whatsapp:availability')}><bdi>${attr(k.whatsappDisplay)}</bdi></a></li>${k.whatsappAlt ? `<li><a ${c.link('whatsapp2:')}><bdi>${attr(k.whatsappAltDisplay)}</bdi></a></li>` : ''}<li><a ${c.link('email:')}>${attr(k.email)}</a></li>${soc.map(s => `<li><a ${c.link(s[1])}>${s[0]}</a></li>`).join('')}<li>${k.map ? `<a ${c.link(k.map)}>${c.t(k.address)}</a>` : c.t(k.address)}</li></ul></div></div><div class="foot-bottom"><span>${c.t(n.copyright)}</span>${pages[c.page].seo.footerLine ? `<span>${c.t(pages[c.page].seo.footerLine)}</span>` : ''}</div></div></footer>
-${/^(book|thank-you)$/.test(c.page) ? '' : `<div class="mobile-cta" data-mobile-cta><a class="btn btn-ghost" ${c.link(n.mobileSecondary.href)}>${c.t(n.mobileSecondary.label)}</a><a class="btn btn-gold" ${c.link(n.mobilePrimary.href)}>${c.t(n.mobilePrimary.label)}</a></div>`}`;
+${rail(c)}${railOn() || /^(book|thank-you)$/.test(c.page) ? '' : `<div class="mobile-cta" data-mobile-cta><a class="btn btn-ghost" ${c.link(n.mobileSecondary.href)}>${c.t(n.mobileSecondary.label)}</a><a class="btn btn-gold" ${c.link(n.mobilePrimary.href)}>${c.t(n.mobilePrimary.label)}</a></div>`}`;
 }
 
 /* The booking and thank-you pages compute totals in the browser, so they
