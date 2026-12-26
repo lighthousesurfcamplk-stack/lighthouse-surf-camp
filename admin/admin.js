@@ -243,7 +243,7 @@
     if (state.lang !== 'en') return null;
     if (fd.image) return h('div.f', { role: 'group', 'aria-label': fd.label }, h('div.f-top', null, h('span.lab', null, fd.label)), picture(() => obj[k], v => { obj[k] = v; }, fd.label, k !== 'favicon'), fd.help && h('p.help', null, fd.help));
     const name = h('span.path'), draw = () => { name.textContent = obj[k] ? obj[k].split('/').pop() : 'No video'; clear.hidden = !obj[k]; };
-    const inp = h('input', { type: 'file', accept: 'video/mp4', hidden: true, onchange: async e => { try { obj[k] = (await S.addVideo(e.target.files[0])).src; S.touch(); draw(); } catch (x) { toast(x.message, 0, 0, 1); } e.target.value = ''; } });
+    const inp = h('input', { type: 'file', accept: (fd.video || 'mp4').split(' ').map(x => '.' + x).join(','), hidden: true, onchange: async e => { if (!e.target.files[0]) return; try { obj[k] = (await S.addVideo(e.target.files[0], fd.video, fd.max)).src; S.touch(); draw(); } catch (x) { toast(x.message, 0, 0, 1); } e.target.value = ''; } });
     const clear = btn('Remove', () => { obj[k] = ''; S.touch(); draw(); }, 'quiet'); draw();
     return h('div.f', { role: 'group', 'aria-label': fd.label }, h('div.f-top', null, h('span.lab', null, fd.label)), h('div.row', null, name, btn('Choose video', () => inp.click(), '', 'upload'), clear, inp), fd.help && h('p.help', null, fd.help));
   }

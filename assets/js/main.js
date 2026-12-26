@@ -119,12 +119,56 @@
 
     if (pause) pause.addEventListener('click', function () {
       stopped = !stopped; pause.classList.toggle('stopped', stopped);
+      html.classList.toggle('still', stopped);      /* the logo rests too */
+      document.dispatchEvent(new Event('lhsc:still'));
       pause.setAttribute('aria-label', pause.getAttribute(stopped ? 'data-play' : 'data-pause'));
       if (stopped) stop(); else start();
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
       if (e[0].isIntersecting && !stopped) start(); else stop();
     }).observe(hero); else start();
+  })();
+
+  /* ---------- Finished 3D logo in the banner, if there is one ----------
+     The drawn lighthouse is already on the page (tools/build/logo.js). A film
+     or Spline scene is fetched only once everything else has loaded, and
+     replaces it only when it is truly showing; any failure leaves the drawing. */
+  (function () {
+    var box = $('[data-motion]'); if (!box || calm || (navigator.connection && navigator.connection.saveData)) return;
+    var file = box.getAttribute('data-file') || '', scene = box.getAttribute('data-spline'), round = false;
+    /* Safari, and every browser on an iPhone, plays .webm without its
+       transparency: a black square. It gets its own copy or the drawing. */
+    if (/Apple/.test(navigator.vendor) && !/\.mp4$/i.test(file)) file = box.getAttribute('data-apple') || '';
+    else if (/Apple/.test(navigator.vendor) && box.getAttribute('data-apple')) file = box.getAttribute('data-apple');
+    else round = /\.mp4$/i.test(file);              /* a plain MP4 has a background */
+    var any = box.hasAttribute('data-file') || box.hasAttribute('data-apple');
+    if (any ? !file : !scene || phone.matches) return;
+
+    function load() {
+      if (!any) {
+        var f = document.createElement('iframe');
+        f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+        f.onload = function () { setTimeout(function () { box.classList.add('on', 'film-3d'); }, 1200); };
+        /* A frame cannot say that it failed, so ask first: a mistyped or
+           deleted scene answers 403 and the drawing stays. */
+        fetch(scene, { method: 'HEAD' }).then(function (r) { return r.ok; }, function () { return navigator.onLine; })
+          .then(function (ok) { if (ok) { f.src = scene; box.appendChild(f); } });
+        return;
+      }
+      var v = document.createElement('video'), seen = true;
+      v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+      v.addEventListener('playing', function () { box.classList.toggle('round', round); box.classList.add('on'); }, { once: true });
+      v.addEventListener('error', function () { box.classList.remove('on'); v.remove(); });
+      var set = function () {
+        if (!seen || html.classList.contains('still')) v.pause();
+        else { var p = v.play(); if (p) p.catch(function () {}); }
+      };
+      box.appendChild(v); v.src = file; set();
+      document.addEventListener('lhsc:still', set);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; set(); }).observe(box);
+    }
+    var soon = function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 600); };
+    if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon);
   })();
 
   /* ---------- Photographs settle as they arrive ---------- */

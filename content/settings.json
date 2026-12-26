@@ -11,6 +11,13 @@
     },
     "description": "Boutique surf and eco retreat in Arugam Bay, Sri Lanka with jungle cabanas, a beachfront restaurant, and surf lessons."
   },
+  "emblem": {
+    "animate": true,
+    "enabled": false,
+    "file": "",
+    "fileApple": "",
+    "spline": ""
+  },
   "contact": {
     "whatsapp": "94771066677",
     "whatsappDisplay": "+94 77 106 6677",

@@ -23,7 +23,7 @@ minute or two.
 | **Menu & footer** | Top menu, footer, the buttons at the bottom of a phone screen |
 | **Forms & messages** | Labels on the booking, message and review forms |
 | **Translations** | How complete each language is, and what needs another look |
-| **Settings** | Camp name, logo, contact details, deposit, WhatsApp messages, card payments, rating |
+| **Settings** | Camp name, logo, moving logo, contact details, deposit, WhatsApp messages, card payments, rating |
 
 A price lives in one place. Change it there and the page, the booking form and
 the deposit all follow. The full list of sections and photo slots is in
@@ -169,6 +169,27 @@ film is separate and needs a wide one. Leave it empty to keep the photos.
 
 **To change the deposit:** Settings → Booking → **Deposit**, as a percentage.
 Every mention of the deposit on the site follows.
+
+**To use your own logo picture:** Settings → Brand → **Logo image**. Upload a
+transparent SVG or PNG. It replaces the drawn lighthouse in the header and
+footer, which are both dark, so use the light version of your logo. Remove it
+to get the drawn one back. Ready-made copies of the drawn logo are in the photo
+library: `logo-light.svg` for dark backgrounds, `logo-dark.svg` for sand or paper.
+
+**To add your finished 3D logo:** Settings → **Moving logo**. Switch on *Show a
+large moving logo in the home banner*, then add one of these:
+
+| You have | Put it in | Good to know |
+|---|---|---|
+| A see-through `.webm` | 3D logo file | Not see-through on iPhone or Safari: add the second file below too |
+| `.mov` or `.mp4` exported as "HEVC with alpha" | The same for iPhone and Safari | Without it, those visitors see the drawn lighthouse |
+| An ordinary `.mp4` | 3D logo file | Shown in a circle, because it has a background |
+| A Spline scene | Spline link | Starts with `https://my.spline.design/`. Computers and tablets only. Hide the scene's background in Spline first |
+
+Make it square, silent, a loop of 4 to 8 seconds, about 600 × 600 pixels and
+under 2 MB. It loads after the page has finished, so it never slows the first
+view. Visitors who ask for less motion or save data see the drawing. The admin
+preview shows the drawing too; look at the live site to see the file play.
 
 **To change your WhatsApp number:** Settings → Contact. Digits only with the
 country code, no `+`: `94771066677`. The field beside it is how guests see it.

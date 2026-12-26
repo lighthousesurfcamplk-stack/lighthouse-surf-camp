@@ -65,13 +65,91 @@ var mods = { "./images.js": images, "./frame.js": window.LHSC_FRAME, "../../admi
 function require(n) { return mods[n]; }
 (function () { var module = { exports: {} };
 'use strict';
+/* The Light House Surf Camp emblem: one drawing, used everywhere.
+   ---------------------------------------------------------------------
+   A lighthouse in front of a rising sun, a coconut palm to its left, a
+   surfboard standing in the sand to its right, two swells in front, and a
+   white beam that turns around the lamp.
+
+   It is made of thin layers stacked in one square (<span class="lg">):
+
+     .lg-beam   the light. An HTML box, not SVG, because iPhone Safari turns
+                HTML in real 3D on the graphics chip but not parts of an SVG.
+     .lg-palm .lg-base .lg-wave .lg-front   four small SVGs, same viewBox.
+     .lg-flare  the lamp itself, brightest as the beam faces the visitor.
+
+   Every layer moves by transform or opacity only, so the page is never laid
+   out again while it runs. The movement is in assets/css/style.css under
+   "Logo"; without .lg-live (or with reduced motion) it is a still picture.
+
+   No ids and no gradients inside the SVGs, so the header and the footer can
+   both carry a copy. Colours come from classes: k = main colour, s = the
+   same as a line, u = sun, c = cut-out, w = spray. Changing --lg-* on any
+   parent changes the colour variant; see the stylesheet.
+
+   Decorative for screen readers: the link around it already says the name. */
+
+const PALM = '<path class="s" stroke-width="2.4" d="M15.500 51c.6-8-.4-15-4-21.500"/><path class="k" d="M11.300 30.600c2-5.600 6.800-7.600 11-4.800-4.300-.4-7.600 1.200-11 4.800zM11.300 30.600c-1-5.800-5.300-8.600-9.900-6.400 4.200.4 7.200 2.400 9.900 6.400zM11.300 30.200c4.600-2.400 9.400-.8 10.600 4.200-3-3-6.200-4.200-10.600-4.200zM11.300 30.200c-4.800-1.600-9.200.8-9.600 5.800 2.400-3.600 5.400-5.400 9.600-5.800zM11.300 30.200c-3.600 2-5 5.800-3.200 9.800.1-3.900 1-7 3.200-9.800zM11 30.600c-1.200-4.600.2-8.600 4.200-10.400-2 3.200-3.200 6.200-4.200 10.400z"/>';
+const SUN = '<path class="u" d="M19.300 50.500a15 15 0 1 1 25.400 0z"/>';
+const TOWER = '<path class="k" d="M27.900 21.500h8.200l2.700 30H25.200z"/><path class="c" d="M27.250 28.200h9.500l.5 5.400h-10.500zM26.250 39.400h11.500l.5 5.400h-12.500z"/><path class="k" d="M26 18.900h12v2.600H26zM27.600 11.600 31.300 7.400V4.800h1.400v2.600l3.700 4.200z"/><path class="s" stroke-width="1.400" d="M28.900 11.500v7.500M35.100 11.500v7.500"/><circle class="w" cx="32" cy="15.300" r="2.300"/>';
+const BOARD = '<g transform="rotate(8 51 52)"><path class="k" d="M51 25.500c3 3.800 4.300 8.400 4.300 13.200 0 5-1.200 9.300-2.600 13.300h-3.400c-1.400-4-2.600-8.300-2.600-13.300 0-4.800 1.300-9.400 4.300-13.200z"/><path class="c" d="M50.400 28.500h1.200V52h-1.200z"/><path class="u" d="M46.900 36.200h8.200l.2 3.200h-8.600z"/></g>';
+const WAVE = '<path class="s" stroke-width="2.600" d="M4 53.200q3.500-3.800 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0"/>';
+const FRONT = '<path class="w-s" stroke-width="2.200" d="M14.500 59.200q3-3.200 6 0t6 0 6 0 6 0 6 0 6 0"/>';
+
+const svg = (cls, body) => `<svg class="${cls}" viewBox="0 0 64 64">${body}</svg>`;
+
+/* live: let it move. big: the large version in the home banner, whose layers
+   also stand at different depths. */
+function emblem(live, big) {
+  return `<span class="lg${big ? ' lg-big' : ' logo-mark'}${live ? ' lg-live' : ''}" aria-hidden="true"><span class="lg-lamp"><span class="lg-beam"></span></span>${svg('lg-sun', SUN)}${svg('lg-palm', PALM)}${svg('lg-base', TOWER + BOARD)}${svg('lg-wave', WAVE)}${svg('lg-front', FRONT)}<span class="lg-flare"></span></span>`;
+}
+
+/* The same emblem as a file of its own (assets/img/logo-light.svg and
+   logo-dark.svg), for print, social profiles or a designer. The build writes
+   them, so they always match the website. */
+const TONES = {
+  light: { k: '#FAF3E8', c: '#0B2D36', u: '#C86843', w: '#FFFFFF', b: '#FFFFFF' },   /* on dark */
+  dark: { k: '#0B2D36', c: '#F2EAE0', u: '#C86843', w: '#FAF3E8', b: '#AC5232', f: '#0D333D' }   /* on sand */
+};
+function file(tone) {
+  const t = TONES[tone];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 72 64" role="img" aria-label="Light House Surf Camp"><style>.k{fill:${t.k}}.s,.w-s{fill:none;stroke:${t.k};stroke-linecap:round}.w-s{stroke:${t.f || t.w}}.u{fill:${t.u}}.c{fill:${t.c}}.w{fill:${t.w}}</style><defs><linearGradient id="b" x1="-4" x2="68" gradientUnits="userSpaceOnUse"><stop stop-color="${t.b}" stop-opacity="0"/><stop offset=".45" stop-color="${t.b}" stop-opacity=".9"/><stop offset=".55" stop-color="${t.b}" stop-opacity=".9"/><stop offset="1" stop-color="${t.b}" stop-opacity="0"/></linearGradient></defs><path fill="url(#b)" d="M-4 6.500 32 14.300 68 6.500v17.600L32 16.300-4 24.100z"/>${SUN}${PALM}${TOWER}${BOARD}${WAVE}${FRONT}</svg>\n`;
+}
+
+/* The large emblem in the home banner, and the place for a finished 3D file.
+   Everything here comes from Settings > Moving logo:
+
+     file       .webm (see-through) or .mp4
+     fileApple  the same clip for iPhone, iPad and Mac Safari, which do not
+                show a .webm's transparency (HEVC with alpha, .mov or .mp4)
+     spline     a https://my.spline.design/ address
+
+   The page always arrives with the drawn emblem. main.js reads the data-*
+   attributes after the page has finished loading and only then fetches a
+   file, fading it in once it is really playing. If anything fails, or the
+   visitor prefers less motion or saves data, the drawing simply stays. */
+const SPLINE = /^https:\/\/my\.spline\.design\/[\w\-./?=&%]+$/;
+function slot(m, root, attr) {
+  if (!m || !m.enabled) return '';
+  const a = (k, v) => v ? ` data-${k}="${attr(v)}"` : '';
+  const at = f => f ? (/^https:\/\//.test(f) ? f : root + f) : '';
+  const url = String(m.spline || '').trim();
+  return `<div class="hero-emblem" data-motion${a('file', at(m.file))}${a('apple', at(m.fileApple))}${a('spline', SPLINE.test(url) ? url : '')} aria-hidden="true">${emblem(true, true)}</div>`;
+}
+
+module.exports = { emblem, slot, file };
+
+mods["./logo.js"] = module.exports; })();
+(function () { var module = { exports: {} };
+'use strict';
 /* One function per section type listed in admin/schema.js.
    `c` is the page context: c.t() translates and expands plain text into
    safe HTML, c.link() resolves any destination the admin allows. */
 const icon = require('../../admin/icons.js');
 const img = require('./images.js'), frame = require('./frame.js');
 
-const LOGO = '<svg class="logo-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="beam" d="M17 11.500 5 7.500M17 14 5 18M27 11.500 39 7.500M27 14 39 18"/><path d="M18 16V10.500L22 6.500l4 4V16M16.500 16h11M18.300 16 15.500 35.500h13L25.700 16M17.200 24h9.600"/><path d="M8 39.500c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></svg>';
+/* The emblem and the optional 3D slot in the home banner. */
+const logo = require('./logo.js');
 
 const arr = a => Array.isArray(a) ? a.filter(x => x != null && x !== '') : [];
 const btn = (b, c, cls) => b && b.label && b.href ? `<a class="btn ${cls || { accent: 'btn-gold', outline: 'btn-ghost' }[b.style] || 'btn-primary'}" ${c.link(b.href)}>${c.t(b.label)}</a>` : '';
@@ -114,7 +192,7 @@ R.hero = (s, c) => {
   const video = film || (home && s.videoDesktop)
     ? `<video${frame.attrs(s.poster, 'hero-video')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-phone="${s.video ? c.root + s.video : ''}" data-wide="${s.videoDesktop ? c.root + s.videoDesktop : ''}"></video>` : '';
   const stats = arr(s.stats);
-  return `<section class="hero${home ? ' hero-home' : ''}" id="top"><div class="hero-media"${slides.length > 1 ? ' data-slides' : ''}>${lead}${rest}${video}</div>
+  return `<section class="hero${home ? ' hero-home' : ''}" id="top"><div class="hero-media"${slides.length > 1 ? ' data-slides' : ''}>${lead}${rest}${video}</div>${home ? logo.slot(c.data.settings.emblem, c.root, c.raw) : ''}
 <div class="wrap hero-in"><div class="hero-copy"><h1>${c.t(s.title)}</h1>${s.lead ? `<p class="lead">${brief(c.t(s.lead), s.leadMore ? c.t(s.leadMore) : '')}</p>` : ''}${btns(s.buttons, c)}</div>
 ${stats.length ? `<dl class="hero-stats">${stats.map(x => `<div><dt>${c.t(x.label)}</dt><dd>${c.raw(x.value)}</dd></div>`).join('')}</dl>` : ''}</div>
 ${video || slides.length > 1 ? `<button class="hero-pause" type="button" data-play="${c.u('general.play')}" data-pause="${c.u('general.pause')}" aria-label="${c.u('general.pause')}" hidden>${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button>` : ''}</section>
@@ -210,7 +288,7 @@ R.thankyou = (s, c) => { const u = k => c.u('thankyou.' + k); const g = { idle: 
 <div class="ty-receipt hidden" id="tyReceipt" aria-hidden="true"><div class="ty-ref"><span>${u('reference')}</span><b id="tyOrder">—</b></div><div id="tyLines"></div><div class="sum-row"><span>${u('balance')}</span><span id="tyBalance">—</span></div><div class="sum-row total"><span>${u('deposit')}</span><span id="tyDeposit">—</span></div></div>
 <div class="btns"><a class="btn btn-gold" ${c.link('whatsapp:booking')}>${u('whatsapp')}</a><a class="btn btn-ghost hidden" href="book.html" id="tyRetry">${u('retry')}</a><a class="btn btn-ghost" href="index.html" id="tyHome">${u('home')}</a></div></div></section>\n`; };
 
-module.exports = { R, LOGO, icon, arr };
+module.exports = { R, icon, arr };
 
 mods["./sections.js"] = module.exports; })();
 (function () { var module = { exports: {} };
@@ -264,7 +342,8 @@ mods["./structured.js"] = module.exports; })();
    That is why nothing here touches the disk: fingerprints and dictionaries
    are handed in, and the admin swaps images.js for a browser version. */
 const schema = require('../../admin/schema.js');
-const { R, LOGO, icon, arr } = require('./sections.js');
+const { R, icon, arr } = require('./sections.js');
+const logo = require('./logo.js');
 const img = require('./images.js'), frame = require('./frame.js');
 const structured = require('./structured.js');
 
@@ -375,7 +454,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="${c.urlOf(c.p
 <meta name="twitter:description" content="${ogD}">
 <meta name="twitter:image" content="${c.abs(share.src)}">
 <meta name="theme-color" content="#0B2D36">
-<link rel="icon" href="${c.root}${attr(S.brand.favicon)}">
+<link rel="icon" href="${c.root}${attr(S.brand.favicon === 'assets/img/favicon.svg' ? stamp(S.brand.favicon) : S.brand.favicon)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${(FONTS[L.code] || LATIN).replace(/&/g, '&amp;')}&amp;display=swap">
@@ -385,7 +464,9 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="${c.urlOf(c.p
 </head>`;
 }
 
-const brand = c => { const b = data.settings.brand; return `<a class="brand" href="index.html" aria-label="${attr(b.name)}">${b.logo ? `<img src="${c.root}${attr(b.logo)}" alt="" class="logo-img">` : LOGO}<span class="brand-t"><b>${attr(b.wordmark)}</b><small>${attr(b.tagline)}</small></span></a>`; };
+/* Emblem and name, in the header (moving) and the footer (still). An uploaded
+   logo from Settings > Brand takes the emblem's place. */
+const brand = (c, live) => { const b = data.settings.brand; return `<a class="brand" href="index.html" aria-label="${attr(b.name)}">${b.logo ? `<img src="${c.root}${attr(b.logo)}" alt="" class="logo-img" decoding="async">` : logo.emblem(live && (data.settings.emblem || {}).animate !== false)}<span class="brand-t"><b>${attr(b.wordmark)}</b><small>${attr(b.tagline)}</small></span></a>`; };
 
 const switcher = (c, where) => `<div class="lang lang-${where}" data-lang><button class="lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${c.lang.menu}: ${c.lang.name}">${icon('globe')}<span>${where === 'bar' ? c.lang.short : c.lang.name}</span>${icon('down', 'chev')}</button><ul class="lang-menu">${LANGS.map(l => `<li><a href="${c.root}${l.dir ? l.dir + '/' : ''}${c.page}.html" hreflang="${l.code}" lang="${l.code}"${l === c.lang ? ' aria-current="true"' : ''}>${l.name}</a></li>`).join('')}</ul></div>`;
 
@@ -394,7 +475,7 @@ const switcher = (c, where) => `<div class="lang lang-${where}" data-lang><butto
 function header(c) {
   const n = data.navigation, here = c.page + '.html';
   return `<a class="skip" href="#${c.page === 'book' ? 'book' : 'main'}">${c.u(c.page === 'book' ? 'general.skipBooking' : 'general.skip')}</a>
-<header class="nav"><div class="nav-in">${brand(c)}
+<header class="nav"><div class="nav-in">${brand(c, true)}
 <nav class="nav-links" id="primary-nav" aria-label="${attr(data.settings.brand.name)}"><div class="nav-list">${arr(n.header).map(l => `<a ${c.link(l.href)}${l.href === here ? ' aria-current="page"' : ''}>${c.t(l.label)}</a>`).join('')}</div><div class="nav-foot"><p class="nav-coast">${c.u('general.coast')}</p><div class="nav-go"><a class="btn btn-gold" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a>${switcher(c, 'drawer')}</div><div class="nav-soc"><a ${c.link('whatsapp:availability')}>${icon('chat')}WhatsApp</a>${data.settings.contact.instagram ? `<a ${c.link('instagram:')}>${icon('camera')}Instagram</a>` : ''}</div></div></nav>
 <div class="nav-side">${switcher(c, 'bar')}<a class="btn btn-cta" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a><button class="burger" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="${c.u('general.openMenu')}" data-open="${c.u('general.openMenu')}" data-close="${c.u('general.closeMenu')}"><span></span><span></span></button></div></div></header><div class="nav-scrim"></div>`;
 }

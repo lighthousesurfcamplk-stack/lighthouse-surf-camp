@@ -5,7 +5,8 @@
 const icon = require('../../admin/icons.js');
 const img = require('./images.js'), frame = require('./frame.js');
 
-const LOGO = '<svg class="logo-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="beam" d="M17 11.500 5 7.500M17 14 5 18M27 11.500 39 7.500M27 14 39 18"/><path d="M18 16V10.500L22 6.500l4 4V16M16.500 16h11M18.300 16 15.500 35.500h13L25.700 16M17.200 24h9.600"/><path d="M8 39.500c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></svg>';
+/* The emblem and the optional 3D slot in the home banner. */
+const logo = require('./logo.js');
 
 const arr = a => Array.isArray(a) ? a.filter(x => x != null && x !== '') : [];
 const btn = (b, c, cls) => b && b.label && b.href ? `<a class="btn ${cls || { accent: 'btn-gold', outline: 'btn-ghost' }[b.style] || 'btn-primary'}" ${c.link(b.href)}>${c.t(b.label)}</a>` : '';
@@ -48,7 +49,7 @@ R.hero = (s, c) => {
   const video = film || (home && s.videoDesktop)
     ? `<video${frame.attrs(s.poster, 'hero-video')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-phone="${s.video ? c.root + s.video : ''}" data-wide="${s.videoDesktop ? c.root + s.videoDesktop : ''}"></video>` : '';
   const stats = arr(s.stats);
-  return `<section class="hero${home ? ' hero-home' : ''}" id="top"><div class="hero-media"${slides.length > 1 ? ' data-slides' : ''}>${lead}${rest}${video}</div>
+  return `<section class="hero${home ? ' hero-home' : ''}" id="top"><div class="hero-media"${slides.length > 1 ? ' data-slides' : ''}>${lead}${rest}${video}</div>${home ? logo.slot(c.data.settings.emblem, c.root, c.raw) : ''}
 <div class="wrap hero-in"><div class="hero-copy"><h1>${c.t(s.title)}</h1>${s.lead ? `<p class="lead">${brief(c.t(s.lead), s.leadMore ? c.t(s.leadMore) : '')}</p>` : ''}${btns(s.buttons, c)}</div>
 ${stats.length ? `<dl class="hero-stats">${stats.map(x => `<div><dt>${c.t(x.label)}</dt><dd>${c.raw(x.value)}</dd></div>`).join('')}</dl>` : ''}</div>
 ${video || slides.length > 1 ? `<button class="hero-pause" type="button" data-play="${c.u('general.play')}" data-pause="${c.u('general.pause')}" aria-label="${c.u('general.pause')}" hidden>${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button>` : ''}</section>
@@ -144,4 +145,4 @@ R.thankyou = (s, c) => { const u = k => c.u('thankyou.' + k); const g = { idle: 
 <div class="ty-receipt hidden" id="tyReceipt" aria-hidden="true"><div class="ty-ref"><span>${u('reference')}</span><b id="tyOrder">—</b></div><div id="tyLines"></div><div class="sum-row"><span>${u('balance')}</span><span id="tyBalance">—</span></div><div class="sum-row total"><span>${u('deposit')}</span><span id="tyDeposit">—</span></div></div>
 <div class="btns"><a class="btn btn-gold" ${c.link('whatsapp:booking')}>${u('whatsapp')}</a><a class="btn btn-ghost hidden" href="book.html" id="tyRetry">${u('retry')}</a><a class="btn btn-ghost" href="index.html" id="tyHome">${u('home')}</a></div></div></section>\n`; };
 
-module.exports = { R, LOGO, icon, arr };
+module.exports = { R, icon, arr };

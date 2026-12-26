@@ -103,10 +103,25 @@ p{text-wrap:pretty}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;max-width:96rem;margin-inline:auto;padding:1.15rem clamp(1.25rem,3.5vw,3rem);transition:padding .5s var(--ease)}
 .nav.scrolled .nav-in{padding-block:.7rem}
 .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;flex:none}
-.logo-mark{width:2.9rem;height:2.9rem;flex:none}.logo-mark .beam{color:var(--glow);stroke:var(--glow)}
+/* Logo. The drawing is tools/build/logo.js: thin layers stacked in a square.
+   Colours for dark surfaces (header, footer, menu) are the default. Put
+   class="on-sand" on any parent for the dark-on-sand version, where the beam
+   is terracotta because white would vanish. */
+.lg{--lg-ink:var(--cream);--lg-cut:var(--deep);--lg-sun:var(--cta);--lg-beam:#fff;--lg-lamp:#fff;--lg-spray:#fff;position:relative;display:block;flex:none}
+.on-sand{color:var(--deep)}.on-sand .lg{--lg-ink:var(--deep);--lg-cut:var(--paper);--lg-beam:var(--cta-s);--lg-lamp:var(--cream);--lg-spray:var(--band)}
+.lg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lg .k{fill:var(--lg-ink)}.lg .c{fill:var(--lg-cut)}.lg .u{fill:var(--lg-sun)}.lg .w{fill:var(--lg-lamp)}
+.lg :is(.s,.w-s){fill:none;stroke:var(--lg-ink);stroke-linecap:round}.lg .w-s{stroke:var(--lg-spray)}
+/* The beam: a bow-tie of light centred on the lamp, 23.9% down the square.
+   Its own perspective makes the near side swell as it comes round. */
+.lg-lamp{position:absolute;inset-inline:-14%;top:9.9%;height:28%;perspective:5rem}
+.lg-beam{position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--lg-beam) 44% 56%,transparent);opacity:.9;clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,50% 60%,0 100%)}
+.lg-flare{position:absolute;left:50%;top:23.9%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,var(--lg-beam),transparent);opacity:0}
+/* The negative margin lets it be larger without making the header taller */
+.logo-mark{width:3.4rem;height:3.4rem;margin-block:-.25rem}
 .logo-img{height:2.9rem;width:auto}
 .brand-t{display:grid;line-height:1.1}
-.brand-t b{font:600 1.5rem/1 var(--logo);letter-spacing:.015em;white-space:nowrap;padding-top:.12em}
+.brand-t b{font:600 1.28rem/1 var(--logo);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;padding-top:.12em}
 .brand-t small{font:600 .64rem/1.2 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-top:.22rem;white-space:nowrap}
 .nav-links,.nav-list{display:flex;align-items:center;gap:clamp(.9rem,1.7vw,1.75rem)}
 .nav-list a{position:relative;text-decoration:none;font-weight:600;font-size:.95rem;padding:.6rem 0;white-space:nowrap}
@@ -162,7 +177,7 @@ p{text-wrap:pretty}
   .nav-open .nav-scrim{opacity:1;visibility:visible}
   .nav-open{overflow:hidden}
 }
-@media(max-width:560px){.nav .nav-side>.btn-cta{display:none}.nav-in{gap:.5rem}.nav-side{gap:.25rem}.brand{gap:.6rem}.brand-t b{font-size:1.36rem}.brand-t small{font-size:.56rem;letter-spacing:.17em}.logo-mark,.logo-img{width:auto;height:2.5rem}}
+@media(max-width:560px){.nav .nav-side>.btn-cta{display:none}.nav-in{gap:.5rem}.nav-side{gap:.25rem}.brand{gap:.6rem}.brand-t b{font-size:1.14rem}.brand-t small{font-size:.56rem;letter-spacing:.17em}.logo-img{height:2.5rem}.logo-mark{width:3rem;height:3rem}}
 /* 320px phones: the globe alone opens the language list (its aria-label still
    names the language), so the menu icon is never pushed off the edge. */
 @media(max-width:374px){.lang-bar .lang-toggle{width:2.75rem;padding:0;justify-content:center}.lang-bar .lang-toggle span,.lang-bar .chev{display:none}.burger{margin-inline-end:-.55rem}}
@@ -201,6 +216,33 @@ p{text-wrap:pretty}
   .hero-media>:first-child:is(picture,img){animation:settle 2.4s var(--ease) both}
   .wait img{transform:scale(1.07);clip-path:inset(9% 0 0 0)}.reveal img{transition:transform 1.5s var(--ease),clip-path 1.3s var(--ease)}.wait.in img{transform:none;clip-path:inset(0)}
 }
+/* Movement in the logo: transform and opacity only, and none at all for
+   visitors who ask for less motion. At 25% and 75% the beam points straight
+   at or away from you, so the lamp flares. */
+@media(prefers-reduced-motion:no-preference){
+  .lg-live .lg-beam{animation:lg-turn 11s linear infinite}
+  .lg-live .lg-flare{animation:lg-flare 11s linear infinite}
+  .lg-live .lg-palm{transform-origin:24.2% 79.7%;animation:lg-palm 5.5s ease-in-out infinite alternate}
+  .lg-live .lg-wave{animation:lg-wave 4.5s ease-in-out infinite alternate}
+  .lg-live .lg-front{animation:lg-wave 6s ease-in-out infinite alternate-reverse}
+  .lg-big.lg-live{animation:lg-sway 13s ease-in-out infinite alternate}
+  .still .lg,.still .lg *{animation-play-state:paused!important}
+}
+@keyframes lg-turn{to{transform:rotateY(360deg)}}
+@keyframes lg-flare{0%,17%,33%,100%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.25)}}
+@keyframes lg-palm{from{transform:rotate(-2.2deg)}to{transform:rotate(2.8deg)}}
+@keyframes lg-wave{from{transform:translateX(-3.5%)}to{transform:translateX(3.5%)}}
+@keyframes lg-sway{from{transform:rotateY(-20deg) rotateX(3deg)}to{transform:rotateY(20deg) rotateX(-2deg)}}
+/* The large logo in the home banner (Settings > Moving logo). Its layers stand
+   one behind another. A finished 3D file fades in over the drawing. */
+.hero-emblem{position:absolute;z-index:1;inset-inline-end:calc(max(0px,(100vw - 84rem)/2) + var(--pad));top:calc(var(--nav-h) + 4vh);width:clamp(12rem,18vw,17rem);aspect-ratio:1;perspective:46rem;pointer-events:none}
+.lg-big{width:100%;height:100%;transform-style:preserve-3d;transition:opacity .8s;filter:none}
+.lg-big .lg-lamp{perspective:26rem;translate:0 0 -1rem}.lg-big .lg-sun{translate:0 0 -2.5rem}.lg-big .lg-palm{translate:0 0 1rem}.lg-big .lg-wave{translate:0 0 2rem}.lg-big .lg-front{translate:0 0 3.2rem}
+.hero-emblem :is(video,iframe){position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;opacity:0;transition:opacity .8s}
+.hero-emblem.round video{border-radius:50%;object-fit:cover}
+.hero-emblem.on :is(video,iframe){opacity:1}.hero-emblem.on .lg{opacity:0}
+.still .hero-emblem.film-3d iframe{opacity:0}.still .hero-emblem.film-3d .lg{opacity:1}
+@media(max-width:760px){.hero-emblem{inset-inline:0;margin-inline:auto;top:calc(var(--nav-h) + 1.25rem);width:min(8.5rem,20svh)}}
 @keyframes rise{from{opacity:.01;transform:translateY(26px)}}
 @keyframes settle{from{transform:scale(1.06)}}
 @media(max-width:760px){
@@ -478,4 +520,5 @@ img.fr[style*="contain"]{background:var(--sand)}:is(.hero-media,.cta) img.fr[sty
 @media(max-width:760px){
   img.fr.fr,video.fr.fr{--fx:var(--xm,var(--x,50));--fy:var(--ym,var(--y,50));--ff:var(--fitm,var(--fit,cover));--fz:var(--zoomm,var(--zoom,1))}
 }
-@media print{.side,.nav,.mobile-cta,.bk-bar,.hero-pause{display:none}}
+/* The footer prints without its dark background, so its logo turns dark too */
+@media print{.foot .brand{color:var(--deep)}.foot .lg{--lg-ink:var(--deep);--lg-cut:#fff;--lg-beam:var(--cta-s);--lg-lamp:#fff;--lg-spray:var(--band)}.hero-emblem,.side,.nav,.mobile-cta,.bk-bar,.hero-pause{display:none}}

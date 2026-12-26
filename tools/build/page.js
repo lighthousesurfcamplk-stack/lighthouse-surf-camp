@@ -7,7 +7,8 @@
    That is why nothing here touches the disk: fingerprints and dictionaries
    are handed in, and the admin swaps images.js for a browser version. */
 const schema = require('../../admin/schema.js');
-const { R, LOGO, icon, arr } = require('./sections.js');
+const { R, icon, arr } = require('./sections.js');
+const logo = require('./logo.js');
 const img = require('./images.js'), frame = require('./frame.js');
 const structured = require('./structured.js');
 
@@ -118,7 +119,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="${c.urlOf(c.p
 <meta name="twitter:description" content="${ogD}">
 <meta name="twitter:image" content="${c.abs(share.src)}">
 <meta name="theme-color" content="#0B2D36">
-<link rel="icon" href="${c.root}${attr(S.brand.favicon)}">
+<link rel="icon" href="${c.root}${attr(S.brand.favicon === 'assets/img/favicon.svg' ? stamp(S.brand.favicon) : S.brand.favicon)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${(FONTS[L.code] || LATIN).replace(/&/g, '&amp;')}&amp;display=swap">
@@ -128,7 +129,9 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="${c.urlOf(c.p
 </head>`;
 }
 
-const brand = c => { const b = data.settings.brand; return `<a class="brand" href="index.html" aria-label="${attr(b.name)}">${b.logo ? `<img src="${c.root}${attr(b.logo)}" alt="" class="logo-img">` : LOGO}<span class="brand-t"><b>${attr(b.wordmark)}</b><small>${attr(b.tagline)}</small></span></a>`; };
+/* Emblem and name, in the header (moving) and the footer (still). An uploaded
+   logo from Settings > Brand takes the emblem's place. */
+const brand = (c, live) => { const b = data.settings.brand; return `<a class="brand" href="index.html" aria-label="${attr(b.name)}">${b.logo ? `<img src="${c.root}${attr(b.logo)}" alt="" class="logo-img" decoding="async">` : logo.emblem(live && (data.settings.emblem || {}).animate !== false)}<span class="brand-t"><b>${attr(b.wordmark)}</b><small>${attr(b.tagline)}</small></span></a>`; };
 
 const switcher = (c, where) => `<div class="lang lang-${where}" data-lang><button class="lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${c.lang.menu}: ${c.lang.name}">${icon('globe')}<span>${where === 'bar' ? c.lang.short : c.lang.name}</span>${icon('down', 'chev')}</button><ul class="lang-menu">${LANGS.map(l => `<li><a href="${c.root}${l.dir ? l.dir + '/' : ''}${c.page}.html" hreflang="${l.code}" lang="${l.code}"${l === c.lang ? ' aria-current="true"' : ''}>${l.name}</a></li>`).join('')}</ul></div>`;
 
@@ -137,7 +140,7 @@ const switcher = (c, where) => `<div class="lang lang-${where}" data-lang><butto
 function header(c) {
   const n = data.navigation, here = c.page + '.html';
   return `<a class="skip" href="#${c.page === 'book' ? 'book' : 'main'}">${c.u(c.page === 'book' ? 'general.skipBooking' : 'general.skip')}</a>
-<header class="nav"><div class="nav-in">${brand(c)}
+<header class="nav"><div class="nav-in">${brand(c, true)}
 <nav class="nav-links" id="primary-nav" aria-label="${attr(data.settings.brand.name)}"><div class="nav-list">${arr(n.header).map(l => `<a ${c.link(l.href)}${l.href === here ? ' aria-current="page"' : ''}>${c.t(l.label)}</a>`).join('')}</div><div class="nav-foot"><p class="nav-coast">${c.u('general.coast')}</p><div class="nav-go"><a class="btn btn-gold" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a>${switcher(c, 'drawer')}</div><div class="nav-soc"><a ${c.link('whatsapp:availability')}>${icon('chat')}WhatsApp</a>${data.settings.contact.instagram ? `<a ${c.link('instagram:')}>${icon('camera')}Instagram</a>` : ''}</div></div></nav>
 <div class="nav-side">${switcher(c, 'bar')}<a class="btn btn-cta" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a><button class="burger" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="${c.u('general.openMenu')}" data-open="${c.u('general.openMenu')}" data-close="${c.u('general.closeMenu')}"><span></span><span></span></button></div></div></header><div class="nav-scrim"></div>`;
 }

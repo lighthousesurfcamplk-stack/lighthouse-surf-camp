@@ -235,15 +235,19 @@ window.LHSC_STORE = (function () {
     bmp.close();
     return keep({ src: base + ext, w, h: full.height, files });
   }
-  async function addVideo(file) {
-    if (!/mp4/.test(file.type)) throw new Error('Please choose an MP4 video.');
-    if (file.size > 20e6) throw new Error('That video is ' + Math.round(file.size / 1e6) + ' MB. Keep it under 20 MB, or phones will wait for it.');
-    const p = 'assets/video/' + slug(file.name.replace(/\.\w+$/, '')) + '-' + tail() + 'x.mp4';
+  /* kinds: the endings a field accepts, 'mp4' unless admin/schema.js says so.
+     The ending is checked, not file.type: Windows has no type for .mov. */
+  async function addVideo(file, kinds, max) {
+    const ok = (kinds || 'mp4').split(' '), ext = (/\.(\w+)$/.exec(file.name) || [])[1] || '', end = ext.toLowerCase(); max = max || 20;
+    if (!ok.includes(end)) throw new Error('Please choose a video ending in .' + ok.join(' or .') + '.');
+    if (file.size > max * 1e6) throw new Error('That video is ' + (file.size / 1e6).toFixed(1) + ' MB. Keep it under ' + max + ' MB, or phones will wait for it.');
+    const p = 'assets/video/' + slug(file.name.replace(/\.\w+$/, '')) + '-' + tail() + 'x.' + end;
     return keep({ src: p, w: 0, h: 0, files: [{ path: p, blob: file }] });
   }
+  const FILM = /\.(mp4|webm|mov)$/;
   function keep(u) { u.url = URL.createObjectURL(u.files[0].blob); S.uploads.unshift(u); touch(); return u; }
 
-  const all = () => S.uploads.filter(u => !/\.mp4$/.test(u.src)).map(u => ({ src: u.src, w: u.w, h: u.h, fresh: true }))
+  const all = () => S.uploads.filter(u => !FILM.test(u.src)).map(u => ({ src: u.src, w: u.w, h: u.h, fresh: true }))
     .concat(S.library.filter(x => !S.removed.includes(x.src)));
   const blobUrl = src => { const u = S.uploads.find(x => x.src === src); return u ? u.url : S.published[src]; };
   function thumb(src) {
@@ -357,7 +361,7 @@ window.LHSC_STORE = (function () {
       throw e;
     }
     files.forEach(f => { S.base[f] = copy(S.docs[f]); });
-    S.uploads.forEach(u => { S.published[u.src] = u.url; if (!/\.mp4$/.test(u.src)) S.library.unshift({ src: u.src, thumb: u.src, w: u.w, h: u.h }); });
+    S.uploads.forEach(u => { S.published[u.src] = u.url; if (!FILM.test(u.src)) S.library.unshift({ src: u.src, thumb: u.src, w: u.w, h: u.h }); });
     S.library = S.library.filter(x => !S.removed.includes(x.src));
     S.uploads = []; S.removed = []; S.clash.clear();
     await save(); S.onchange();
