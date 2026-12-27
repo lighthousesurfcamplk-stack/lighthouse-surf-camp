@@ -83,7 +83,8 @@ const library = [];
 (function scan(d) {
   fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).forEach(e => {
     const p = d + '/' + e.name;
-    if (e.isDirectory()) return scan(p);
+    /* the painted logo's loose layers are no use on their own */
+    if (e.isDirectory()) return p === 'assets/img/logo' ? 0 : scan(p);
     if (!/\.(jpe?g|png|webp|svg)$/i.test(p) || /-(400|640|800|960|1280)\.\w+$/.test(p)) return;
     if (/\.webp$/.test(p) && /\.(jpe?g|png)$/.test(['.jpg', '.jpeg', '.png'].map(x => p.replace(/\.webp$/, x)).find(img.has) || '')) return;
     const z = /\.svg$/.test(p) ? { w: 0, h: 0 } : img.size(p);

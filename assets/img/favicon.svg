@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Light House Surf Camp">
   <rect width="32" height="32" rx="7" fill="#0B2D36"/>
-  <path fill="#fff" fill-opacity=".85" d="M2.500 4.500 16 8.200l13.500-3.700v8L16 9.400 2.500 12.500z"/>
-  <path fill="#C86843" d="M8.200 25a8.200 8.200 0 1 1 15.600 0z"/>
-  <path fill="#FAF3E8" d="M13.500 11.700h5L20 25.500h-8zM12.700 10.400h6.600v1.600h-6.600zM13.200 6.600 16 3.400l2.800 3.200z"/>
-  <path fill="#0B2D36" d="M13.200 15h5.600l.3 3h-6.200z"/>
-  <circle cx="16" cy="8.600" r="1.700" fill="#fff"/>
-  <path fill="none" stroke="#FAF3E8" stroke-width="1.900" stroke-linecap="round" d="M5 26.300q2.750-2.600 5.500 0t5.500 0 5.500 0 5.500 0"/>
+  <path fill="#fff" fill-opacity=".85" d="M2 4 14 8.200 30 4v8.500L14 9.400 2 12.500z"/>
+  <path fill="#C86843" d="M13 24a7.500 7.500 0 1 1 15 0z"/>
+  <path fill="#FAF3E8" d="M11.500 11.700h5L18 26h-8zM10.700 10.400h6.600v1.600h-6.600zM11 6.800c.3-2 1.500-3.200 3-3.600 1.500.4 2.700 1.600 3 3.600z"/>
+  <path fill="#0B2D36" d="M11.200 15.500h5.600l.3 2.600h-6.200z"/>
+  <circle cx="14" cy="8.600" r="1.700" fill="#fff"/>
+  <path fill="#fff" d="M3 25.500c5 .3 9-.5 12-3.300 3.500-3.300 8.500-3.600 12.500.300-4.500-.7-6.500 1.500-3.500 3.500 1.500.8 3.500.6 5-.4-2 3-6 3.900-11 3.500-6-.5-10-1.200-15-3.600z"/>
 </svg>

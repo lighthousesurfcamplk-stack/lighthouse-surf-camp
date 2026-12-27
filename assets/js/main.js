@@ -130,9 +130,9 @@
   })();
 
   /* ---------- Finished 3D logo in the banner, if there is one ----------
-     The drawn lighthouse is already on the page (tools/build/logo.js). A film
+     The painted logo is already on the page (tools/build/logo.js). A film
      or Spline scene is fetched only once everything else has loaded, and
-     replaces it only when it is truly showing; any failure leaves the drawing. */
+     replaces it only when it is truly showing; any failure leaves the painting. */
   (function () {
     var box = $('[data-motion]'); if (!box || calm || (navigator.connection && navigator.connection.saveData)) return;
     var file = box.getAttribute('data-file') || '', scene = box.getAttribute('data-spline'), round = false;
@@ -170,6 +170,12 @@
     var soon = function () { if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 600); };
     if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon);
   })();
+
+  /* ---------- The painted logo rests while it is out of sight ---------- */
+  if (!calm && 'IntersectionObserver' in window) {
+    var away = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('rest', !e.isIntersecting); }); });
+    $$('.lg-art').forEach(function (n) { away.observe(n); });
+  }
 
   /* ---------- Photographs settle as they arrive ---------- */
   if (!calm && 'IntersectionObserver' in window) {

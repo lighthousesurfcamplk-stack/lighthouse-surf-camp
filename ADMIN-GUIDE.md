@@ -171,25 +171,30 @@ film is separate and needs a wide one. Leave it empty to keep the photos.
 Every mention of the deposit on the site follows.
 
 **To use your own logo picture:** Settings → Brand → **Logo image**. Upload a
-transparent SVG or PNG. It replaces the drawn lighthouse in the header and
+transparent SVG or PNG. It replaces the lighthouse logo in the header and
 footer, which are both dark, so use the light version of your logo. Remove it
-to get the drawn one back. Ready-made copies of the drawn logo are in the photo
+to get the moving one back. Ready-made copies of the small logo are in the photo
 library: `logo-light.svg` for dark backgrounds, `logo-dark.svg` for sand or paper.
 
-**To add your finished 3D logo:** Settings → **Moving logo**. Switch on *Show a
+**To show your logo large in the home banner:** Settings → **Moving logo** →
+*Show a large moving logo in the home banner*. It is the same moving logo the
+footer has. It is off to begin with, so your photos stay clear. To hold every
+logo still, switch off *Let the logo move*.
+
+**To add your own 3D or video logo:** Settings → **Moving logo**. Switch on *Show a
 large moving logo in the home banner*, then add one of these:
 
 | You have | Put it in | Good to know |
 |---|---|---|
 | A see-through `.webm` | 3D logo file | Not see-through on iPhone or Safari: add the second file below too |
-| `.mov` or `.mp4` exported as "HEVC with alpha" | The same for iPhone and Safari | Without it, those visitors see the drawn lighthouse |
+| `.mov` or `.mp4` exported as "HEVC with alpha" | The same for iPhone and Safari | Without it, those visitors see the painted logo |
 | An ordinary `.mp4` | 3D logo file | Shown in a circle, because it has a background |
 | A Spline scene | Spline link | Starts with `https://my.spline.design/`. Computers and tablets only. Hide the scene's background in Spline first |
 
 Make it square, silent, a loop of 4 to 8 seconds, about 600 × 600 pixels and
 under 2 MB. It loads after the page has finished, so it never slows the first
-view. Visitors who ask for less motion or save data see the drawing. The admin
-preview shows the drawing too; look at the live site to see the file play.
+view. Visitors who ask for less motion or save data see the painted logo. The admin
+preview shows that too; look at the live site to see the file play.
 
 **To change your WhatsApp number:** Settings → Contact. Digits only with the
 country code, no `+`: `94771066677`. The field beside it is how guests see it.

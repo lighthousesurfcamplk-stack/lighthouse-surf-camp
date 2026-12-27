@@ -129,9 +129,15 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="${c.urlOf(c.p
 </head>`;
 }
 
-/* Emblem and name, in the header (moving) and the footer (still). An uploaded
-   logo from Settings > Brand takes the emblem's place. */
-const brand = (c, live) => { const b = data.settings.brand; return `<a class="brand" href="index.html" aria-label="${attr(b.name)}">${b.logo ? `<img src="${c.root}${attr(b.logo)}" alt="" class="logo-img" decoding="async">` : logo.emblem(live && (data.settings.emblem || {}).animate !== false)}<span class="brand-t"><b>${attr(b.wordmark)}</b><small>${attr(b.tagline)}</small></span></a>`; };
+/* Emblem and name. The header has the small drawing; the footer (full) has the
+   painted logo with the name set underneath as real text, so it stays sharp
+   and Google can read it. An uploaded logo from Settings > Brand takes the
+   picture's place in both. Settings > Moving logo can hold both still. */
+const brand = (c, full) => {
+  const b = data.settings.brand, move = (data.settings.emblem || {}).animate !== false;
+  const pic = b.logo ? `<img src="${c.root}${attr(b.logo)}" alt="" class="logo-img" decoding="async">` : full ? logo.art(move, c.root) : logo.emblem(move);
+  return `<a class="brand${full && !b.logo ? ' brand-full' : ''}" href="index.html" aria-label="${attr(b.name)}">${pic}<span class="brand-t"><b>${attr(b.wordmark)}</b><small>${attr(b.tagline)}</small></span></a>`;
+};
 
 const switcher = (c, where) => `<div class="lang lang-${where}" data-lang><button class="lang-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="${c.lang.menu}: ${c.lang.name}">${icon('globe')}<span>${where === 'bar' ? c.lang.short : c.lang.name}</span>${icon('down', 'chev')}</button><ul class="lang-menu">${LANGS.map(l => `<li><a href="${c.root}${l.dir ? l.dir + '/' : ''}${c.page}.html" hreflang="${l.code}" lang="${l.code}"${l === c.lang ? ' aria-current="true"' : ''}>${l.name}</a></li>`).join('')}</ul></div>`;
 
@@ -140,7 +146,7 @@ const switcher = (c, where) => `<div class="lang lang-${where}" data-lang><butto
 function header(c) {
   const n = data.navigation, here = c.page + '.html';
   return `<a class="skip" href="#${c.page === 'book' ? 'book' : 'main'}">${c.u(c.page === 'book' ? 'general.skipBooking' : 'general.skip')}</a>
-<header class="nav"><div class="nav-in">${brand(c, true)}
+<header class="nav"><div class="nav-in">${brand(c)}
 <nav class="nav-links" id="primary-nav" aria-label="${attr(data.settings.brand.name)}"><div class="nav-list">${arr(n.header).map(l => `<a ${c.link(l.href)}${l.href === here ? ' aria-current="page"' : ''}>${c.t(l.label)}</a>`).join('')}</div><div class="nav-foot"><p class="nav-coast">${c.u('general.coast')}</p><div class="nav-go"><a class="btn btn-gold" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a>${switcher(c, 'drawer')}</div><div class="nav-soc"><a ${c.link('whatsapp:availability')}>${icon('chat')}WhatsApp</a>${data.settings.contact.instagram ? `<a ${c.link('instagram:')}>${icon('camera')}Instagram</a>` : ''}</div></div></nav>
 <div class="nav-side">${switcher(c, 'bar')}<a class="btn btn-cta" ${c.link(n.headerButton.href)}>${c.t(n.headerButton.label)}</a><button class="burger" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="${c.u('general.openMenu')}" data-open="${c.u('general.openMenu')}" data-close="${c.u('general.closeMenu')}"><span></span><span></span></button></div></div></header><div class="nav-scrim"></div>`;
 }
@@ -167,7 +173,7 @@ function rail(c) {
 
 function footer(c) {
   const n = data.navigation, k = data.settings.contact, soc = social(k);
-  return `<footer class="foot"><div class="wrap"><div class="foot-grid"><div class="foot-brand">${brand(c)}<p>${c.t(n.footerBlurb)}</p></div>${arr(n.footerColumns).map(x => `<div><h2>${c.t(x.title)}</h2><ul>${arr(x.links).map(l => `<li><a ${c.link(l.href)}>${c.t(l.label)}</a></li>`).join('')}</ul></div>`).join('')}<div><h2>${c.t(n.footerContactTitle)}</h2><ul><li><a ${c.link('whatsapp:availability')}><bdi>${attr(k.whatsappDisplay)}</bdi></a></li>${k.whatsappAlt ? `<li><a ${c.link('whatsapp2:')}><bdi>${attr(k.whatsappAltDisplay)}</bdi></a></li>` : ''}<li><a ${c.link('email:')}>${attr(k.email)}</a></li>${soc.map(s => `<li><a ${c.link(s[1])}>${s[0]}</a></li>`).join('')}<li>${k.map ? `<a ${c.link(k.map)}>${c.t(k.address)}</a>` : c.t(k.address)}</li></ul></div></div><div class="foot-bottom"><span>${c.t(n.copyright)}</span>${pages[c.page].seo.footerLine ? `<span>${c.t(pages[c.page].seo.footerLine)}</span>` : ''}</div></div></footer>
+  return `<footer class="foot"><div class="wrap"><div class="foot-grid"><div class="foot-brand">${brand(c, true)}<p>${c.t(n.footerBlurb)}</p></div>${arr(n.footerColumns).map(x => `<div><h2>${c.t(x.title)}</h2><ul>${arr(x.links).map(l => `<li><a ${c.link(l.href)}>${c.t(l.label)}</a></li>`).join('')}</ul></div>`).join('')}<div><h2>${c.t(n.footerContactTitle)}</h2><ul><li><a ${c.link('whatsapp:availability')}><bdi>${attr(k.whatsappDisplay)}</bdi></a></li>${k.whatsappAlt ? `<li><a ${c.link('whatsapp2:')}><bdi>${attr(k.whatsappAltDisplay)}</bdi></a></li>` : ''}<li><a ${c.link('email:')}>${attr(k.email)}</a></li>${soc.map(s => `<li><a ${c.link(s[1])}>${s[0]}</a></li>`).join('')}<li>${k.map ? `<a ${c.link(k.map)}>${c.t(k.address)}</a>` : c.t(k.address)}</li></ul></div></div><div class="foot-bottom"><span>${c.t(n.copyright)}</span>${pages[c.page].seo.footerLine ? `<span>${c.t(pages[c.page].seo.footerLine)}</span>` : ''}</div></div></footer>
 ${rail(c)}${railOn() || /^(book|thank-you)$/.test(c.page) ? '' : `<div class="mobile-cta" data-mobile-cta><a class="btn btn-ghost" ${c.link(n.mobileSecondary.href)}>${c.t(n.mobileSecondary.label)}</a><a class="btn btn-gold" ${c.link(n.mobilePrimary.href)}>${c.t(n.mobilePrimary.label)}</a></div>`}`;
 }
 

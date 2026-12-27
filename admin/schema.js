@@ -162,17 +162,17 @@
   var SETTINGS = {
     brand: { label: 'Brand', fields: [
       text('name', 'Full name', { fixed: true }), text('wordmark', 'Name in the header', { fixed: true }), text('tagline', 'Line under the name', { fixed: true }),
-      file('logo', 'Logo image', { image: true, help: 'Optional, and replaces the drawn lighthouse in the header and footer. Both are dark, so use a light logo: a transparent SVG or PNG. Remove it to get the drawn one back.' }),
+      file('logo', 'Logo image', { image: true, help: 'Optional, and replaces the lighthouse logo in the header and footer. Both are dark, so use a light logo: a transparent SVG or PNG. Remove it to get the moving one back.' }),
       file('favicon', 'Browser tab icon', { image: true }),
       image('shareImage', 'Picture when a link is shared', { frame: false }),
       area('description', 'One-sentence description (Google)') ] },
     /* Read by tools/build/logo.js. A section of its own rather than a group
        inside Brand, so an upload always has somewhere to be saved. */
-    emblem: { label: 'Moving logo', note: 'The header logo needs nothing from here. The rest is for a finished 3D version, shown in the home page banner. The preview shows the drawn lighthouse in its place; the file itself plays on the website.', fields: [
-      toggle('animate', 'Let the header logo move', { def: true, help: 'The turning beam, the palm and the waves. Visitors who ask their device for less motion always get a still logo.' }),
-      toggle('enabled', 'Show a large moving logo in the home banner', { help: 'With no file below, this is the drawn lighthouse in 3D.' }),
+    emblem: { label: 'Moving logo', note: 'Your logo already moves in the header and footer. The rest is for showing it large in the home page banner, as it is or as a finished 3D file. The preview shows the painted logo in place of the file, which plays on the website.', fields: [
+      toggle('animate', 'Let the logo move', { def: true, help: 'The turning light, sun, palm and waves, in the header, footer and banner. Visitors who ask their device for less motion always get a still logo.' }),
+      toggle('enabled', 'Show a large moving logo in the home banner', { help: 'With no file below, this is the same moving logo as in the footer. It covers a little of the banner photo.' }),
       file('file', '3D logo file (WebM or MP4)', { video: 'webm mp4', max: 6, help: 'Short, silent and looping. WebM can have a see-through background; an MP4 is shown in a circle. Aim for under 2 MB.' }),
-      file('fileApple', 'The same for iPhone and Safari (MOV or MP4)', { video: 'mov mp4', max: 6, help: 'Safari cannot show a see-through WebM. Export a second copy as “HEVC with alpha”. Without it, Safari shows the drawn lighthouse.' }),
+      file('fileApple', 'The same for iPhone and Safari (MOV or MP4)', { video: 'mov mp4', max: 6, help: 'Safari cannot show a see-through WebM. Export a second copy as “HEVC with alpha”. Without it, Safari shows the painted logo.' }),
       text('spline', 'Or a Spline link', { fixed: true, help: 'In Spline: Export, Public URL. It starts with https://my.spline.design/. Used only when there is no file above, and not on phones, where it would be slow.' }) ] },
     contact: { label: 'Contact', fields: [
       text('whatsapp', 'WhatsApp number', { fixed: true, help: 'Digits only, with country code: 94771066677' }), text('whatsappDisplay', 'WhatsApp, as shown', { fixed: true }),
