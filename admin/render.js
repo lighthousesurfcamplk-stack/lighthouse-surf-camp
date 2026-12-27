@@ -116,16 +116,16 @@ function emblem(live) {
    frame, as printed by tools/logo/cut.py. V is the number in the file names;
    browsers keep these files for a year, so new artwork needs a new number.
    Order matters: later ones stand in front. */
-const V = 1, LAYERS = {
-  rays: [316, 17, 287, 127],   /* 5.9 KB */
-  spikes: [502, 227, 375, 250],   /* 21.7 KB */
-  sun: [515, 353, 257, 119],   /* 5.2 KB */
-  base: [45, 88, 563, 616],   /* 37.8 KB */
-  crown: [17, 193, 376, 287],   /* 21.3 KB */
-  wave: [70, 478, 900, 318],   /* 40.7 KB */
-  surfer: [619, 598, 155, 129],   /* 3.4 KB */
-  spray: [565, 463, 391, 135],   /* 6.8 KB */
-  front: [15, 688, 829, 188],   /* 23.0 KB */
+const V = 2, LAYERS = {
+  rays: [294, 21, 320, 311],   /* 11.1 KB */
+  sun: [439, 279, 406, 356],   /* 15.2 KB */
+  spikes: [507, 240, 354, 236],   /* 14.3 KB */
+  base: [30, 87, 583, 624],   /* 38.7 KB */
+  crown: [21, 194, 369, 281],   /* 22.1 KB */
+  wave: [18, 482, 953, 318],   /* 44.6 KB */
+  surfer: [618, 598, 156, 130],   /* 4.9 KB */
+  spray: [557, 465, 399, 158],   /* 6.5 KB */
+  front: [137, 763, 707, 113],   /* 21.2 KB */
 };
 /* root: the way back to the site's top folder ('' or '../') */
 function art(live, root) {

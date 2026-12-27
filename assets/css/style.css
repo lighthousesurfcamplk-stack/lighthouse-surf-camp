@@ -122,9 +122,9 @@ p{text-wrap:pretty}
    behind it is the colour it was painted on. Its lamp is at 45.3%, 20.7%. */
 .lg-art{width:100%;aspect-ratio:1000/891}.lg-art img{position:absolute;height:auto;max-width:none}
 .lg-art::before{content:"";position:absolute;inset:-6% -8%;background:radial-gradient(closest-side,var(--deep) 62%,transparent)}
-.lg-art .lg-lamp{inset-inline:auto;left:-9.7%;width:110%;top:6.7%;height:28%;perspective:60rem}.lg-art .lg-flare{left:45.3%;top:20.7%;width:22%}
+.lg-art .lg-lamp{inset-inline:auto;left:-9.7%;width:110%;top:6.7%;height:28%;perspective:60rem}.lg-art .lg-flare{left:45.4%;top:20.5%;width:22%}
 .brand-full{display:inline-grid;width:min(20rem,100%);gap:1rem;text-align:center}
-.brand-full .brand-t b{font-size:1.9rem}.brand-full .brand-t small{display:flex;align-items:center;justify-content:center;gap:.75em;margin-top:.5rem;font-size:.72rem;color:#E9966F}
+.brand-full .brand-t b{font-size:1.9rem}.brand-full .brand-t small{display:flex;align-items:center;justify-content:center;gap:.75em;margin-top:.5rem;font-size:.72rem;color:#F0B060}
 .brand-full small::before,.brand-full small::after{content:"";width:1.4rem;height:1px;background:currentColor}
 /* The negative margin lets it be larger without making the header taller */
 .logo-mark{width:3.4rem;height:3.4rem;margin-block:-.25rem}
@@ -236,9 +236,9 @@ p{text-wrap:pretty}
   .lg-live .lg-wave{animation:lg-wave 4.5s ease-in-out infinite alternate}
   .lg-live .lg-front{animation:lg-wave 6s ease-in-out infinite alternate-reverse}
   .lg-live .la-rays{animation:lg-glint 5.5s ease-in-out infinite}
-  .lg-live .la-sun{transform-origin:50% 107%;animation:lg-dawn 5.5s ease-in-out infinite alternate}
-  .lg-live .la-spikes{transform-origin:38.5% 101.6%;animation:lg-shine 5.5s ease-in-out infinite alternate}
-  .lg-live .la-crown{transform-origin:54.3% 49%;animation:lg-palm 5.5s ease-in-out infinite alternate}
+  .lg-live .la-sun{transform-origin:49.9% 57.0%;animation:lg-dawn 5.5s ease-in-out infinite alternate}
+  .lg-live .la-spikes{transform-origin:38.0% 102.6%;animation:lg-shine 5.5s ease-in-out infinite alternate}
+  .lg-live .la-crown{transform-origin:54.2% 50.0%;animation:lg-palm 5.5s ease-in-out infinite alternate}
   .lg-live .la-wave{animation:lg-swell 6s ease-in-out infinite alternate}
   .lg-live .la-surfer{animation:lg-ride 6s ease-in-out infinite alternate}
   .lg-live .la-spray{animation:lg-spray 3s ease-in-out infinite alternate}
@@ -251,7 +251,7 @@ p{text-wrap:pretty}
 @keyframes lg-palm{from{transform:rotate(-2.2deg)}to{transform:rotate(2.8deg)}}
 @keyframes lg-wave{from{transform:translateX(-3.5%)}to{transform:translateX(3.5%)}}
 @keyframes lg-dawn{from{transform:scale(1)}to{transform:scale(1.035)}}
-@keyframes lg-shine{from{transform:scale(.97);opacity:.78}to{transform:scale(1.05);opacity:1}}
+@keyframes lg-shine{from{transform:scale(1);opacity:.78}to{transform:scale(1.05);opacity:1}}
 @keyframes lg-glint{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes lg-swell{from{transform:translate(-.8%,.6%)}to{transform:translate(1%,-.8%)}}
 @keyframes lg-ride{from{transform:translate(-6%,4%) rotate(-3.5deg)}to{transform:translate(7%,-4%) rotate(3deg)}}
