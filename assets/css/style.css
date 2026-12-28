@@ -5,9 +5,10 @@
    photographs and dark bands.
 
    Contrast (WCAG AA), worked out rather than guessed:
-   - cream on --cta (#C86843) is 3.45, which passes for LARGE text only. Every
-     button in that colour therefore sets its label at 1.17rem bold.
-   - smaller buttons use --cta-s, the same hue a step deeper (4.75).
+   - booking buttons wear the logo's sunrise, --sunrise: gold into terracotta.
+     Their label is --deep, never cream: 8.3 on the gold end, 5.0 on the other.
+   - pure terracotta (--cta, #C86843) edges those buttons; as a background for
+     small cream words use --cta-s, the same hue a step deeper (4.75).
    - terracotta words on sand use --clay (4.8 or better).
    - --sea is for lines, ticks and icons, not for small text.
 
@@ -17,7 +18,9 @@
 :root{
   --deep:#0B2D36; --band:#0D333D; --lagoon:#13444F; --ink:#112D34; --soft:#485E62;
   --paper:#F2EAE0; --sand:#E4D7C3; --card:#F6F0E5; --cream:#FAF3E8; --line:#D6C7B2; --edge:#7A8987;
-  --cta:#C86843; --cta-h:#B05635; --cta-s:#AC5232; --clay:#93431F; --glow:#F0C49B; --gold:#C99A5B; --sea:#2C7A78;
+  /* Accents, taken from the painted logo */
+  --cta:#C86843; --cta-s:#AC5232; --clay:#93431F; --glow:#F7CE8C; --gold:#F4B95F; --sea:#2F8F83; --aqua:#1FA39A; --palm:#5A9E5A;
+  --sunrise:linear-gradient(100deg,#F4B95F,#EC9F5B 55%,#DF8150);
   /* --logo is the lighthouse wordmark, the same in every language.
      --display and --text change with the script; --dw is the heading weight. */
   --logo:"Josefin Sans","Century Gothic",Futura,sans-serif;
@@ -27,7 +30,7 @@
   --r:14px; --r-s:10px;
   --ease:cubic-bezier(.16,1,.3,1);
   --shadow:0 24px 60px -30px rgba(11,45,54,.4);
-  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10' fill='none' stroke='%23C99A5B' stroke-width='1.5'%3E%3Cpath d='M0 7c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5'/%3E%3C/svg%3E");
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10' fill='none' stroke='%23F4B95F' stroke-width='1.5'%3E%3Cpath d='M0 7c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5'/%3E%3C/svg%3E");
 }
 /* Josefin and Plus Jakarta have no Cyrillic, Japanese or Hebrew letters, so
    those languages get the closest rounded, geometric companion. */
@@ -69,13 +72,13 @@ p{text-wrap:pretty}
 .skip:focus{top:1rem}
 
 /* ---------- Buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.65rem 1.65rem;border:1px solid transparent;border-radius:99px;font-weight:600;font-size:.97rem;line-height:1.25;text-align:center;text-decoration:none;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.65rem 1.65rem;border:1px solid transparent;border-radius:99px;font-weight:600;font-size:.97rem;line-height:1.25;text-align:center;text-decoration:none;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),filter .35s var(--ease),box-shadow .35s var(--ease)}
 .btn-primary{background:var(--deep);color:var(--cream)}.btn-primary:hover{background:var(--lagoon)}
-.btn-gold,.btn-cta{background:var(--cta-s);color:var(--cream)}.btn-gold:hover,.btn-cta:hover{background:var(--clay)}
+.btn-gold,.btn-cta{background:var(--sunrise) border-box;border-color:var(--cta);color:var(--deep);font-weight:700}
 .btn-ghost{border-color:currentColor;color:var(--deep)}.btn-ghost:hover{background:var(--deep);border-color:var(--deep);color:var(--cream)}
-/* Sunset terracotta: large bold label, for the contrast reason given above */
-:is(.t-deep,.t-teal,.hero,.cta) :is(.btn-primary,.btn-gold),.pack.featured .btn,.mobile-cta .btn-gold,.nav-foot .btn-gold{background:var(--cta);color:var(--cream);font-weight:700;font-size:1.17rem}
-:is(.t-deep,.t-teal,.hero,.cta) :is(.btn-primary,.btn-gold):hover,.pack.featured .btn:hover,.mobile-cta .btn-gold:hover,.nav-foot .btn-gold:hover{background:var(--cta-h);color:var(--cream)}
+/* The main button on photographs and dark bands: larger label */
+:is(.t-deep,.t-teal,.hero,.cta) :is(.btn-primary,.btn-gold),.pack.featured .btn,.mobile-cta .btn-gold,.nav-foot .btn-gold{background:var(--sunrise) border-box;border-color:var(--cta);color:var(--deep);font-weight:700;font-size:1.17rem}
+:is(.t-deep,.t-teal,.hero,.cta) :is(.btn-primary,.btn-gold):hover,.pack.featured .btn:hover,.mobile-cta .btn-gold:hover,.nav-foot .btn-gold:hover,.btn-gold:hover,.btn-cta:hover{filter:brightness(1.07);box-shadow:0 10px 26px -12px rgba(244,185,95,.75)}
 /* Ocean glass */
 :is(.t-deep,.t-teal,.hero,.cta) .btn-ghost{color:var(--cream);background:rgba(11,45,54,.35);border-color:rgba(244,236,224,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 :is(.t-deep,.t-teal,.hero,.cta) .btn-ghost:hover{background:rgba(11,45,54,.72);border-color:var(--cream);color:var(--cream)}
@@ -107,11 +110,11 @@ p{text-wrap:pretty}
    Colours for dark surfaces (header, footer, menu) are the default. Put
    class="on-sand" on any parent for the dark-on-sand version, where the beam
    is terracotta because white would vanish. */
-.lg{--lg-ink:var(--cream);--lg-cut:var(--deep);--lg-sun:var(--cta);--lg-beam:255 255 255;--lg-foam:#fff;--lg-shade:#D9A587;--lg-leaf:#A3B14B;--lg-hill:var(--cta-s);--lg-sea:var(--sea);position:relative;display:block;flex:none}
-.on-sand{color:var(--deep)}.on-sand .lg{--lg-ink:var(--deep);--lg-cut:var(--paper);--lg-beam:172 82 50;--lg-foam:var(--band);--lg-shade:#2C5560;--lg-leaf:#5E7327}
+.lg{--lg-ink:var(--cream);--lg-cut:var(--deep);--lg-sun:var(--gold);--lg-ray:#E9975A;--lg-beam:255 248 232;--lg-foam:#fff;--lg-shade:#E3C6A4;--lg-leaf:var(--palm);--lg-leaf-2:#8CC46A;--lg-trunk:#C98B52;--lg-hill:var(--cta);--lg-hill-2:var(--clay);--lg-sea:var(--sea);--lg-sea-2:var(--aqua);position:relative;display:block;flex:none}
+.on-sand{color:var(--deep)}.on-sand .lg{--lg-ink:var(--deep);--lg-cut:var(--gold);--lg-ray:var(--cta);--lg-beam:200 104 67;--lg-foam:var(--band);--lg-shade:#2C5560;--lg-leaf:#3F7A43;--lg-leaf-2:var(--palm);--lg-trunk:#8A5630}
 .lg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lg .k{fill:var(--lg-ink)}.lg .c{fill:var(--lg-cut)}.lg .u{fill:var(--lg-sun)}.lg .w{fill:var(--lg-foam)}.lg .d{fill:var(--lg-shade)}.lg .g{fill:var(--lg-leaf)}.lg .h{fill:var(--lg-hill)}.lg .t{fill:var(--lg-sea)}
-.lg .s{fill:none;stroke:var(--lg-ink);stroke-linecap:round}
+.lg .k{fill:var(--lg-ink)}.lg .c{fill:var(--lg-cut)}.lg .u{fill:var(--lg-sun)}.lg .w{fill:var(--lg-foam)}.lg .d{fill:var(--lg-shade)}.lg .g{fill:var(--lg-leaf)}.lg .h{fill:var(--lg-hill)}.lg .t{fill:var(--lg-sea)}.lg .a{fill:var(--lg-sea-2)}.lg .o{fill:var(--lg-ray)}.lg .v{fill:var(--lg-hill-2)}.lg .l{fill:var(--lg-leaf-2)}
+.lg .s,.lg .m{fill:none;stroke:var(--lg-ink);stroke-linecap:round}.lg .m{stroke:var(--lg-trunk)}
 /* The beam: a bow-tie of light centred on the lamp, 23.9% down the square.
    Its own perspective makes the near side swell as it comes round. */
 .lg-lamp{position:absolute;inset-inline:-14%;top:9.9%;height:28%;perspective:5rem}
@@ -124,7 +127,7 @@ p{text-wrap:pretty}
 .lg-art::before{content:"";position:absolute;inset:-6% -8%;background:radial-gradient(closest-side,var(--deep) 62%,transparent)}
 .lg-art .lg-lamp{inset-inline:auto;left:-9.7%;width:110%;top:6.7%;height:28%;perspective:60rem}.lg-art .lg-flare{left:45.4%;top:20.5%;width:22%}
 .brand-full{display:inline-grid;width:min(20rem,100%);gap:1rem;text-align:center}
-.brand-full .brand-t b{font-size:1.9rem}.brand-full .brand-t small{display:flex;align-items:center;justify-content:center;gap:.75em;margin-top:.5rem;font-size:.72rem;color:#F0B060}
+.brand-full .brand-t b{font-size:1.9rem}.brand-full .brand-t small{display:flex;align-items:center;justify-content:center;gap:.75em;margin-top:.5rem;font-size:.72rem;color:var(--gold)}
 .brand-full small::before,.brand-full small::after{content:"";width:1.4rem;height:1px;background:currentColor}
 /* The negative margin lets it be larger without making the header taller */
 .logo-mark{width:3.4rem;height:3.4rem;margin-block:-.25rem}
@@ -206,14 +209,14 @@ p{text-wrap:pretty}
 .hero-video{opacity:0;transition:opacity .9s ease}.hero-video.on{opacity:1}
 .hero-in{padding-top:calc(var(--nav-h) + 4rem);padding-bottom:clamp(2.5rem,5vw,4.5rem);display:flex;justify-content:space-between;align-items:flex-end;gap:3rem;flex-wrap:wrap}
 .hero-copy{max-width:46rem;min-width:0}
-.hero h1{text-shadow:0 1px 18px rgba(8,34,41,.45)}.hero h1 em{color:#F6D3AE}
+.hero h1{text-shadow:0 1px 18px rgba(8,34,41,.45)}.hero h1 em{color:var(--glow)}
 .lead{font-size:clamp(1.06rem,1.4vw,1.25rem);line-height:1.6;max-width:36rem;margin-top:1.4rem}
 .hero .btns{margin-top:2rem}
 /* Reassurance lines: a slim strip under the photo, not on top of it */
 .trust{background:var(--sand);border-bottom:1px solid var(--line)}
 .trust ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.15rem;font-size:.95rem;font-weight:600;line-height:1.4}
 .trust li{position:relative;padding-inline-start:1.5rem}
-.trust li::before{content:"";position:absolute;inset-inline-start:.1rem;top:.32em;width:.75rem;height:.38rem;border:solid var(--sea);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.trust li::before{content:"";position:absolute;inset-inline-start:.1rem;top:.32em;width:.75rem;height:.38rem;border:solid #2C7A78;border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .hero-stats{display:flex;gap:2.25rem;padding-bottom:.3rem}
 .hero-stats div{display:flex;flex-direction:column-reverse}
 .hero-stats dd{font:var(--dw) 1.7rem/1.2 var(--display)}.hero-stats dt{font-size:.9rem}
@@ -460,13 +463,14 @@ p{text-wrap:pretty}
 .side-soc{position:relative}.side-soc .side-a::before{display:none}
 .side-more{display:none}
 .side :focus-visible{outline-color:var(--glow);outline-offset:-4px;border-radius:12px}
-/* Small label, so the deeper terracotta (4.75 with cream) */
-.side-book{height:auto;gap:.6rem;padding:.9rem 0 1rem;background:var(--cta-s);color:var(--cream);font-weight:600;font-size:.92rem;line-height:1.2;letter-spacing:.02em;border-start-start-radius:15px}
+/* The same sunrise as the booking buttons, running down the tab */
+.side-book{height:auto;gap:.6rem;padding:.9rem 0 1rem;background:linear-gradient(#F4B95F,#EC9F5B 55%,#DF8150);color:var(--deep);font-weight:700;font-size:.92rem;line-height:1.2;letter-spacing:.02em;border-start-start-radius:15px}
+.side .side-book:focus-visible{outline-color:var(--deep)}
 .side-book>span{writing-mode:vertical-rl;white-space:nowrap}
 .side-book+.side-a::before{display:none}
 .side-tip{position:absolute;inset-inline-end:calc(100% + .6rem);top:50%;transform:translateY(-50%);padding:.4rem .75rem;border-radius:8px;background:var(--deep);color:var(--cream);font-size:.85rem;font-weight:600;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .side-a:focus-visible .side-tip{opacity:1}
-@media(hover:hover){.side-a:hover{color:#F0A27F}.side-a:hover .side-tip{opacity:1}.side-book:hover{background:var(--clay);color:var(--cream)}}
+@media(hover:hover){.side-a:hover{color:var(--gold)}.side-a:hover .side-tip{opacity:1}.side-book:hover{color:var(--deep);filter:brightness(1.07)}}
 .nav-open .side,.side.away,body:has(dialog[open]) .side{opacity:0;visibility:hidden}
 /* Tablets: side margins just wide enough that the rail stays in them */
 @media(min-width:768px) and (max-width:1180px){:root:has(.side){--pad:3.6rem}}
@@ -478,7 +482,6 @@ p{text-wrap:pretty}
   .side{top:auto;bottom:calc(1.1rem + env(safe-area-inset-bottom));transform:none;width:2.75rem}
   .js .side:not(.ready){opacity:0}
   .side-a,.side-book{height:2.75rem;padding:0}
-  .side-book{background:var(--cta)}
   .side-book>span,.side-tip{position:absolute;inset:auto;transform:none;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
   .side-more{display:grid}.side-more .i+.i,.side.open .side-more .i{display:none}.side.open .side-more .i+.i{display:block}
   /* The social icons slide out beside the button, not up over the page */
@@ -494,7 +497,7 @@ p{text-wrap:pretty}
 .foot{overflow-x:clip;background:#082229;color:#E6DCCD;padding:clamp(4rem,7vw,6.5rem) 0 2rem;font-size:.98rem}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.5fr;gap:3rem 2.5rem}.foot-brand p{margin-top:1.4rem;max-width:24rem;color:#BFC9C5}.foot .brand{color:var(--cream)}
 .foot h2{font:var(--dw) 1.2rem/1.3 var(--display);color:var(--cream);margin-bottom:.9rem}.foot li{overflow-wrap:anywhere}.foot li a{display:inline-block;padding:.32rem 0;text-decoration:none}.foot li a:hover{color:var(--glow);text-decoration:underline;text-underline-offset:.3em}
-.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.16);font-size:.9rem;color:#BFC9C5}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid rgba(244,185,95,.3);font-size:.9rem;color:#BFC9C5}
 
 /* ---------- Smaller screens ---------- */
 @media(max-width:1100px){.book-grid{grid-template-columns:1fr}.summary{position:static}.bk-bar{display:block}.gallery,.all .quotes{columns:3}.all .quotes{columns:2}.foot-grid{grid-template-columns:repeat(3,1fr)}.foot-brand{grid-column:1/-1}.menu>li{grid-template-columns:1fr auto}.menu .dots{grid-row:2;grid-column:1/-1}.menu-price{grid-column:2}}
