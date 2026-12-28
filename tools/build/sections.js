@@ -46,8 +46,11 @@ R.hero = (s, c) => {
   const lead = still
     ? `<picture class="slide on"><source media="(max-width:760px)" srcset="${c.root}${still.src}">${first.replace(/^<picture>|<\/picture>$/g, '')}</picture>` : first;
   const rest = slides.slice(1).map(x => img.tag(x, { sizes: '100vw', cls: 'slide' }, c).replace(/ srcset=/g, ' data-srcset=').replace(/ src=/g, ' data-src=')).join('');
+  /* The film has no src here: main.js adds the right one, so guests who asked
+     for less motion or less data never download it. autoplay, muted and
+     playsinline must all be in the HTML for an iPhone to start it by itself. */
   const video = film || (home && s.videoDesktop)
-    ? `<video${frame.attrs(s.poster, 'hero-video')} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-phone="${s.video ? c.root + s.video : ''}" data-wide="${s.videoDesktop ? c.root + s.videoDesktop : ''}"></video>` : '';
+    ? `<video${frame.attrs(s.poster, 'hero-video')} autoplay muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1"${still ? ` data-poster="${c.root}${still.src}"` : ''} data-phone="${s.video ? c.root + s.video : ''}" data-wide="${s.videoDesktop ? c.root + s.videoDesktop : ''}"></video>` : '';
   const stats = arr(s.stats);
   return `<section class="hero${home ? ' hero-home' : ''}" id="top"><div class="hero-media"${slides.length > 1 ? ' data-slides' : ''}>${lead}${rest}${video}</div>${home ? logo.slot(c.data.settings.emblem, c.root, c.raw) : ''}
 <div class="wrap hero-in"><div class="hero-copy"><h1>${c.t(s.title)}</h1>${s.lead ? `<p class="lead">${brief(c.t(s.lead), s.leadMore ? c.t(s.leadMore) : '')}</p>` : ''}${btns(s.buttons, c)}</div>

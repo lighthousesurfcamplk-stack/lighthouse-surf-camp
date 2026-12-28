@@ -161,7 +161,7 @@ p{text-wrap:pretty}
      leaves free (100vh, the fallback, runs on behind it), and the last
      padding keeps clear of the home bar. The list scrolls if it must; the
      foot with Book Now stays pinned in view. */
-  .nav-links{position:fixed;top:0;inset-inline-end:0;width:min(25rem,100vw);height:100vh;height:100dvh;flex-direction:column;align-items:stretch;gap:0;padding:var(--nav-h) 1.75rem 0;padding-bottom:max(20px,env(safe-area-inset-bottom));background:radial-gradient(120% 60% at 100% 0,rgba(44,122,120,.38),transparent 70%),linear-gradient(170deg,#0B2D36,#103943);color:#F4ECE0;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transform:translateX(100%);transition:transform .55s var(--ease),visibility .55s;z-index:-1}
+  .nav-links{position:fixed;top:0;inset-inline-end:0;width:min(25rem,100vw);height:100vh;height:100dvh;flex-direction:column;align-items:stretch;gap:0;padding:var(--nav-h) 1.75rem 0;padding-bottom:max(20px,env(safe-area-inset-bottom));scrollbar-width:none;background:radial-gradient(120% 60% at 100% 0,rgba(44,122,120,.38),transparent 70%),linear-gradient(170deg,#0B2D36,#103943);color:#F4ECE0;overflow:hidden auto;overscroll-behavior:contain;visibility:hidden;transform:translateX(100%);transition:transform .55s var(--ease),visibility .55s;z-index:-1}
   [dir=rtl] .nav-links{transform:translateX(-100%)}
   .nav-open .nav-links,[dir=rtl] .nav-open .nav-links{transform:none;visibility:visible}
   /* Phones and tablets: a real, solid colour on the bar itself. Safari tints the
@@ -170,16 +170,19 @@ p{text-wrap:pretty}
   .nav.scrolled,.nav-open .nav{background-color:#0B2D36}
   .nav::after{background:#0B2D36;-webkit-backdrop-filter:none;backdrop-filter:none}
   .nav-open .nav::before{opacity:0}.nav-open .nav-in{background:#0B2D36}
-  .nav-list{display:block;flex:1 1 0;min-height:13rem;overflow-y:auto;counter-reset:n;padding-block:.5rem;scrollbar-width:none}
+  .nav-list{display:block;flex:1 1 0;min-height:13rem;overflow:hidden auto;counter-reset:n;padding-block:.5rem;scrollbar-width:none}
   .nav-list a{counter-increment:n;display:flex;align-items:baseline;gap:1.1rem;font:var(--dw) clamp(1.3rem,3.35svh,1.7rem)/1.2 var(--display);padding:clamp(.42rem,1.05svh,.8rem) 0;transition:color .3s,transform .5s var(--ease)}
   .nav-list a::before{content:"0" counter(n);font:600 .78rem/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;color:var(--gold);min-width:1.4rem}
   .nav-list a::after{display:none}
   .nav-list a[aria-current]{color:#E08A61}
   .nav-list a[aria-current]::after{display:block;position:static;align-self:center;width:48px;height:10px;transform:none;border-radius:0;background:var(--wave)}
-  .nav-foot{display:grid;gap:.85rem;position:relative;flex:none}
-  /* The softness is in the stroke itself: an opacity here would give the wave a
-     layer of its own, one more edge for Safari to draw. */
-  .nav-foot::before{content:"";height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10' fill='none' stroke='%23F4B95F' stroke-width='1.5' stroke-opacity='.75'%3E%3Cpath d='M0 7c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5'/%3E%3C/svg%3E") 0 0/64px 10px repeat-x}
+  .nav-foot{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;position:relative;flex:none}
+  /* One long drawing, not a repeated tile, so there are no tile edges for
+     Safari to show. 12 waves of 64px: wider than the menu ever is. */
+  .nav-foot::before{content:"";height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='768' height='10' fill='none' stroke='%23F4B95F' stroke-width='1.5' stroke-opacity='.75'%3E%3Cpath d='M0 7c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5c8 0 8-5 16-5s8 5 16 5 8-5 16-5 8 5 16 5'/%3E%3C/svg%3E") 0 0/768px 10px no-repeat}
+  /* The closed language list waits right above the wave. Invisible is not
+     enough there: taken out altogether, it cannot leave an edge or shadow. */
+  .lang-drawer:not(.open) .lang-menu{display:none}
   .nav-coast{font-size:.86rem;line-height:1.4;color:#D9CDBB}
   .nav-go{display:flex;align-items:center;gap:.7rem}.nav-go .btn{flex:1 1 auto;padding-inline:1.1rem;min-height:3.1rem}
   .nav-soc{display:flex;gap:1.75rem}.nav-soc a{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;text-decoration:none;font-weight:600;font-size:.95rem}.nav-soc .i{width:1.25rem;height:1.25rem;color:var(--glow)}
@@ -191,6 +194,19 @@ p{text-wrap:pretty}
   .nav-open .nav-scrim{opacity:1;visibility:visible}
   .nav-open{overflow:hidden}
 }
+/* The menu hangs from the side the menu button is on: numbers in a column at
+   that edge, names set flush against them, the wave of the current page
+   running inwards. Only logical directions are used, so Hebrew mirrors itself
+   (flush left) with no rules of its own. */
+@media(max-width:1180px){
+  .nav-list a{flex-direction:row-reverse}
+  .nav-list a::before{text-align:end}
+  .nav-coast{text-align:end}.nav-soc{justify-content:flex-end}
+  .nav-links::-webkit-scrollbar,.nav-list::-webkit-scrollbar{display:none}
+}
+/* The narrowest phones: only the globe, as in the header, so a long Book Now
+   (Russian) keeps its place beside it. The button's label still names it. */
+@media(max-width:389.98px){.lang-drawer .lang-toggle span{display:none}.nav-go .lang-toggle{padding-inline:.75rem}}
 /* Phones: the menu is the whole screen. The 25rem panel left a strip of page
    showing beside it on phones wider than 400px (Plus and Pro Max sizes). */
 @media(max-width:767.98px){.nav-links{inset-inline:0;width:auto}}
@@ -219,6 +235,8 @@ p{text-wrap:pretty}
 .hero-media[data-slides] img{opacity:0;transition:opacity 1.8s ease}
 .hero-media[data-slides] :is(img.on,.on img){opacity:1}
 .hero-video{opacity:0;transition:opacity .9s ease}.hero-video.on{opacity:1}
+/* Safari's own big play button, drawn when it holds a film back */
+.hero-video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .hero-in{padding-top:calc(var(--nav-h) + 4rem);padding-bottom:clamp(2.5rem,5vw,4.5rem);display:flex;justify-content:space-between;align-items:flex-end;gap:3rem;flex-wrap:wrap}
 .hero-copy{max-width:46rem;min-width:0}
 .hero h1{text-shadow:0 1px 18px rgba(8,34,41,.45)}.hero h1 em{color:var(--glow)}

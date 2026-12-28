@@ -93,9 +93,39 @@
     var stopped = false, start, stop;
 
     if (src) {
-      start = function () { var p = film.play(); if (p) p.catch(function () { if (pause) pause.hidden = true; }); };
-      stop = function () { film.pause(); };
-      film.addEventListener('playing', function () { film.classList.add('on'); pause.hidden = false; }, { once: true });
+      /* iPhones may refuse the first play() (Low Power Mode always does) or
+         pause the film later (another app, a call, the tab in the background).
+         Neither is final: `want` remembers that the film should be running, and
+         every touch, scroll or return to the page tries again. Until it runs,
+         its first frame stays on show with a play button. */
+      var want = false, held = function (on) {
+        if (!pause || stopped) return;
+        pause.hidden = false; pause.classList.toggle('stopped', on);
+        pause.setAttribute('aria-label', pause.getAttribute(on ? 'data-play' : 'data-pause'));
+      };
+      start = function () {
+        want = true;
+        var p = film.play();
+        /* AbortError only means our own pause() came first: not a refusal */
+        if (p) p.catch(function (e) { if (want && e.name === 'NotAllowedError') held(true); });
+      };
+      stop = function () { want = false; film.pause(); };
+      var again = function (e) {
+        if (!want || !film.paused || document.hidden) return;
+        if (e && e.target && e.target.closest && e.target.closest('.hero-pause')) return;  /* its own click does it */
+        start();
+      };
+      ['touchend', 'click', 'keydown'].forEach(function (t) { document.addEventListener(t, again, { passive: true }); });
+      var last = 0;
+      window.addEventListener('scroll', function () { var n = Date.now(); if (n - last > 500) { last = n; again(); } }, { passive: true });
+      document.addEventListener('visibilitychange', function () { again(); });
+      window.addEventListener('pageshow', function () { again(); });
+      film.addEventListener('pause', function () { setTimeout(again, 400); });
+      film.addEventListener('playing', function () { film.classList.add('on'); held(false); });
+      film.addEventListener('error', function () { want = false; film.classList.remove('on'); if (pause) pause.hidden = true; });
+      /* Safari reads these as properties, not only as attributes */
+      film.muted = film.defaultMuted = true; film.playsInline = true;
+      if (phone.matches && film.getAttribute('data-poster')) film.poster = film.getAttribute('data-poster');
       film.src = src;
     } else if (slides.length > 1) {
       var at = 0, timer;
@@ -118,6 +148,8 @@
     } else return;
 
     if (pause) pause.addEventListener('click', function () {
+      /* Showing "play" because the phone held the film back, not the guest */
+      if (!stopped && pause.classList.contains('stopped')) { start(); return; }
       stopped = !stopped; pause.classList.toggle('stopped', stopped);
       html.classList.toggle('still', stopped);      /* the logo rests too */
       document.dispatchEvent(new Event('lhsc:still'));
