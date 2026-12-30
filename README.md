@@ -26,6 +26,7 @@ Light House Surf Camp/
 ├── i18n/               # One dictionary per language, English → translation
 ├── tools/              # i18n-build.js writes all 108 pages + sitemap from
 │                       #   content/ and i18n/. Do not edit the HTML by hand.
+├── scripts/            # verify-booking-flow.mjs checks the live site
 ├── api/                # Serverless endpoints. Vercel publishes each
 │   ├── auth.js         #   file here at /api/<name>. auth + callback are
 │   ├── callback.js     #   the GitHub sign-in for /admin; the payhere-*
@@ -113,6 +114,8 @@ The merchant **secret** signs every amount. It is the one value that must never 
 In Supabase: **SQL Editor → New query**, paste `supabase/schema.sql`, Run. That is the whole database. Row Level Security is on with no policies on purpose, so nothing but the service-role key — which lives only in Vercel's environment variables — can read or write it.
 
 Skip this and payments still work; the camp is still alerted and PayHere still has the receipt. You just lose the stored booking, the guest's confirmation email, and the confirmation on `thank-you.html`.
+
+**Check it.** `node scripts/verify-booking-flow.mjs` tests the live site: database settings, admin sign-in, all 108 pages, the logo and phone layouts. It changes nothing. Add `--write` to also file one test booking, send it twice, check the price and status, then remove it. That sends one alert marked TEST-VERIFY to the camp, and nothing to any guest. It needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `server/.env` (git-ignored) so it can clean up. For the admin list check, set `LHSC_GITHUB_TOKEN` as well. Values are never printed.
 
 ### Step 4 — Switch it on
 In **/admin → Settings → Card payments**, turn **Take deposits by card** on. That is the only payment setting in the admin, and it is the only one the browser is trusted with.

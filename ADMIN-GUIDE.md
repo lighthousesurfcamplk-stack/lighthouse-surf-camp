@@ -298,6 +298,11 @@ file cannot leak them.
    settings. The service-role key is as sensitive as the merchant secret:
    server only, never in the admin.
 
+   Redeploy, then have your developer run
+   `node scripts/verify-booking-flow.mjs --write`. It files one test booking
+   named TEST-VERIFY, checks it and removes it. The camp gets one alert for
+   it; no guest is contacted.
+
    Skipping this does not break payments. You simply lose the stored booking,
    the guest's confirmation email, and the confirmed receipt on the
    thank-you page — the camp is still alerted, and PayHere still has the
