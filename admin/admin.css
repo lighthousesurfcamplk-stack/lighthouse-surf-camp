@@ -163,6 +163,14 @@ legend { font-weight: 700; padding: 0 10px 0 0; }
 .links a { display: flex; justify-content: space-between; align-items: center; min-height: 46px; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 500; } .links a:hover { color: var(--clay-d); }
 .log li { padding: 11px 0; display: grid; gap: 1px; } .log time { font-size: 13px; color: var(--soft); }
 .facts { display: grid; grid-template-columns: 1fr auto; } .facts > * { padding: 9px 0; border-bottom: 1px solid var(--line); } .facts dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Bookings: the reference and its status lead every card. */
+.bks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
+.bk { padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); min-width: 0; } .bk h3 { margin: 12px 0 6px; }
+.bk-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; } .bk-ref { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.bk-st { padding: 3px 10px; border-radius: 99px; font-size: 14px; font-weight: 600; background: var(--sand); color: var(--ink); } .bk-st.wait { background: var(--glow); } .bk-st.good { background: var(--lagoon); color: var(--white); }
+.bk ul { list-style: none; margin: 0; padding: 0; } .bk li, .bk dl div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.bk dl { margin: 0 0 14px; } .bk dt { color: var(--soft); flex: none; } .bk dd { margin: 0; text-align: end; overflow-wrap: anywhere; min-width: 0; } .bk .row { flex-wrap: wrap; }
+[aria-pressed=true].b { background: var(--deep); color: var(--white); }
 table { border-collapse: collapse; width: 100%; max-width: 640px; } th, td { text-align: start; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } th { font-size: 14px; color: var(--soft); font-weight: 600; } td:last-child { text-align: end; }
 
 /* Dialogs and messages */

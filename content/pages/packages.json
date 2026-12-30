@@ -125,10 +125,10 @@
         "alt": "Sunset over Light House Surf Camp"
       },
       "title": "Lock in your surf camp.",
-      "text": "June to October is peak season and weeks fill fast. Reserve online with a deposit today.",
+      "text": "June to October is peak season and weeks fill fast. Send us your dates today.",
       "buttons": [
         {
-          "label": "Book & Pay Online",
+          "label": "Book Your Stay",
           "href": "book.html",
           "style": "solid"
         },

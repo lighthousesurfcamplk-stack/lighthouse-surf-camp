@@ -15,6 +15,7 @@ minute or two.
 | Screen | What it controls |
 |---|---|
 | **Overview** | What is waiting to be published, shortcuts, recent changes |
+| **Bookings** | Requests from the booking page: reference, status, guest, trip and total. Needs Supabase, see Part 5 |
 | **Pages** (Home, Stay, Surf, …) | Every section of that page: words, photos, buttons, order, hidden or shown. Also its Google title and sharing photo |
 | **Rooms & prices** | Rooms, lessons, rentals and treatments, with their prices |
 | **Packages** | The surf camp packages |
@@ -245,6 +246,24 @@ preview, but signing in only works on the real domain.
 
 Bookings work today without this: guests confirm over WhatsApp and pay the
 deposit however you agree. Card payments are an upgrade, not a dependency.
+
+### How a WhatsApp booking works
+
+The guest taps **Request Booking on WhatsApp**. WhatsApp opens with the whole
+trip already typed, under a reference such as `LHSC-MB3K9Q2A-0F3A91C2D4`. At the
+same moment the website files the request as `PENDING_WHATSAPP` and alerts you
+by email and Telegram, whichever is set up. Prices are the ones typed in
+**Rooms & prices** and **Packages**, with no tax or service charge added.
+
+Find the same reference in **Bookings**, reply to the guest, then press
+**Mark confirmed** or **Cancel booking**. Nothing is ever marked as paid here.
+
+**To keep that list, Supabase must be connected.** Follow step 3 below; it does
+not need PayHere. Until then requests still reach you on WhatsApp, but the
+Bookings screen has nothing to show. If you ran `supabase/schema.sql` before
+WhatsApp bookings existed, run it once more.
+
+### Setting up card payments
 
 **Almost none of this is done in the admin.** That is the point. Card details
 and the keys that move money are the one part of the site the browser is not

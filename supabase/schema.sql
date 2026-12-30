@@ -1,7 +1,7 @@
 -- =========================================================================
 -- Light House Surf Camp — bookings table
 -- =========================================================================
--- Run once, in the Supabase dashboard: SQL Editor → New query → paste → Run.
+-- Safe to run more than once, in the Supabase dashboard: SQL Editor → New query → paste → Run.
 --
 -- The table is written only by netlify/functions/*, using the service-role
 -- key. Row Level Security is ON and there is deliberately not a single
@@ -26,7 +26,8 @@ create table if not exists public.bookings (
   -- on. Unique so a replayed checkout cannot fork one order into two rows.
   order_id      text not null unique,
 
-  -- pending → paid | failed | cancelled | chargedback
+  -- Card payment:  pending → paid | failed | cancelled | chargedback
+  -- WhatsApp:      PENDING_WHATSAPP → confirmed | cancelled, set in /admin
   -- 'pending' is written before the guest leaves for the gateway, so a
   -- payment that completes after their laptop dies still has a row to land
   -- in. PayHere's own status_code 0 also means pending and stays here.
@@ -55,11 +56,20 @@ create table if not exists public.bookings (
   updated_at    timestamptz not null default now(),
 
   constraint bookings_status_known check (
-    status in ('pending', 'paid', 'failed', 'cancelled', 'chargedback')
+    status in ('pending', 'paid', 'failed', 'cancelled', 'chargedback',
+               'PENDING_WHATSAPP', 'confirmed')
   ),
   constraint bookings_amounts_sane check (
     subtotal >= 0 and deposit >= 0 and balance >= 0
   )
+);
+
+-- A table made before WhatsApp bookings existed refuses the two new statuses.
+-- Running this whole file again is safe, and these two lines bring it up to date.
+alter table public.bookings drop constraint if exists bookings_status_known;
+alter table public.bookings add constraint bookings_status_known check (
+  status in ('pending', 'paid', 'failed', 'cancelled', 'chargedback',
+             'PENDING_WHATSAPP', 'confirmed')
 );
 
 -- The two questions ever asked of this table: "has this order been paid?"
@@ -73,4 +83,4 @@ alter table public.bookings enable row level security;
 -- Anything that needs to read this table should go through the functions.
 
 comment on table public.bookings is
-  'Deposit bookings from book.html. Written only by the server-side payment functions via the service-role key; RLS is on with no policies, so no client key can reach it.';
+  'Bookings from book.html. Written only by the server-side functions via the service-role key; RLS is on with no policies, so no client key can reach it.';

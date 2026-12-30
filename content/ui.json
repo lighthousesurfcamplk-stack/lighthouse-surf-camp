@@ -28,7 +28,7 @@
     "step2": "Your details",
     "step3": "Confirm",
     "buildTitle": "Build your trip",
-    "buildText": "Take an all-inclusive camp, or assemble your own from our cabanas, lessons and treatments. Add as much as you like — nothing is charged until you confirm.",
+    "buildText": "Take an all-inclusive camp, or assemble your own from our cabanas, lessons and treatments. Add as much as you like — you can change it any time before you send it.",
     "typeLabel": "Booking type",
     "tabPackages": "Camp Packages",
     "tabCustom": "Build Your Own",
@@ -69,7 +69,17 @@
     "subtotal": "Subtotal",
     "deposit": "Deposit due now ({deposit}%)",
     "balance": "Balance of {balance} due on arrival. Free cancellation up to 14 days before.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "requestTitle": "Request your booking",
+    "requestText": "We confirm every booking personally on WhatsApp. Send your request, and once your dates are confirmed we arrange the {deposit}% deposit with you. <b>No payment is taken on this page.</b>",
+    "request": "Request Booking on WhatsApp",
+    "depositLater": "Deposit after we confirm ({deposit}%)",
+    "sentTitle": "One last step: press send in WhatsApp",
+    "sentText": "Your message is written and ready to go. We check your dates and reply to you there. No payment has been taken.",
+    "reference": "Booking reference",
+    "status": "Status",
+    "statusWaiting": "Awaiting confirmation on WhatsApp",
+    "openAgain": "Open WhatsApp again"
   },
   "bookingMessages": {
     "Nights": "Nights",
@@ -94,8 +104,6 @@
     "Subtotal": "Subtotal",
     "Deposit due now ({p}%)": "Deposit due now ({p}%)",
     "Balance on arrival": "Balance on arrival",
-    "Sending your booking to our team on WhatsApp…": "Sending your booking to our team on WhatsApp…",
-    "Just one detail to fix before we can take your deposit.": "Just one detail to fix before we can take your deposit.",
     "Those prices have changed since you opened this page — please reload and try again.": "Those prices have changed since you opened this page — please reload and try again.",
     "Card payment is unavailable right now — sending via WhatsApp instead.": "Card payment is unavailable right now — sending via WhatsApp instead.",
     "Taking you to our secure payment page…": "Taking you to our secure payment page…",
@@ -104,7 +112,9 @@
     "We saved your last selection.": "We saved your last selection.",
     "Our live booking form is having a moment.": "Our live booking form is having a moment.",
     "Message us on WhatsApp and we will set the whole trip up for you personally — usually within the hour.": "Message us on WhatsApp and we will set the whole trip up for you personally — usually within the hour.",
-    "Book on WhatsApp": "Book on WhatsApp"
+    "Book on WhatsApp": "Book on WhatsApp",
+    "Deposit after we confirm ({p}%)": "Deposit after we confirm ({p}%)",
+    "Just one detail to fix before we can send your booking.": "Just one detail to fix before we can send your booking."
   },
   "inquiry": {
     "title": "Prefer email? Send us a direct message.",

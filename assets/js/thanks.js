@@ -141,7 +141,8 @@
     }
     /* "unverifiable" (no database configured) and "unknown" (no such row)
        both mean we cannot say, and neither will change by asking again. */
-    if (status === 'unverifiable' || status === 'unknown') {
+    /* A WhatsApp booking was never a payment, so it gets the neutral words. */
+    if (status === 'unverifiable' || status === 'unknown' || status === 'PENDING_WHATSAPP' || status === 'confirmed') {
       show('idle');
       return true;
     }

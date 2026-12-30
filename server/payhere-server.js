@@ -23,6 +23,8 @@ const cors    = require('cors');
 const checkout = require('../netlify/functions/payhere-checkout');
 const notify   = require('../netlify/functions/payhere-notify');
 const status   = require('../netlify/functions/payhere-status');
+const request  = require('../netlify/functions/booking-request');
+const bookings = require('../netlify/functions/bookings');
 
 const app = express();
 
@@ -69,6 +71,8 @@ function mount(path, mod) {
 mount('/api/payhere-checkout', checkout);
 mount('/api/payhere-notify',   notify);
 mount('/api/payhere-status',   status);
+mount('/api/booking-request',  request);
+mount('/api/bookings',         bookings);
 
 app.get('/', function (_req, res) {
   res.type('text/plain').send('Light House Surf Camp payment server is running.');

@@ -573,7 +573,8 @@
     });
 
     box.appendChild(rvTotal(t('Subtotal'), money(sub), false));
-    box.appendChild(rvTotal(tf('Deposit due now ({p}%)', { p: Math.round(depositRate() * 100) }), money(dep), true));
+    /* Card payment off: nothing is due now, so the row must not say it is. */
+    box.appendChild(rvTotal(tf(cardsOn() ? 'Deposit due now ({p}%)' : 'Deposit after we confirm ({p}%)', { p: Math.round(depositRate() * 100) }), money(dep), true));
     box.appendChild(rvTotal(t('Balance on arrival'), money(sub - dep), false));
 
     var who = document.createElement('p');
@@ -584,6 +585,7 @@
       $('phone').value.trim()
     ].filter(Boolean).join(' · ');
     box.appendChild(who);
+    showSent();
   }
 
   function rvTotal(label, value, strong) {
@@ -600,16 +602,18 @@
      --------------------------------------------------------------- */
   function val(id) { var el = $(id); return el ? el.value.trim() : ''; }
 
-  function bookingText() {
+  function bookingText(reference) {
     var sub = subtotal(), dep = deposit();
-    var out = ['🏄 NEW BOOKING — Light House Surf Camp', ''];
+    var out = ['🏄 BOOKING REQUEST — Light House Surf Camp',
+      'Reference: ' + reference,
+      'Status: Awaiting WhatsApp confirmation', ''];
     lines().forEach(function (l) {
       out.push('• ' + l.item.name + ' × ' + l.qty +
         ' (' + money(l.item.price) + ' ' + (l.item.unit || '') + ') = ' + money(l.total));
     });
     out.push('',
-      'Subtotal: ' + money(sub),
-      'Deposit (' + Math.round(depositRate() * 100) + '%): ' + money(dep),
+      'Total: ' + money(sub),
+      'Deposit once confirmed (' + Math.round(depositRate() * 100) + '%): ' + money(dep),
       'Balance on arrival: ' + money(sub - dep),
       '—',
       'Name: ' + (val('fname') + ' ' + val('lname')).trim(),
@@ -623,10 +627,107 @@
     return out.join('\n');
   }
 
-  function openWhatsApp(prefix) {
-    var num = state.data.settings.contact.whatsapp;
-    var text = (prefix ? prefix + '\n' : '') + bookingText();
-    window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  function cardsOn() {
+    var ph = state.data.settings.payhere || {};
+    return !!(ph.enabled && ph.endpoint);
+  }
+
+  // Ids and quantities only: the server prices them, never this page.
+  function trip() {
+    return {
+      cart: state.cart.map(function (c) { return { id: c.id, qty: c.qty }; }),
+      // '' on the English pages, 'de' / 'ch' / 'ja' … on the generated ones.
+      locale: document.documentElement.getAttribute('data-lang-dir') || '',
+      guest: {
+        first: val('fname'), last: val('lname'),
+        email: val('email'), phone: val('phone'),
+        level: val('level'), guests: val('guests'),
+        date: val('date'), country: val('country'), notes: val('notes')
+      }
+    };
+  }
+
+  /* THE WHATSAPP REQUEST.
+
+     Three things happen inside one tap: a reference is minted, WhatsApp opens
+     with it already in the message, and the same request goes to
+     /api/booking-request to be filed as PENDING_WHATSAPP. The page does not
+     wait for that answer. iOS only lets a tap open WhatsApp directly, and a
+     guest must never be stuck because our own record keeping is slow.
+     `keepalive` lets the save finish after the phone has switched apps.
+
+     The same trip keeps the same reference, however often it is tapped and
+     even after a reload; changing anything makes a new one. */
+  var SENT_KEY = 'lhsc.request.v1';
+  var opened = Date.now();
+
+  function newReference() {
+    var tail = '', b = new Uint8Array(5);
+    window.crypto.getRandomValues(b);
+    b.forEach(function (n) { tail += ('0' + n.toString(16)).slice(-2); });
+    return ('LHSC-' + Date.now().toString(36) + '-' + tail).toUpperCase();
+  }
+
+  function sent() {
+    try {
+      var s = JSON.parse(sessionStorage.getItem(SENT_KEY));
+      return s && s.trip === JSON.stringify(trip()) ? s : null;
+    } catch (e) { return null; }
+  }
+
+  function waLink(reference) {
+    return 'https://wa.me/' + state.data.settings.contact.whatsapp +
+      '?text=' + encodeURIComponent(bookingText(reference));
+  }
+
+  /* Swap the button for the reference and its status. The words say "press
+     send", because this page cannot know whether they did. */
+  function showSent(focus) {
+    var s = sent() || state.sent, panel = $('bkSent');
+    if (!panel) return;
+    if (s && s.trip !== JSON.stringify(trip())) s = null;
+    $('bkAsk').classList.toggle('hidden', !!s);
+    panel.classList.toggle('hidden', !s);
+    if (!s) return;
+    $('bkRef').textContent = s.reference;
+    $('bkAgain').href = waLink(s.reference);
+    if (focus) {
+      $('bkSentTitle').focus({ preventScroll: true });
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function requestBooking() {
+    if (!state.cart.length) { goStep(1); return; }
+    if (!validateDetails(false)) {
+      goStep(2);
+      validateDetails(true);
+      toast(t('Just one detail to fix before we can send your booking.'), 'warn');
+      return;
+    }
+
+    var now = trip(), before = sent();
+    var reference = before ? before.reference : newReference();
+    window.open(waLink(reference), '_blank', 'noopener');
+
+    state.sent = { reference: reference, trip: JSON.stringify(now) };
+    try { sessionStorage.setItem(SENT_KEY, JSON.stringify(state.sent)); } catch (e) {}
+    showSent(true);
+    if (before) return;
+
+    now.reference = reference;
+    now.shown = subtotal();
+    now.elapsed = Date.now() - opened;
+    fetch('/api/booking-request', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(now)
+    }).then(function (r) {
+      if (!r.ok) console.warn('[LHSC] request not filed — HTTP ' + r.status);
+    }).catch(function (e) {
+      // The WhatsApp message carries everything, so the guest loses nothing.
+      console.warn('[LHSC] request not filed —', e.message);
+    });
   }
 
   function busy(btn, on) {
@@ -648,7 +749,7 @@
      from, and returns the signed fields. The amount, the order id, the
      merchant id and all three callback URLs are decided there.
 
-     Everything is still a fallback away from the old WhatsApp flow: card
+     Everything is still a fallback away from the WhatsApp request: card
      payment switched off, an endpoint that is not deployed yet, a server
      with no PayHere credentials -- each ends with the booking in the
      camp's WhatsApp instead of nowhere. */
@@ -656,11 +757,7 @@
     var ph = state.data.settings.payhere || {};
     var btn = $('payBtn');
 
-    if (!ph.enabled || !ph.endpoint) {
-      toast(t('Sending your booking to our team on WhatsApp…'));
-      openWhatsApp('DEPOSIT BOOKING (' + money(deposit()) + ')');
-      return;
-    }
+    if (!cardsOn()) { requestBooking(); return; }
 
     /* Step 3 is only reachable through a validated step 2, but the fields
        behind it stay editable, so a guest who goes back, clears their email
@@ -682,20 +779,7 @@
     fetch(ph.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        // ids and quantities only — see the note above
-        cart: state.cart.map(function (c) { return { id: c.id, qty: c.qty }; }),
-        // '' on the English pages, 'de' / 'ch' / 'ja' … on the generated
-        // ones, so the guest comes back to a thank-you page in the language
-        // they booked in. The server checks it against its own list.
-        locale: document.documentElement.getAttribute('data-lang-dir') || '',
-        guest: {
-          first: val('fname'), last: val('lname'),
-          email: val('email'), phone: val('phone'),
-          level: val('level'), guests: val('guests'),
-          date: val('date'), country: val('country'), notes: val('notes')
-        }
-      })
+      body: JSON.stringify(trip())
     })
       .then(function (r) {
         // Read the body either way: a 400 carries a reason worth acting on,
@@ -727,7 +811,7 @@
         console.warn('[LHSC] PayHere unavailable —', err.message);
         busy(btn, false);
         toast(t('Card payment is unavailable right now — sending via WhatsApp instead.'), 'warn');
-        openWhatsApp();
+        requestBooking();
       });
   }
 
@@ -840,7 +924,7 @@
     });
 
     var wa = $('waBtn');
-    if (wa) wa.addEventListener('click', function () { openWhatsApp(); });
+    if (wa) wa.addEventListener('click', requestBooking);
     var pay = $('payBtn');
     if (pay) pay.addEventListener('click', payHere);
 

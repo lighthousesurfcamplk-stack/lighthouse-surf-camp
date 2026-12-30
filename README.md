@@ -30,6 +30,8 @@ Light House Surf Camp/
 │   ├── auth.js         #   file here at /api/<name>. auth + callback are
 │   ├── callback.js     #   the GitHub sign-in for /admin; the payhere-*
 │   ├── payhere-*.js    #   three are wrappers over the handlers below.
+│   ├── booking-request.js # Files a WhatsApp booking as PENDING_WHATSAPP.
+│   ├── bookings.js     #   The /admin list; needs the GitHub sign-in.
 │   └── _netlify-shim.js   # Underscored = bundled, never routed.
 ├── netlify/functions/  # The payment logic itself, and the only code
 │   ├── _payhere.js     #   that touches the merchant secret. Written to

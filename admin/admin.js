@@ -609,6 +609,73 @@
     draw(); view.replaceChildren(head(S.TONGUES.find(t => t[0] === l)[1], null, h('a.b.quiet', { href: '#/translations' }, 'All languages')), h('div.row.lib-bar', null, q, pick), h('div.narrow', null, box));
   }
 
+  /* ------------------------------------------------------------- bookings --
+     Unlike every other screen this is not website content: it is read live
+     from /api/bookings, never drafted, never published, and never written to
+     the repository, because it is guests' names and phone numbers. The server
+     asks GitHub who is signed in before it answers. */
+  const BOOKING = {
+    PENDING_WHATSAPP: ['Awaiting WhatsApp', 'wait'], confirmed: ['Confirmed', 'good'], paid: ['Deposit paid', 'good'],
+    pending: ['Card payment not finished', 'wait'], failed: ['Card payment failed', 'off'], cancelled: ['Cancelled', 'off'], chargedback: ['Charged back', 'off'] };
+
+  async function bookingsApi(o) {
+    let r;
+    try { r = await fetch('/api/bookings', Object.assign({ cache: 'no-store' }, o, { headers: { Authorization: 'Bearer ' + S.token, 'Content-Type': 'application/json' } })); }
+    catch (e) { throw new Error('Could not reach the bookings. Check your connection and try again.'); }
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) return d;
+    throw new Error({ 401: 'Your sign-in has run out. Sign out, then sign in again.', 403: 'This GitHub account is not allowed to see bookings.', 404: 'That booking can no longer be changed. Refresh the list.' }[r.status] || 'The bookings could not be loaded. Try again in a minute.');
+  }
+
+  function bookingCard(b, redraw) {
+    const g = b.guest || {}, name = [g.first, g.last].filter(Boolean).join(' ') || 'Guest', money = n => '$' + Number(n || 0).toFixed(2).replace(/\.00$/, '');
+    const st = BOOKING[b.status] || [b.status, 'off'], digits = String(g.phone || '').replace(/^\s*00/, '+').replace(/[^\d+]/g, '');
+    const set = (status, label) => btn(label, async e => {
+      const x = e.currentTarget; x.disabled = true;
+      try { await bookingsApi({ method: 'PATCH', body: JSON.stringify({ reference: b.order_id, status }) }); b.status = status; toast(b.order_id + ': ' + BOOKING[status][0] + '.'); redraw(); }
+      catch (er) { x.disabled = false; toast(er.message, null, null, true); }
+    }, status === 'confirmed' ? 'main' : 'quiet');
+    const fact = (k, v) => v ? h('div', null, h('dt', null, k), h('dd', null, v)) : null;
+    const wa = /^\+\d{7,15}$/.test(digits) ? h('a.b', { href: 'https://wa.me/' + digits.slice(1) + '?text=' + encodeURIComponent('Hello ' + (g.first || '') + ', this is Light House Surf Camp about your booking request ' + b.order_id + '.'), target: '_blank', rel: 'noopener' }, ic('whatsapp'), 'Message guest') : null;
+    return h('article.bk', null,
+      h('div.bk-top', null, h('strong.bk-ref', null, b.order_id), h('span.bk-st.' + st[1], null, st[0])),
+      h('h3', null, name),
+      h('ul', null, (b.items || []).map(l => h('li', null, h('span', null, l.name + (l.qty > 1 ? ' × ' + l.qty : '')), h('span', null, money(l.total))))),
+      h('dl', null, fact('Total', money(b.subtotal)), fact('Deposit', money(b.deposit)), fact('Balance on arrival', money(b.balance)), fact('Arrival', g.date || 'Flexible'), fact('Guests', g.guests), fact('Surf level', g.level),
+        fact('Phone', g.phone), fact('Email', g.email), fact('Country', g.country), fact('Notes', g.notes), fact('Received', new Date(b.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }))),
+      h('div.row', null, wa, b.status === 'PENDING_WHATSAPP' ? set('confirmed', 'Mark confirmed') : null,
+        /^(PENDING_WHATSAPP|confirmed)$/.test(b.status) ? set('cancelled', 'Cancel booking') : null,
+        b.status === 'confirmed' || (b.status === 'cancelled' && !b.card) ? set('PENDING_WHATSAPP', 'Back to awaiting') : null));
+  }
+
+  function bookingsScreen() {
+    const box = h('div', { 'aria-live': 'polite' }), top = head('Bookings', 'Requests sent from the booking page. Nothing here is on the public website.', S.user ? btn('Refresh', () => load()) : null);
+    view.replaceChildren(top, box);
+    const say = (title, ...rest) => box.replaceChildren(h('div.empty', null, h('h3', null, title), ...rest));
+    if (!S.user) { say('Sign in to see bookings', h('p', null, 'They contain guests’ names and phone numbers.'), btn('Sign in with GitHub', signIn, 'main')); return; }
+    let rows = [], only = 'all';
+    const draw = () => {
+      const waiting = rows.filter(b => b.status === 'PENDING_WHATSAPP').length, list = only === 'wait' ? rows.filter(b => b.status === 'PENDING_WHATSAPP') : rows;
+      if (!rows.length) { say('No bookings yet', h('p', null, 'A request appears here as soon as a guest sends one.')); return; }
+      const tab = (k, label) => h('button.b', { type: 'button', 'aria-pressed': String(only === k), onclick: () => { only = k; draw(); } }, label);
+      box.replaceChildren(h('div.row', null, tab('all', 'All (' + rows.length + ')'), tab('wait', 'Awaiting WhatsApp (' + waiting + ')')),
+        list.length ? h('div.bks', null, list.map(b => bookingCard(b, draw))) : h('p.help', null, 'Nothing is waiting for an answer.'));
+    };
+    const load = async () => {
+      box.replaceChildren(h('p.help', null, 'Loading bookings…'));
+      try {
+        const d = await bookingsApi();
+        if (!box.isConnected) return;
+        if (d.connected) { rows = d.bookings; draw(); return; }
+        say('Booking storage is not connected yet',
+          h('p', null, 'Guests can already send requests, and each one reaches you on WhatsApp with its reference. To keep a list here too:'),
+          h('ol', null, h('li', null, 'Create a free project at supabase.com.'), h('li', null, 'In its SQL Editor, run the file supabase/schema.sql from this website’s repository.'),
+            h('li', null, 'In Vercel → Settings → Environment Variables, add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.'), h('li', null, 'Redeploy the website, then press Refresh.')));
+      } catch (e) { if (box.isConnected) say('Bookings did not load', h('p', null, e.message), btn('Try again', load, 'main')); }
+    };
+    load();
+  }
+
   function home() {
     const hot = [['page/index', 'Home page'], ['prices', 'Rooms & prices'], ['packages', 'Packages'], ['page/gallery', 'Gallery'], ['photos', 'Photos'], ['settings', 'Contact details']];
     const e = S.docs[C('experiences')].items, on = l => l.filter(x => x.active !== false).length, rev = S.docs[C('reviews')].items.length;
@@ -685,7 +752,7 @@
   function shell() {
     const link = (to, label, i) => h('a', { href: '#/' + to, 'data-to': to }, i && ic(i), label);
     const nav = h('nav.side', { 'aria-label': 'Admin' }, h('div.brand', null, h('b', null, S.docs[C('settings')].brand.wordmark), h('small', null, 'Admin')),
-      link('', 'Overview', 'home'), h('h2', null, 'Pages'), X.PAGES.map(p => link('page/' + p[0], p[1])), h('h2', null, 'Everywhere'), link('prices', 'Rooms & prices', 'bed'), link('packages', 'Packages', 'tag'), link('reviews', 'Reviews', 'star'), link('photos', 'Photos', 'camera'), link('menu', 'Menu & footer', 'menu'), link('forms', 'Forms & messages', 'chat'), link('translations', 'Translations', 'globe'), link('settings', 'Settings', 'gear'));
+      link('', 'Overview', 'home'), link('bookings', 'Bookings', 'calendar'), h('h2', null, 'Pages'), X.PAGES.map(p => link('page/' + p[0], p[1])), h('h2', null, 'Everywhere'), link('prices', 'Rooms & prices', 'bed'), link('packages', 'Packages', 'tag'), link('reviews', 'Reviews', 'star'), link('photos', 'Photos', 'camera'), link('menu', 'Menu & footer', 'menu'), link('forms', 'Forms & messages', 'chat'), link('translations', 'Translations', 'globe'), link('settings', 'Settings', 'gear'));
     bar = h('div.bar', null, h('button.ib.burger', { 'aria-label': 'Menu', 'aria-expanded': 'false', onclick: e => { const on = document.body.classList.toggle('nav-open'); e.currentTarget.setAttribute('aria-expanded', on); } }, ic('menu')), h('p.state', { role: 'status' }), h('span.grow'), h('span.who'), btn('Publish', publishDialog, 'main.pub'));
     view = h('main.view', { tabindex: '-1' });
     $('#app').replaceChildren(nav, h('div.stage', null, bar, view), h('div.shade', { onclick: () => document.body.classList.remove('nav-open') }));
@@ -702,7 +769,7 @@
   function route() {
     const h0 = location.hash.replace(/^#\/?/, ''), [a, b] = h0.split('/');
     if (a !== 'page' && last === undefined) state.tab = 'edit';
-    ({ page: () => pageScreen(b), prices: pricesScreen, packages: packagesScreen, reviews: reviewsScreen, photos: photosScreen, menu: menuScreen, forms: formsScreen, settings: settingsScreen, translations: () => translationsScreen(b) }[a] || home)();
+    ({ page: () => pageScreen(b), prices: pricesScreen, packages: packagesScreen, reviews: reviewsScreen, photos: photosScreen, bookings: bookingsScreen, menu: menuScreen, forms: formsScreen, settings: settingsScreen, translations: () => translationsScreen(b) }[a] || home)();
     document.querySelectorAll('.side a').forEach(x => { if (x.dataset.to === (a === 'page' ? h0 : a)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
     document.body.classList.remove('nav-open'); flags();
     if (last !== undefined && last !== h0) { scrollTo(0, 0); view.focus({ preventScroll: true }); }

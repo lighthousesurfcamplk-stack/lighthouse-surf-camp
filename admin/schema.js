@@ -188,7 +188,7 @@
     booking: { label: 'Booking', fields: [
       text('currency', 'Currency code', { fixed: true }), text('currencySymbol', 'Currency symbol', { fixed: true }),
       number('depositRate', 'Deposit', { percent: true, help: 'Also updates every mention of the deposit on the site.' }) ] },
-    payhere: { label: 'Card payments', note: 'Leave this off until PayHere is set up on the server. Never type the PayHere secret anywhere in this admin.', fields: [
+    payhere: { label: 'Card payments', note: 'While this is off, the booking page sends requests to WhatsApp and takes no payment. Leave it off until PayHere is set up on the server. Never type the PayHere secret anywhere in this admin.', fields: [
       toggle('enabled', 'Take deposits by card') ] },
     rating: { label: 'Rating', note: 'Also shown as stars in Google. Only use figures you can prove.', fields: [
       text('value', 'Average', { fixed: true }), text('count', 'Number of reviews', { fixed: true }) ] }

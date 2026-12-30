@@ -1,10 +1,10 @@
 {
   "seo": {
     "title": "Book Your Surf Trip | Light House Surf Camp, Arugam Bay",
-    "description": "Reserve your surf camp, cabana or lesson in Arugam Bay. Pay a {deposit}% deposit online, balance on arrival. Free cancellation up to 14 days before.",
+    "description": "Reserve your surf camp, cabana or lesson in Arugam Bay. Confirmed personally on WhatsApp, balance on arrival. Free cancellation up to 14 days before.",
     "keywords": "",
     "ogTitle": "Book Your Arugam Bay Surf Trip",
-    "ogDescription": "Reserve your surf camp, cabana or lesson in Arugam Bay. Pay a {deposit}% deposit online, balance on arrival. Free cancellation up to 14 days before.",
+    "ogDescription": "Reserve your surf camp, cabana or lesson in Arugam Bay. Confirmed personally on WhatsApp, balance on arrival. Free cancellation up to 14 days before.",
     "image": {
       "src": "assets/img/cabana3-11.jpg",
       "alt": ""
@@ -23,7 +23,7 @@
         }
       ],
       "title": "Reserve your place in the bay.",
-      "lead": "Three steps, two minutes. Hold your spot with a {deposit}% deposit and settle the rest when you arrive — or send it to us on WhatsApp and we'll handle everything personally.",
+      "lead": "Three steps, two minutes. Choose your trip, send it to us on WhatsApp, and we confirm your dates personally.",
       "trust": [
         "Free cancellation up to 14 days before",
         "{rating}/5 from {reviews}+ guests",
